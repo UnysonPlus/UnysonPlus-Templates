@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free WordPress Templates | Unyson+</title>
+<meta name="description" content="Free WordPress templates you can preview live and import in one click: complete sites with pages, header, footer, colours, fonts and photos, built on Unyson+.">
+<link rel="canonical" href="https://templates.unysonplus.com/">
+<meta property="og:title" content="Free WordPress Templates | Unyson+">
+<meta property="og:description" content="Complete WordPress sites you can preview live and import in one click.">
+<meta property="og:url" content="https://templates.unysonplus.com/">
+<meta property="og:image" content="https://templates.unysonplus.com/_gallery/ember-rye/thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#00B295;--bright:#2AD38B;--mint:#E9FFF6;--ink:#1C1E22;--grey:#5F6266;--line:#E3E7E6;--radius:6px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:500 16px/1.65 Montserrat,system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:"Josefin Sans",Montserrat,sans-serif;font-weight:700;line-height:1.1;margin:0}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1200px,100% - 3rem);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.7rem 1.4rem;border-radius:var(--radius);font:700 15px/1 Montserrat,sans-serif;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.btn--primary{background:var(--green);color:#fff}.btn--primary:hover{background:#009a81}
+.btn--ghost{border:2px solid var(--green);color:var(--green)}.btn--ghost:hover{background:var(--green);color:#fff}
+.btn--light{border:2px solid rgba(255,255,255,.7);color:#fff}.btn--light:hover{background:#fff;color:var(--ink)}
+.btn:focus-visible,.chip:focus-visible,.card__shot:focus-visible{outline:3px solid var(--bright);outline-offset:3px}
+.hero{color:#fff;background:linear-gradient(180deg,rgba(13,24,26,.55),rgba(13,24,26,.74)),url(_gallery/brand/hero-bg.jpg) center/cover no-repeat}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem 0}
+.top img{width:170px}
+.top a.link{font-weight:600;text-decoration:none;opacity:.9}.top a.link:hover{opacity:1;text-decoration:underline}
+.hero__body{padding:clamp(3rem,9vw,7rem) 0 clamp(3.5rem,9vw,7rem);max-width:720px}
+.overline{margin:0 0 1rem;font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--bright)}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.2rem)}.hero h1 em{font-style:normal;color:var(--bright)}
+.lead{font-size:1.15rem;margin:1.25rem 0 2rem;color:rgba(255,255,255,.9);max-width:600px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.75rem}
+section{padding:clamp(3.5rem,8vw,6rem) 0}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem 2rem;margin-bottom:2rem}
+.head h2{font-size:clamp(1.8rem,3.6vw,2.6rem)}.head p{margin:.5rem 0 0;color:var(--grey)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.45rem 1rem;font:600 14px Montserrat,sans-serif;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:2rem}
+.card{display:flex;flex-direction:column;border-radius:var(--radius);background:#fff;box-shadow:0 1px 2px rgba(28,30,34,.06),0 8px 28px rgba(28,30,34,.09);overflow:hidden}
+.card[hidden]{display:none}
+.card__shot{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--mint)}
+.card__shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s ease}
+.card:hover .card__shot img{transform:scale(1.03)}
+.card__body{display:flex;flex-direction:column;flex:1;padding:1.4rem 1.5rem 1.6rem}
+.card__meta{margin:0 0 .6rem;font-size:.85rem;font-weight:600;color:var(--grey)}
+.pill{display:inline-block;margin-right:.35rem;padding:.15rem .6rem;border-radius:999px;background:var(--mint);color:#00806b;font-weight:700}
+.card h3{font-size:1.6rem;margin-bottom:.5rem}.card p{margin:0 0 .75rem}
+.card__fx{font-size:.92rem;color:var(--grey)}.card__fx b{color:var(--ink)}
+.card__actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:auto;padding-top:.5rem}
+.band{background:var(--mint)}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:1.5rem}
+.steps li{counter-increment:s;background:#fff;border-radius:var(--radius);padding:1.5rem;box-shadow:0 1px 2px rgba(28,30,34,.05)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.4rem;height:2.4rem;margin-bottom:1rem;border-radius:50%;background:var(--green);color:#fff;font:700 1.1rem "Josefin Sans",sans-serif}
+.steps h3{font-size:1.25rem;margin-bottom:.4rem}.steps p{margin:0;color:var(--grey)}
+.steps a{color:#00806b;font-weight:600}
+footer{background:var(--ink);color:rgba(255,255,255,.75);padding:2.5rem 0;font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center}
+footer img{width:130px}footer a{color:#fff}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card__shot img{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+	<div class="wrap">
+		<nav class="top" aria-label="Site">
+			<a href="https://www.unysonplus.com"><img src="_gallery/brand/unysonplus-logo-white.png" alt="Unyson+" width="520" height="120"></a>
+			<a class="link" href="https://www.unysonplus.com">unysonplus.com</a>
+		</nav>
+		<div class="hero__body">
+			<p class="overline">WordPress templates</p>
+			<h1>Complete WordPress sites, <em>free</em> to import</h1>
+			<p class="lead">Each template is a whole site: pages, header, footer, colours, fonts and photos. Click through the live preview, then import it into your WordPress in one go.</p>
+			<div class="actions">
+				<a class="btn btn--primary" href="#templates">Browse templates</a>
+				<a class="btn btn--light" href="#import">How to import</a>
+			</div>
+		</div>
+	</div>
+</header>
+<main>
+	<section id="templates">
+		<div class="wrap">
+			<div class="head">
+				<div>
+					<h2>The templates</h2>
+					<p>1 template so far, with more on the way.</p>
+				</div>
+
+			</div>
+			<ul class="grid">
+				<li class="card" data-cat="Restaurant">
+					<a class="card__shot" href="ember-rye/" aria-label="Preview Ember &amp; Rye">
+						<img src="_gallery/ember-rye/thumb.jpg" alt="The Ember &amp; Rye template's home page" width="1200" height="750" loading="lazy">
+					</a>
+					<div class="card__body">
+						<p class="card__meta"><span class="pill">Free</span> Restaurant · 4 pages</p>
+						<h3>Ember &amp; Rye</h3>
+						<p>A wood-fired restaurant and bakery, with a burning reveal on every page.</p>
+						<p class="card__fx"><b>Signature effect:</b> Burning reveal</p>
+						<div class="card__actions">
+							<a class="btn btn--primary" href="ember-rye/">Live preview</a>
+							<a class="btn btn--ghost" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ember-rye-v1.0.0/ember-rye.zip">Download</a>
+						</div>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</section>
+	<section id="import" class="band">
+		<div class="wrap">
+			<div class="head"><div><h2>How to import a template</h2><p>About two minutes, and the whole import can be undone.</p></div></div>
+			<ol class="steps">
+				<li><h3>Install Unyson+</h3><p>Add the free <a href="https://www.unysonplus.com">Unyson+</a> plugin and theme to your WordPress site.</p></li>
+				<li><h3>Download the template</h3><p>Press <b>Download</b> on the template you like. You get one .zip file.</p></li>
+				<li><h3>Import it</h3><p>In wp-admin, open <b>Unyson+ › Template Library › Starter Sites</b>, choose the .zip, pick what to add and press Import.</p></li>
+			</ol>
+		</div>
+	</section>
+</main>
+<footer>
+	<div class="wrap">
+		<a href="https://www.unysonplus.com"><img src="_gallery/brand/unysonplus-logo-white.png" alt="Unyson+" width="520" height="120" loading="lazy"></a>
+		<p>Templates and previews by <a href="https://www.unysonplus.com">Unyson+</a>. Photos are free for commercial use.</p>
+	</div>
+</footer>
+
+</body>
+</html>

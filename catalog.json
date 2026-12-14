@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "base_url": "https://templates.unysonplus.com/",
+  "sites": {
+    "ember-rye": {
+      "slug": "ember-rye",
+      "title": "Ember & Rye",
+      "category": "Restaurant",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A wood-fired restaurant and bakery. Every page opens with a burning reveal, the menu's photo follows the course you are reading, a day at the fire scrolls sideways, and guests book a table from the Visit page.",
+      "signature": "Burning reveal",
+      "pages": [
+        "Home",
+        "Menu",
+        "Our Story",
+        "Visit"
+      ],
+      "requires": {
+        "unysonplus": "3.0.92",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "contact-forms",
+          "page-builder",
+          "shortcodes"
+        ]
+      },
+      "photos": "Pixabay Content License (free for commercial use, no credit required)",
+      "preview": "https://templates.unysonplus.com/ember-rye/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ember-rye-v1.0.0/ember-rye.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/ember-rye/thumb.jpg",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/ember-rye/thumb.jpg",
+        "https://templates.unysonplus.com/_gallery/ember-rye/home.jpg",
+        "https://templates.unysonplus.com/_gallery/ember-rye/timeline.jpg",
+        "https://templates.unysonplus.com/_gallery/ember-rye/menu.jpg",
+        "https://templates.unysonplus.com/_gallery/ember-rye/story.jpg",
+        "https://templates.unysonplus.com/_gallery/ember-rye/visit.jpg",
+        "https://templates.unysonplus.com/_gallery/ember-rye/phone.jpg"
+      ]
+    }
+  }
+}
