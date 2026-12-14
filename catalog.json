@@ -2,6 +2,46 @@
   "version": 1,
   "base_url": "https://templates.unysonplus.com/",
   "sites": {
+    "driftboard": {
+      "slug": "driftboard",
+      "title": "Driftboard",
+      "category": "SaaS",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A site for a small software company. On the home page the product tour pins a screen beside the text and swaps it for the next one as each step scrolls past. A features page with a section per view, pricing with a monthly and yearly switch and questions people ask, a changelog, and a form to book a demo.",
+      "signature": "Scrollytelling product tour",
+      "pages": [
+        "Home",
+        "Features",
+        "Pricing",
+        "Changelog",
+        "Book a demo"
+      ],
+      "requires": {
+        "unysonplus": "3.0.92",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "contact-forms",
+          "page-builder",
+          "shortcodes"
+        ]
+      },
+      "photos": "No photos: the product screens are designed for this template",
+      "preview": "https://templates.unysonplus.com/driftboard/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/driftboard-v1.0.0/driftboard.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/driftboard/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/driftboard/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/driftboard/home.jpg",
+        "https://templates.unysonplus.com/_gallery/driftboard/tour.jpg",
+        "https://templates.unysonplus.com/_gallery/driftboard/features.jpg",
+        "https://templates.unysonplus.com/_gallery/driftboard/pricing.jpg",
+        "https://templates.unysonplus.com/_gallery/driftboard/changelog.jpg",
+        "https://templates.unysonplus.com/_gallery/driftboard/contact.jpg",
+        "https://templates.unysonplus.com/_gallery/driftboard/phone.jpg"
+      ]
+    },
     "ember-rye": {
       "slug": "ember-rye",
       "title": "Ember & Rye",
