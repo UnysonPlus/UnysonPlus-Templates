@@ -2,6 +2,47 @@
   "version": 1,
   "base_url": "https://templates.unysonplus.com/",
   "sites": {
+    "ashby-wren": {
+      "slug": "ashby-wren",
+      "title": "Ashby Wren",
+      "category": "Real estate",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A site for a small agency that sells fine country and coastal houses. On the home page the season's residences slide sideways as you scroll, and the whole page takes on a colour to suit each house. A grid of every residence, a full page for one house with its facts and a photo gallery, an about page with the team and the two offices, and a form to arrange a viewing or ask for a valuation.",
+      "signature": "Residences that slide sideways and recolour the page",
+      "pages": [
+        "Home",
+        "Residences",
+        "The Glasshouse (a residence)",
+        "About",
+        "Contact"
+      ],
+      "requires": {
+        "unysonplus": "3.0.92",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "contact-forms",
+          "page-builder",
+          "shortcodes"
+        ]
+      },
+      "photos": "Pixabay photos (free for commercial use, no credit needed); sources in photo-sources.json",
+      "preview": "https://templates.unysonplus.com/ashby-wren/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ashby-wren-v1.0.0/ashby-wren.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/ashby-wren/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/ashby-wren/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/ashby-wren/home.jpg",
+        "https://templates.unysonplus.com/_gallery/ashby-wren/residences-1.jpg",
+        "https://templates.unysonplus.com/_gallery/ashby-wren/residences-2.jpg",
+        "https://templates.unysonplus.com/_gallery/ashby-wren/residences.jpg",
+        "https://templates.unysonplus.com/_gallery/ashby-wren/property.jpg",
+        "https://templates.unysonplus.com/_gallery/ashby-wren/about.jpg",
+        "https://templates.unysonplus.com/_gallery/ashby-wren/contact.jpg",
+        "https://templates.unysonplus.com/_gallery/ashby-wren/phone.jpg"
+      ]
+    },
     "driftboard": {
       "slug": "driftboard",
       "title": "Driftboard",
