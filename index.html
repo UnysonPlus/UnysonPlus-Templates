@@ -21,6 +21,7 @@ a{color:inherit}img,video{display:block;max-width:100%}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:.45rem .85rem;border-radius:6px;font:700 12.5px/1 Montserrat,sans-serif;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
 .btn--primary{background:var(--green);color:#fff}.btn--primary:hover{background:#009a81}
 .btn--light{border:1.5px solid rgba(255,255,255,.75);color:#fff}.btn--light:hover{background:#fff;color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 a:focus-visible,button:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
 /* header */
 .hero{color:#fff;background:linear-gradient(180deg,rgba(13,24,26,.6),rgba(13,24,26,.8)),url(_gallery/brand/hero-bg.jpg) center/cover no-repeat}
@@ -94,20 +95,20 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 	<ul class="grid">
 		<li class="card" data-cat="Restaurant">
 			<div class="card__media">
-				<a class="card__link" href="ember-rye/" aria-label="Live preview of Ember &amp; Rye">
+				<a class="card__link" href="ember-rye/" target="_blank" rel="noopener" aria-label="Live preview of Ember &amp; Rye (opens in a new tab)">
 					<video src="_gallery/ember-rye/thumb.mp4" poster="_gallery/ember-rye/thumb-poster.jpg" muted loop playsinline preload="none" width="960" height="600" aria-hidden="true"></video>
 				</a>
 				<div class="card__over">
 					<p class="card__sum">A wood-fired restaurant and bakery, with a burning reveal on every page.</p>
 					<p class="card__fx">Burning reveal · 4 pages</p>
 					<div class="card__actions">
-						<a class="btn btn--primary" href="ember-rye/">Live preview</a>
+						<a class="btn btn--primary" href="ember-rye/" target="_blank" rel="noopener">Live preview<span class="sr"> (opens in a new tab)</span></a>
 						<a class="btn btn--light" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ember-rye-v1.0.0/ember-rye.zip">Download</a>
 					</div>
 				</div>
 			</div>
 			<div class="card__cap">
-				<h3><a href="ember-rye/">Ember &amp; Rye</a></h3>
+				<h3><a href="ember-rye/" target="_blank" rel="noopener">Ember &amp; Rye<span class="sr"> (opens in a new tab)</span></a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Restaurant</span>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ember-rye-v1.0.0/ember-rye.zip">Download</a>
