@@ -13,8 +13,8 @@ preview here, download its `.zip` from this repo's Releases, and import it in wp
 |---|---|
 | `index.html` | The gallery. |
 | `catalog.json` | Every template's details and download address, for WordPress and other tools. |
-| `<slug>/` | One template's static preview: its pages, its own CSS and its photos. |
-| `_shared/<label>/` | The Unyson+ plugin, theme and WordPress files the previews use, stored once per Unyson+ version and shared by every template built on it. A newer version gets a new folder, so older previews never change. |
+| `<slug>/` | One template's static preview: its pages, and under `<slug>/wp-content/uploads/` its photos and generated CSS. |
+| `wp-content/plugins/`, `wp-content/themes/`, `wp-includes/` | The Unyson+ plugin, theme and WordPress files the previews use, laid out as WordPress serves them and shared by every template. When Unyson+ changes one, every template is re-exported and re-checked together. |
 | `_gallery/` | The gallery's own pictures. |
 
 The previews are the HTML WordPress actually renders for each template, saved with the files it uses.
