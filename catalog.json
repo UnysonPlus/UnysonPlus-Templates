@@ -39,6 +39,45 @@
         "https://templates.unysonplus.com/_gallery/ember-rye/visit.jpg",
         "https://templates.unysonplus.com/_gallery/ember-rye/phone.jpg"
       ]
+    },
+    "mara-lindqvist": {
+      "slug": "mara-lindqvist",
+      "title": "Mara Lindqvist",
+      "category": "Portfolio",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A portfolio for a brand and editorial designer. On the home page, pointing at a project's name brings its work in beside the pointer. A work grid, a full case study, an About page with the process, and a contact form where clients pick what they need and their budget.",
+      "signature": "Hover image list",
+      "pages": [
+        "Home",
+        "Work",
+        "North Light (case study)",
+        "About",
+        "Contact"
+      ],
+      "requires": {
+        "unysonplus": "3.0.92",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "contact-forms",
+          "page-builder",
+          "shortcodes"
+        ]
+      },
+      "photos": "Pixabay Content License (free for commercial use, no credit required); the portfolio pieces are made for this template",
+      "preview": "https://templates.unysonplus.com/mara-lindqvist/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/mara-lindqvist-v1.0.0/mara-lindqvist.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/mara-lindqvist/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/mara-lindqvist/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/mara-lindqvist/home.jpg",
+        "https://templates.unysonplus.com/_gallery/mara-lindqvist/hover.jpg",
+        "https://templates.unysonplus.com/_gallery/mara-lindqvist/work.jpg",
+        "https://templates.unysonplus.com/_gallery/mara-lindqvist/case.jpg",
+        "https://templates.unysonplus.com/_gallery/mara-lindqvist/contact.jpg",
+        "https://templates.unysonplus.com/_gallery/mara-lindqvist/phone.jpg"
+      ]
     }
   }
 }

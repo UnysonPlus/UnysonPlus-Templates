@@ -89,8 +89,12 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 </header>
 <main>
 	<div class="tools" id="templates">
-		<p>1 template · more every month</p>
-
+		<p>2 templates · more every month</p>
+		<div class="chips" role="group" aria-label="Filter by category">
+			<button class="chip" type="button" aria-pressed="true" data-cat="">All</button>
+			<button class="chip" type="button" aria-pressed="false" data-cat="Portfolio">Portfolio</button>
+			<button class="chip" type="button" aria-pressed="false" data-cat="Restaurant">Restaurant</button>
+		</div>
 	</div>
 	<ul class="grid">
 		<li class="card" data-cat="Restaurant">
@@ -114,9 +118,26 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ember-rye-v1.0.0/ember-rye.zip">Download</a>
 			</div>
 		</li>
-		<li class="card card--soon" data-cat="Portfolio" aria-label="Coming soon: A designer&#39;s portfolio">
-			<div class="card__media"><div class="soon"><span>Coming soon</span><b>A designer&#39;s portfolio</b></div></div>
-			<div class="card__cap"><h3>Portfolio</h3></div>
+		<li class="card" data-cat="Portfolio">
+			<div class="card__media">
+				<a class="card__link" href="mara-lindqvist/" target="_blank" rel="noopener" aria-label="Live preview of Mara Lindqvist (opens in a new tab)">
+					<video src="_gallery/mara-lindqvist/thumb.mp4" poster="_gallery/mara-lindqvist/thumb-poster.jpg" muted loop playsinline preload="none" width="960" height="600" aria-hidden="true"></video>
+				</a>
+				<div class="card__over">
+					<p class="card__sum">A designer&#39;s portfolio where each project&#39;s work appears beside the pointer.</p>
+					<p class="card__fx">Hover image list · 5 pages</p>
+					<div class="card__actions">
+						<a class="btn btn--primary" href="mara-lindqvist/" target="_blank" rel="noopener">Live preview<span class="sr"> (opens in a new tab)</span></a>
+						<a class="btn btn--light" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/mara-lindqvist-v1.0.0/mara-lindqvist.zip">Download</a>
+					</div>
+				</div>
+			</div>
+			<div class="card__cap">
+				<h3><a href="mara-lindqvist/" target="_blank" rel="noopener">Mara Lindqvist<span class="sr"> (opens in a new tab)</span></a></h3>
+				<span class="pill">Free</span>
+				<span class="card__cat">Portfolio</span>
+				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/mara-lindqvist-v1.0.0/mara-lindqvist.zip">Download</a>
+			</div>
 		</li>
 		<li class="card card--soon" data-cat="SaaS" aria-label="Coming soon: A software product">
 			<div class="card__media"><div class="soon"><span>Coming soon</span><b>A software product</b></div></div>
