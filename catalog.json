@@ -159,6 +159,54 @@
         "https://templates.unysonplus.com/_gallery/mara-lindqvist/contact.jpg",
         "https://templates.unysonplus.com/_gallery/mara-lindqvist/phone.jpg"
       ]
+    },
+    "odalyne": {
+      "slug": "odalyne",
+      "title": "Odalyne",
+      "category": "Beauty",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A site for a small nail polish brand. On the home page visitors pick one of six bottles and the colour spreads across the picture: the nails, the background and the buttons all change to that shade, and one click shows it up close on the hand. A shop with every shade, a full page for each colour, a step-by-step guide to applying it, the story of the brand, and an order form that already knows which shade was picked.",
+      "signature": "Pick a shade and the whole page changes colour",
+      "pages": [
+        "Home",
+        "Shop",
+        "Bare (a shade)",
+        "Peony (a shade)",
+        "Coral (a shade)",
+        "Cherry (a shade)",
+        "Berry (a shade)",
+        "Plum (a shade)",
+        "How to apply",
+        "Our story",
+        "Contact"
+      ],
+      "requires": {
+        "unysonplus": "3.0.96",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "contact-forms",
+          "page-builder",
+          "shortcodes"
+        ]
+      },
+      "photos": "Our own 3D renders (bottles, ribbons) and AI-generated hand pictures, free to use; details in photo-sources.json",
+      "preview": "https://templates.unysonplus.com/odalyne/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/odalyne-v1.0.0/odalyne.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/odalyne/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/odalyne/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/odalyne/home.jpg",
+        "https://templates.unysonplus.com/_gallery/odalyne/shade-bare.jpg",
+        "https://templates.unysonplus.com/_gallery/odalyne/try-on.jpg",
+        "https://templates.unysonplus.com/_gallery/odalyne/wall.jpg",
+        "https://templates.unysonplus.com/_gallery/odalyne/shop.jpg",
+        "https://templates.unysonplus.com/_gallery/odalyne/shade-page.jpg",
+        "https://templates.unysonplus.com/_gallery/odalyne/how-to-apply.jpg",
+        "https://templates.unysonplus.com/_gallery/odalyne/our-story.jpg",
+        "https://templates.unysonplus.com/_gallery/odalyne/phone.jpg"
+      ]
     }
   }
 }
