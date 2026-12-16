@@ -170,7 +170,7 @@
       "title": "Korrane",
       "category": "Shop",
       "tier": "free",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "A site for a small brand that sells one running shoe in three colours. On the home page the shoe comes apart as visitors scroll: the upper, the insole, the midsole and the outsole float away from each other, each with its own label. Below it a colour picker changes the shoe and the whole band around it. A shop page, a full page for each colour, a page that explains every part and what a new one costs, the story of the brand, and an order form that already knows which shoe or part was picked.",
       "signature": "The shoe comes apart as you scroll",
       "pages": [
@@ -195,7 +195,7 @@
       },
       "photos": "AI-generated pictures made for this template, free to use; details in photo-sources.json",
       "preview": "https://templates.unysonplus.com/korrane/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/korrane-v1.0.0/korrane.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/korrane-v1.0.1/korrane.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/korrane/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/korrane/thumb.mp4",
       "previews": [
@@ -254,7 +254,7 @@
       "title": "Morrowfell",
       "category": "Hospitality",
       "tier": "free",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "A site for a small mountain hotel. The home page opens on the peak behind the hotel, and as visitors scroll the light moves from dawn to noon to night while the clock shows what is happening at that hour: breakfast, a walk, the sauna, supper by the fire. Three rooms with their prices and a full page for one of them, a page for the food, walks from the door, and a booking page with a request form that already knows which room was picked.",
       "signature": "Scroll through a day at the hotel",
       "pages": [
@@ -277,7 +277,7 @@
       },
       "photos": "Pixabay photos and video stills (Pixabay Content License); sources in photo-sources.json",
       "preview": "https://templates.unysonplus.com/morrowfell/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/morrowfell-v1.0.0/morrowfell.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/morrowfell-v1.0.1/morrowfell.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/morrowfell/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/morrowfell/thumb.mp4",
       "previews": [
