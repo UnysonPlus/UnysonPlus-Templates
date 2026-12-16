@@ -43,6 +43,50 @@
         "https://templates.unysonplus.com/_gallery/ashby-wren/phone.jpg"
       ]
     },
+    "bellows": {
+      "slug": "bellows",
+      "title": "Bellows",
+      "category": "Fitness",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A site for a small yoga and strength studio. The home page breathes: the colour runs from blue to red and the big word swells and narrows at the pace of a slow breath, while scrolling moves a figure from pose to pose through the three kinds of class. Visitors can pause it. A weekday timetable, four teachers on one floor, prices with common questions, and a booking page whose form already knows which class was picked.",
+      "signature": "A home page that breathes",
+      "pages": [
+        "Home",
+        "Classes",
+        "Teachers",
+        "Prices",
+        "Book a class"
+      ],
+      "requires": {
+        "unysonplus": "3.0.96",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "contact-forms",
+          "page-builder",
+          "shortcodes"
+        ]
+      },
+      "photos": "Pixabay photos and video stills (Pixabay Content License); sources in photo-sources.json",
+      "preview": "https://templates.unysonplus.com/bellows/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/bellows-v1.0.0/bellows.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/bellows/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/bellows/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/bellows/home.jpg",
+        "https://templates.unysonplus.com/_gallery/bellows/flow.jpg",
+        "https://templates.unysonplus.com/_gallery/bellows/rest.jpg",
+        "https://templates.unysonplus.com/_gallery/bellows/timetable.jpg",
+        "https://templates.unysonplus.com/_gallery/bellows/quote.jpg",
+        "https://templates.unysonplus.com/_gallery/bellows/classes.jpg",
+        "https://templates.unysonplus.com/_gallery/bellows/load.jpg",
+        "https://templates.unysonplus.com/_gallery/bellows/teachers.jpg",
+        "https://templates.unysonplus.com/_gallery/bellows/prices.jpg",
+        "https://templates.unysonplus.com/_gallery/bellows/book.jpg",
+        "https://templates.unysonplus.com/_gallery/bellows/phone.jpg"
+      ]
+    },
     "driftboard": {
       "slug": "driftboard",
       "title": "Driftboard",
