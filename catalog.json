@@ -7,7 +7,7 @@
       "title": "Ashby Wren",
       "category": "Real estate",
       "tier": "free",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "A site for a small agency that sells fine country and coastal houses. On the home page the season's residences slide sideways as you scroll, and the whole page takes on a colour to suit each house. A grid of every residence, a full page for one house with its facts and a photo gallery, an about page with the team and the two offices, and a form to arrange a viewing or ask for a valuation.",
       "signature": "Residences that slide sideways and recolour the page",
       "pages": [
@@ -18,7 +18,7 @@
         "Contact"
       ],
       "requires": {
-        "unysonplus": "3.0.96",
+        "unysonplus": "3.0.98",
         "theme": "unysonplus-theme",
         "extensions": [
           "animation-engine",
@@ -29,7 +29,7 @@
       },
       "photos": "Pixabay photos (free for commercial use, no credit needed); sources in photo-sources.json",
       "preview": "https://templates.unysonplus.com/ashby-wren/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ashby-wren-v1.0.1/ashby-wren.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ashby-wren-v1.0.2/ashby-wren.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/ashby-wren/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/ashby-wren/thumb.mp4",
       "previews": [
@@ -40,7 +40,7 @@
         "https://templates.unysonplus.com/_gallery/ashby-wren/property.jpg",
         "https://templates.unysonplus.com/_gallery/ashby-wren/about.jpg",
         "https://templates.unysonplus.com/_gallery/ashby-wren/contact.jpg",
-        "https://templates.unysonplus.com/_gallery/ashby-wren/phone.jpg"
+        "https://templates.unysonplus.com/_gallery/ashby-wren/phone-2.jpg"
       ]
     },
     "bellows": {
@@ -92,7 +92,7 @@
       "title": "Driftboard",
       "category": "SaaS",
       "tier": "free",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "A site for a small software company. On the home page the product tour pins a screen beside the text and swaps it for the next one as each step scrolls past. A features page with a section per view, pricing with a monthly and yearly switch and questions people ask, a changelog, and a form to book a demo.",
       "signature": "Scrollytelling product tour",
       "pages": [
@@ -103,7 +103,7 @@
         "Book a demo"
       ],
       "requires": {
-        "unysonplus": "3.0.96",
+        "unysonplus": "3.0.98",
         "theme": "unysonplus-theme",
         "extensions": [
           "animation-engine",
@@ -114,7 +114,7 @@
       },
       "photos": "No photos: the product screens are designed for this template",
       "preview": "https://templates.unysonplus.com/driftboard/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/driftboard-v1.0.1/driftboard.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/driftboard-v1.0.2/driftboard.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/driftboard/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/driftboard/thumb.mp4",
       "previews": [
@@ -124,7 +124,7 @@
         "https://templates.unysonplus.com/_gallery/driftboard/pricing.jpg",
         "https://templates.unysonplus.com/_gallery/driftboard/changelog.jpg",
         "https://templates.unysonplus.com/_gallery/driftboard/contact.jpg",
-        "https://templates.unysonplus.com/_gallery/driftboard/phone.jpg"
+        "https://templates.unysonplus.com/_gallery/driftboard/phone-2.jpg"
       ]
     },
     "ember-rye": {
@@ -132,7 +132,7 @@
       "title": "Ember & Rye",
       "category": "Restaurant",
       "tier": "free",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "A wood-fired restaurant and bakery. Every page opens with a burning reveal, the menu's photo follows the course you are reading, a day at the fire scrolls sideways, and guests book a table from the Visit page.",
       "signature": "Burning reveal",
       "pages": [
@@ -142,7 +142,7 @@
         "Visit"
       ],
       "requires": {
-        "unysonplus": "3.0.96",
+        "unysonplus": "3.0.98",
         "theme": "unysonplus-theme",
         "extensions": [
           "animation-engine",
@@ -153,7 +153,7 @@
       },
       "photos": "Pixabay Content License (free for commercial use, no credit required)",
       "preview": "https://templates.unysonplus.com/ember-rye/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ember-rye-v1.0.1/ember-rye.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ember-rye-v1.0.2/ember-rye.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/ember-rye/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/ember-rye/thumb.mp4",
       "previews": [
@@ -170,7 +170,7 @@
       "title": "Korrane",
       "category": "Shop",
       "tier": "free",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "A site for a small brand that sells one running shoe in three colours. On the home page the shoe comes apart as visitors scroll: the upper, the insole, the midsole and the outsole float away from each other, each with its own label. Below it a colour picker changes the shoe and the whole band around it. A shop page, a full page for each colour, a page that explains every part and what a new one costs, the story of the brand, and an order form that already knows which shoe or part was picked.",
       "signature": "The shoe comes apart as you scroll",
       "pages": [
@@ -184,7 +184,7 @@
         "Order"
       ],
       "requires": {
-        "unysonplus": "3.0.96",
+        "unysonplus": "3.0.98",
         "theme": "unysonplus-theme",
         "extensions": [
           "animation-engine",
@@ -195,7 +195,7 @@
       },
       "photos": "AI-generated pictures made for this template, free to use; details in photo-sources.json",
       "preview": "https://templates.unysonplus.com/korrane/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/korrane-v1.0.1/korrane.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/korrane-v1.0.2/korrane.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/korrane/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/korrane/thumb.mp4",
       "previews": [
@@ -207,7 +207,7 @@
         "https://templates.unysonplus.com/_gallery/korrane/shoe-page.jpg",
         "https://templates.unysonplus.com/_gallery/korrane/the-parts.jpg",
         "https://templates.unysonplus.com/_gallery/korrane/our-story.jpg",
-        "https://templates.unysonplus.com/_gallery/korrane/phone.jpg"
+        "https://templates.unysonplus.com/_gallery/korrane/phone-2.jpg"
       ]
     },
     "mara-lindqvist": {
@@ -215,7 +215,7 @@
       "title": "Mara Lindqvist",
       "category": "Portfolio",
       "tier": "free",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "A portfolio for a brand and editorial designer. On the home page, pointing at a project's name brings its work in beside the pointer. A work grid, a full case study, an About page with the process, and a contact form where clients pick what they need and their budget.",
       "signature": "Hover image list",
       "pages": [
@@ -226,7 +226,7 @@
         "Contact"
       ],
       "requires": {
-        "unysonplus": "3.0.92",
+        "unysonplus": "3.0.98",
         "theme": "unysonplus-theme",
         "extensions": [
           "animation-engine",
@@ -237,7 +237,7 @@
       },
       "photos": "Pixabay Content License (free for commercial use, no credit required); the portfolio pieces are made for this template",
       "preview": "https://templates.unysonplus.com/mara-lindqvist/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/mara-lindqvist-v1.0.0/mara-lindqvist.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/mara-lindqvist-v1.0.1/mara-lindqvist.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/mara-lindqvist/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/mara-lindqvist/thumb.mp4",
       "previews": [
@@ -246,7 +246,7 @@
         "https://templates.unysonplus.com/_gallery/mara-lindqvist/work.jpg",
         "https://templates.unysonplus.com/_gallery/mara-lindqvist/case.jpg",
         "https://templates.unysonplus.com/_gallery/mara-lindqvist/contact.jpg",
-        "https://templates.unysonplus.com/_gallery/mara-lindqvist/phone.jpg"
+        "https://templates.unysonplus.com/_gallery/mara-lindqvist/phone-2.jpg"
       ]
     },
     "morrowfell": {
@@ -254,7 +254,7 @@
       "title": "Morrowfell",
       "category": "Hospitality",
       "tier": "free",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "A site for a small mountain hotel. The home page opens on the peak behind the hotel, and as visitors scroll the light moves from dawn to noon to night while the clock shows what is happening at that hour: breakfast, a walk, the sauna, supper by the fire. Three rooms with their prices and a full page for one of them, a page for the food, walks from the door, and a booking page with a request form that already knows which room was picked.",
       "signature": "Scroll through a day at the hotel",
       "pages": [
@@ -266,7 +266,7 @@
         "Book or ask"
       ],
       "requires": {
-        "unysonplus": "3.0.96",
+        "unysonplus": "3.0.98",
         "theme": "unysonplus-theme",
         "extensions": [
           "animation-engine",
@@ -277,7 +277,7 @@
       },
       "photos": "Pixabay photos and video stills (Pixabay Content License); sources in photo-sources.json",
       "preview": "https://templates.unysonplus.com/morrowfell/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/morrowfell-v1.0.1/morrowfell.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/morrowfell-v1.0.2/morrowfell.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/morrowfell/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/morrowfell/thumb.mp4",
       "previews": [
@@ -299,7 +299,7 @@
       "title": "Odalyne",
       "category": "Beauty",
       "tier": "free",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "A site for a small nail polish brand. On the home page visitors pick one of six bottles and the colour spreads across the picture: the nails, the background and the buttons all change to that shade, and one click shows it up close on the hand. A shop with every shade, a full page for each colour, a step-by-step guide to applying it, the story of the brand, and an order form that already knows which shade was picked.",
       "signature": "Pick a shade and the whole page changes colour",
       "pages": [
@@ -316,7 +316,7 @@
         "Contact"
       ],
       "requires": {
-        "unysonplus": "3.0.96",
+        "unysonplus": "3.0.98",
         "theme": "unysonplus-theme",
         "extensions": [
           "animation-engine",
@@ -327,7 +327,7 @@
       },
       "photos": "Our own 3D renders (bottles, ribbons) and AI-generated hand pictures, free to use; details in photo-sources.json",
       "preview": "https://templates.unysonplus.com/odalyne/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/odalyne-v1.0.1/odalyne.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/odalyne-v1.0.2/odalyne.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/odalyne/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/odalyne/thumb.mp4",
       "previews": [
@@ -339,7 +339,7 @@
         "https://templates.unysonplus.com/_gallery/odalyne/shade-page.jpg",
         "https://templates.unysonplus.com/_gallery/odalyne/how-to-apply.jpg",
         "https://templates.unysonplus.com/_gallery/odalyne/our-story.jpg",
-        "https://templates.unysonplus.com/_gallery/odalyne/phone.jpg"
+        "https://templates.unysonplus.com/_gallery/odalyne/phone-2.jpg"
       ]
     }
   }
