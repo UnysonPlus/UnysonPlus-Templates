@@ -324,14 +324,7 @@ html.upw-fullbleed { overflow-x: clip; }
 	.upw-story .fw-row { display: block; }
 	.upw-story .upw-story-media { position: static; height: auto; }
 	.upw-story .upw-story-layers { height: auto; }
-	/* Every picture stands in the stack, so each one shows whole: the per-style rules that hide a waiting picture
-	 * (faded, clipped, moved away, turned, blurred, masked by the blinds) must not leave an empty space here. */
-	.upw-story .upw-story-layer { position: relative; left: 0 !important; opacity: 1 !important; transform: none !important; -webkit-clip-path: none !important; clip-path: none !important; filter: none !important; }
-	.upw-story[data-story-style="blinds"] .upw-story-layer { -webkit-mask-image: none !important; mask-image: none !important; }
-	.upw-story[data-story-style="liquid"].sc-liquid-on .upw-story-layer { opacity: 1 !important; }
-	.upw-story[data-story-style="liquid"] .sc-liquid-canvas { display: none; }
-	/* A frame sequence is one picture in many frames, not a stack of them: only the current frame. */
-	.upw-story[data-story-style="frame_sequence"] .upw-story-layer:not(.is-active) { display: none; }
+	.upw-story .upw-story-layer { position: relative; opacity: 1; }
 	.upw-story .upw-story-step { min-height: 0; }
 	.upw-story-progress { display: none; }
 }
