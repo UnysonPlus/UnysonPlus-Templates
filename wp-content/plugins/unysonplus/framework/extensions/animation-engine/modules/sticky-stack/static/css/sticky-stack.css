@@ -1,0 +1,31 @@
+/* UnysonPlus Animation Engine — Sticky Card Stack (11 styles). Sticky tops + transforms set by JS. */
+.upw-sticky-stack .upw-ss-card {
+	transition: transform .12s linear, opacity .12s linear, filter .12s linear;
+	will-change: transform, opacity, filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.upw-sticky-stack .upw-ss-card {
+		position: static !important;
+		transform: none !important;
+		opacity: 1 !important;
+		filter: none !important;
+	}
+}
+
+/* Tilted / fanned stack styles rotate cards past the screen edge; clip the stack sideways only
+   (overflow-x: clip keeps position: sticky working, unlike overflow: hidden). */
+.upw-sticky-stack { overflow-x: clip; }
+
+/* A Flexbox whose items sit side by side: one above the other, full width, for the stack. Its gap stays. */
+.upw-ss-col.upw-ss-col {
+	display: flex !important;
+	flex-direction: column !important;
+	flex-wrap: nowrap !important;
+}
+.upw-ss-col.upw-ss-col > * {
+	flex: 0 0 auto !important;
+	width: 100% !important;
+	max-width: 100% !important;
+}
+.fw-flex > .upw-ss-col { flex-grow: 1 !important; }

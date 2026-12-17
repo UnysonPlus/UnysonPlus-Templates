@@ -1,0 +1,30 @@
+/* Animation Engine — Physics Effects base styles. The motion is JS-driven (physics.js);
+   here we only set the drag affordances. `will-change` is applied inline by the runtime. */
+
+.sc-phys--draggable {
+	cursor: grab;
+	-webkit-user-select: none;
+	user-select: none;
+	touch-action: none;
+}
+.sc-phys--draggable:active {
+	cursor: grabbing;
+}
+/* Keyboard drag (accessibility): the runtime makes drag/slingshot elements focusable — show a
+   clear focus ring so keyboard users can tell what they're about to move with the arrow keys. */
+.upw-phys-kbd:focus-visible {
+	outline: 2px solid #2f74e6;
+	outline-offset: 3px;
+}
+
+/* Reduced motion: the runtime skips physics entirely, so nothing to animate here. */
+
+/* Tilting / swinging / thrown elements can lean past the screen edge; clip their section sideways so
+   the page never gets wider than a phone (overflow-x: clip makes no scroll container). */
+section:has([data-phys]),
+.fw-page-builder-content > .fw-flexbox:has([data-phys]) { overflow-x: clip; }
+
+/* Gravity Pile: items fall in from above the top edge, so the element clips them. */
+.upw-pile { overflow: hidden; overflow: clip; }
+.upw-pile--drag .upw-pile__item { cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.upw-pile--drag.is-dragging, .upw-pile--drag.is-dragging * { cursor: grabbing !important; }

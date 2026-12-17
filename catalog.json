@@ -385,6 +385,54 @@
         "https://templates.unysonplus.com/_gallery/odalyne/our-story.jpg",
         "https://templates.unysonplus.com/_gallery/odalyne/phone-2.jpg"
       ]
+    },
+    "plonk": {
+      "slug": "plonk",
+      "title": "Plonk",
+      "category": "Agency",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A site for a creative agency. The letters of its name and five of its jobs fall onto the home page as solid things: pick one up and throw it, or click it to read the job. Below, the jobs come past as a stack of full-screen cards, the services are set in type that grows with their weight, and the last word drops a heap of common briefs. Five job pages, a studio page with the team and the way they work, and a brief form that asks how heavy the job is.",
+      "signature": "Work you can pick up and throw",
+      "pages": [
+        "Home",
+        "Work",
+        "Tumbo",
+        "Slowcoach",
+        "Suddy",
+        "Kickabout",
+        "Murmur",
+        "Studio",
+        "Drop us a line"
+      ],
+      "requires": {
+        "unysonplus": "3.0.98",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "contact-forms",
+          "page-builder",
+          "shortcodes"
+        ]
+      },
+      "photos": "3D pictures made for this template; no outside photos",
+      "preview": "https://templates.unysonplus.com/plonk/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/plonk-v1.0.0/plonk.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/plonk/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/plonk/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/plonk/home.jpg",
+        "https://templates.unysonplus.com/_gallery/plonk/job.jpg",
+        "https://templates.unysonplus.com/_gallery/plonk/services.jpg",
+        "https://templates.unysonplus.com/_gallery/plonk/brief.jpg",
+        "https://templates.unysonplus.com/_gallery/plonk/work.jpg",
+        "https://templates.unysonplus.com/_gallery/plonk/tumbo.jpg",
+        "https://templates.unysonplus.com/_gallery/plonk/murmur.jpg",
+        "https://templates.unysonplus.com/_gallery/plonk/studio.jpg",
+        "https://templates.unysonplus.com/_gallery/plonk/contact.jpg",
+        "https://templates.unysonplus.com/_gallery/plonk/phone.jpg",
+        "https://templates.unysonplus.com/_gallery/plonk/phone-2.jpg"
+      ]
     }
   }
 }
