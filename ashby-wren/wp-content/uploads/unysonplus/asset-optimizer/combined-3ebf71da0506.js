@@ -306,7 +306,7 @@ var sentinel = document.createElement( 'div' );
 sentinel.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none;';
 header.parentNode.insertBefore( sentinel, header );
 var io = new IntersectionObserver( function ( entries ) {
-header.classList.toggle( 'is-stuck', ! entries[0].isIntersecting );
+header.classList.toggle( 'is-stuck', ! entries[0].isIntersecting && ! header.classList.contains( 'is-resting' ) );
 }, { threshold: 0 } );
 io.observe( sentinel );
 }
@@ -588,23 +588,56 @@ return;
 if ( window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
 return;
 }
-var lastY = window.pageYOffset || document.documentElement.scrollTop || 0;
+var TOLERANCE = 5;
+var rests = header.classList.contains( 'site-header--transparent' ) &&
+header.classList.contains( 'header-sticky' ) &&
+! header.classList.contains( 'site-header--topbar-unstick' );
+var lastY = scrollTop();
 var ticking = false;
+function scrollTop() {
+return Math.max( window.pageYOffset || document.documentElement.scrollTop || 0, 0 );
+}
+function rest() {
+if ( rests && ! header.classList.contains( 'is-resting' ) ) {
+header.classList.add( 'is-resting' );
+header.classList.remove( 'is-stuck' );
+}
+}
+function stick() {
+if ( header.classList.contains( 'is-resting' ) ) {
+header.classList.remove( 'is-resting' );
+header.classList.add( 'is-stuck' );
+}
+}
 function headerBusy() {
 return header.contains( document.activeElement ) ||
 !! header.querySelector( '[aria-expanded="true"]' );
 }
 function update() {
-var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+var y = scrollTop();
 var threshold = Math.max( header.offsetHeight || 0, 60 );
-if ( y > lastY && y > threshold && ! headerBusy() ) {
-header.classList.add( 'is-hidden' );
-} else {
-header.classList.remove( 'is-hidden' );
-}
-lastY = y < 0 ? 0 : y;
 ticking = false;
+if ( y < 1 ) {
+rest();
+header.classList.remove( 'is-hidden' );
+lastY = y;
+} else if ( headerBusy() ) {
+stick();
+header.classList.remove( 'is-hidden' );
+lastY = y;
+} else if ( y <= threshold ) {
+header.classList.remove( 'is-hidden' );
+lastY = y;
+} else if ( Math.abs( y - lastY ) >= TOLERANCE ) {
+if ( y < lastY ) { stick(); }
+header.classList.toggle( 'is-hidden', y > lastY );
+lastY = y;
 }
+}
+if ( lastY < 1 ) { rest(); }
+header.addEventListener( 'focusin', function () {
+if ( scrollTop() >= 1 ) { update(); }
+} );
 window.addEventListener( 'scroll', function () {
 if ( ! ticking ) {
 window.requestAnimationFrame( update );

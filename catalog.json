@@ -7,7 +7,7 @@
       "title": "Ashby Wren",
       "category": "Real estate",
       "tier": "free",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "A site for a small agency that sells fine country and coastal houses. On the home page the season's residences slide sideways as you scroll, and the whole page takes on a colour to suit each house. A grid of every residence, a full page for one house with its facts and a photo gallery, an about page with the team and the two offices, and a form to arrange a viewing or ask for a valuation.",
       "signature": "Residences that slide sideways and recolour the page",
       "pages": [
@@ -29,7 +29,7 @@
       },
       "photos": "Pixabay photos (free for commercial use, no credit needed); sources in photo-sources.json",
       "preview": "https://templates.unysonplus.com/ashby-wren/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ashby-wren-v1.0.2/ashby-wren.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ashby-wren-v1.0.3/ashby-wren.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/ashby-wren/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/ashby-wren/thumb.mp4",
       "previews": [
@@ -132,7 +132,7 @@
       "title": "Ember & Rye",
       "category": "Restaurant",
       "tier": "free",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "A wood-fired restaurant and bakery. Every page opens with a burning reveal, the menu's photo follows the course you are reading, a day at the fire scrolls sideways, and guests book a table from the Visit page.",
       "signature": "Burning reveal",
       "pages": [
@@ -153,7 +153,7 @@
       },
       "photos": "Pixabay Content License (free for commercial use, no credit required)",
       "preview": "https://templates.unysonplus.com/ember-rye/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ember-rye-v1.0.2/ember-rye.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ember-rye-v1.0.3/ember-rye.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/ember-rye/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/ember-rye/thumb.mp4",
       "previews": [
@@ -215,7 +215,7 @@
       "title": "Larkmelt",
       "category": "Food and drink",
       "tier": "free",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "A site for a small drinking chocolate bar. The home page pours one cup from start to finish: chocolate, then cream, then warm sauce run down through four bright colours with dripping edges, and scrolling sets the pace. A menu where every drink has its own cup, the story of how the chocolate is made, opening hours with directions and common questions, and an order form that already knows which drink was picked. Importing it needs the Template Library extension 1.1.15 or later.",
       "signature": "A cup that fills as you scroll",
       "pages": [
@@ -237,7 +237,7 @@
       },
       "photos": "3D pictures made for this template; no outside photos",
       "preview": "https://templates.unysonplus.com/larkmelt/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/larkmelt-v1.0.2/larkmelt.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/larkmelt-v1.0.3/larkmelt.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/larkmelt/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/larkmelt/thumb.mp4",
       "previews": [
@@ -343,7 +343,7 @@
       "title": "Odalyne",
       "category": "Beauty",
       "tier": "free",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "A site for a small nail polish brand. On the home page visitors pick one of six bottles and the colour spreads across the picture: the nails, the background and the buttons all change to that shade, and one click shows it up close on the hand. A shop with every shade, a full page for each colour, a step-by-step guide to applying it, the story of the brand, and an order form that already knows which shade was picked.",
       "signature": "Pick a shade and the whole page changes colour",
       "pages": [
@@ -371,7 +371,7 @@
       },
       "photos": "Our own 3D renders (bottles, ribbons) and AI-generated hand pictures, free to use; details in photo-sources.json",
       "preview": "https://templates.unysonplus.com/odalyne/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/odalyne-v1.0.2/odalyne.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/odalyne-v1.0.3/odalyne.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/odalyne/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/odalyne/thumb.mp4",
       "previews": [
@@ -436,7 +436,7 @@
       "title": "Plonk",
       "category": "Agency",
       "tier": "free",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "A site for a creative agency. The letters of its name and five of its jobs fall onto the home page as solid things: pick one up and throw it, or click it to read the job. Below, the jobs come past as a stack of full-screen cards, the services are set in type that grows with their weight, and the last word drops a heap of common briefs. Five job pages, a studio page with the team and the way they work, and a brief form that asks how heavy the job is.",
       "signature": "Work you can pick up and throw",
       "pages": [
@@ -462,7 +462,7 @@
       },
       "photos": "3D pictures made for this template; no outside photos",
       "preview": "https://templates.unysonplus.com/plonk/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/plonk-v1.0.0/plonk.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/plonk-v1.0.1/plonk.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/plonk/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/plonk/thumb.mp4",
       "previews": [
