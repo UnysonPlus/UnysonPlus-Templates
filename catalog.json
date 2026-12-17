@@ -432,6 +432,55 @@
         "https://templates.unysonplus.com/_gallery/odalyne/phone-2.jpg"
       ]
     },
+    "otto-brannick": {
+      "slug": "otto-brannick",
+      "title": "Otto Brannick",
+      "category": "Portfolio",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A portfolio for one person who builds websites. A conference badge hangs from a printed strap beside the headline: visitors can pull it, throw it and turn it over, and it turns by itself as they scroll. Below it are three jobs with their own pages (a theatre seat map, a ferry timetable, a pool booking page), a strap of conference passes that swing when pushed, prices in plain sight, a page about how a job goes, and a contact form. Woven blue, claret felt and white paper textures throughout. Importing it needs the Template Library extension 1.1.15 or later and the Animation Engine 1.6.17 or later.",
+      "signature": "A name badge you can pull, throw and turn over",
+      "pages": [
+        "Home",
+        "Work",
+        "Harbour Row Theatre",
+        "Skerry Ferries",
+        "Lido Nine",
+        "About",
+        "Contact"
+      ],
+      "requires": {
+        "unysonplus": "3.0.98",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "contact-forms",
+          "page-builder",
+          "shortcodes"
+        ]
+      },
+      "photos": "Free photos from Pixabay (commercial use allowed, no credit needed); the project pictures were drawn for this template",
+      "preview": "https://templates.unysonplus.com/otto-brannick/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/otto-brannick-v1.0.0/otto-brannick.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/otto-brannick/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/otto-brannick/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/otto-brannick/home.jpg",
+        "https://templates.unysonplus.com/_gallery/otto-brannick/badge-back.jpg",
+        "https://templates.unysonplus.com/_gallery/otto-brannick/passes.jpg",
+        "https://templates.unysonplus.com/_gallery/otto-brannick/theatre.jpg",
+        "https://templates.unysonplus.com/_gallery/otto-brannick/jobs.jpg",
+        "https://templates.unysonplus.com/_gallery/otto-brannick/prices.jpg",
+        "https://templates.unysonplus.com/_gallery/otto-brannick/work.jpg",
+        "https://templates.unysonplus.com/_gallery/otto-brannick/theatre-page.jpg",
+        "https://templates.unysonplus.com/_gallery/otto-brannick/ferries-page.jpg",
+        "https://templates.unysonplus.com/_gallery/otto-brannick/lido-page.jpg",
+        "https://templates.unysonplus.com/_gallery/otto-brannick/about.jpg",
+        "https://templates.unysonplus.com/_gallery/otto-brannick/contact.jpg",
+        "https://templates.unysonplus.com/_gallery/otto-brannick/phone.jpg",
+        "https://templates.unysonplus.com/_gallery/otto-brannick/phone-2.jpg"
+      ]
+    },
     "pennick-vale": {
       "slug": "pennick-vale",
       "title": "Pennick Vale",
