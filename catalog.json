@@ -298,8 +298,8 @@
       "title": "Merrin Row",
       "category": "Healthcare",
       "tier": "free",
-      "version": "1.0.0",
-      "description": "A site for a small clinic with a heart doctor, a dentist and a physiotherapist. A heartbeat starts under the three of them on the home page; as you scroll, the same line runs on and draws a heart, a tooth and a knee, each beside its prices, and ends under the first free appointment. A board of free times with tabs, where every Book link opens the form with the treatment and time already filled in. Every treatment with its price and length, a page for the three doctors, opening hours, how to get there, a first visit in four steps, and questions asked at the desk. Importing it needs the Template Library extension 1.1.15 or later and the Animation Engine 1.6.15 or later.",
+      "version": "1.0.1",
+      "description": "A site for a small clinic with a heart doctor, a dentist and a physiotherapist. A heartbeat starts under the three of them on the home page; as you scroll, the same line runs on and draws a heart, a tooth and a knee, each beside its prices, and ends under the first free appointment. A board of free times with tabs, where every Book link opens the form with the treatment and time already filled in. Every treatment with its price and length, a page for the three doctors, opening hours, how to get there, a first visit in four steps, and questions asked at the desk. Importing it needs the Template Library extension 1.1.15 or later and the Animation Engine 1.6.17 or later.",
       "signature": "One line that draws a heart, a tooth and a knee down the page",
       "pages": [
         "Home",
@@ -320,7 +320,7 @@
       },
       "photos": "Free photos from Pixabay (commercial use allowed, no credit needed)",
       "preview": "https://templates.unysonplus.com/merrin-row/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/merrin-row-v1.0.0/merrin-row.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/merrin-row-v1.0.1/merrin-row.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/merrin-row/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/merrin-row/thumb.mp4",
       "previews": [
