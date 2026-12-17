@@ -386,6 +386,51 @@
         "https://templates.unysonplus.com/_gallery/odalyne/phone-2.jpg"
       ]
     },
+    "pennick-vale": {
+      "slug": "pennick-vale",
+      "title": "Pennick Vale",
+      "category": "Professional services",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A site for a small law firm that speaks plainly. The home page opens on a dense contract clause; as you scroll, a pen strikes it out word by word until five highlighted words are left and grow into the headline: Before you sign, ask us. Prices for every kind of document, legal sentences next to what they really mean, a page for each lawyer with their own phone number, how the work goes from first photo to reply, and a form that takes a photo or PDF and already knows which subject was picked. Importing it needs the Template Library extension 1.1.15 or later and the Animation Engine 1.6.14 or later.",
+      "signature": "Small print struck out until the headline is left",
+      "pages": [
+        "Home",
+        "What we do",
+        "People",
+        "How it works",
+        "Ask a lawyer"
+      ],
+      "requires": {
+        "unysonplus": "3.0.98",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "contact-forms",
+          "page-builder",
+          "shortcodes"
+        ]
+      },
+      "photos": "Free photos from Pixabay (commercial use allowed, no credit needed)",
+      "preview": "https://templates.unysonplus.com/pennick-vale/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/pennick-vale-v1.0.0/pennick-vale.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/pennick-vale/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/pennick-vale/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/pennick-vale/home.jpg",
+        "https://templates.unysonplus.com/_gallery/pennick-vale/strike.jpg",
+        "https://templates.unysonplus.com/_gallery/pennick-vale/headline.jpg",
+        "https://templates.unysonplus.com/_gallery/pennick-vale/prices.jpg",
+        "https://templates.unysonplus.com/_gallery/pennick-vale/sentences.jpg",
+        "https://templates.unysonplus.com/_gallery/pennick-vale/lawyers.jpg",
+        "https://templates.unysonplus.com/_gallery/pennick-vale/what-we-do.jpg",
+        "https://templates.unysonplus.com/_gallery/pennick-vale/people.jpg",
+        "https://templates.unysonplus.com/_gallery/pennick-vale/how-it-works.jpg",
+        "https://templates.unysonplus.com/_gallery/pennick-vale/ask.jpg",
+        "https://templates.unysonplus.com/_gallery/pennick-vale/phone.jpg",
+        "https://templates.unysonplus.com/_gallery/pennick-vale/phone-2.jpg"
+      ]
+    },
     "plonk": {
       "slug": "plonk",
       "title": "Plonk",
