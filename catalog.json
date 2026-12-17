@@ -215,7 +215,7 @@
       "title": "Larkmelt",
       "category": "Food and drink",
       "tier": "free",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "A site for a small drinking chocolate bar. The home page pours one cup from start to finish: chocolate, then cream, then warm sauce run down through four bright colours with dripping edges, and scrolling sets the pace. A menu where every drink has its own cup, the story of how the chocolate is made, opening hours with directions and common questions, and an order form that already knows which drink was picked. Importing it needs the Template Library extension 1.1.15 or later.",
       "signature": "A cup that fills as you scroll",
       "pages": [
@@ -237,7 +237,7 @@
       },
       "photos": "3D pictures made for this template; no outside photos",
       "preview": "https://templates.unysonplus.com/larkmelt/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/larkmelt-v1.0.0/larkmelt.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/larkmelt-v1.0.1/larkmelt.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/larkmelt/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/larkmelt/thumb.mp4",
       "previews": [
