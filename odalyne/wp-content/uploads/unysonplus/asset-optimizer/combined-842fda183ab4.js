@@ -1073,13 +1073,84 @@ return w || img.naturalWidth;
 function part( img ) {
 return img ? file( img ).then( function ( blob ) { return { img: img, blob: blob, w: fileWidth( img ) }; } ) : Promise.resolve( null );
 }
+function work( tally ) {
+function bmp( blob, w ) {
+var o = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' };
+if ( w ) { o.resizeWidth = w; o.resizeQuality = 'high'; }
+return createImageBitmap( blob, o );
+}
+function px( blob, w, h ) {
+return bmp( blob, w ).then( function ( b ) {
+var x = new OffscreenCanvas( w, h ).getContext( '2d', { willReadFrequently: true } );
+x.drawImage( b, 0, 0, w, h );
+b.close();
+return x.getImageData( 0, 0, w, h ).data;
+} );
+}
+self.onmessage = function ( e ) {
+var d = e.data;
+function done( out, move ) { self.postMessage( { id: d.id, out: out }, move || [] ); }
+function fail() { done( null ); }
+try {
+if ( d.measure ) {
+Promise.all( [ px( d.blob, d.w, d.h ), d.mask ? px( d.mask, d.w, d.h ) : null ] ).then( function ( r ) {
+done( tally( r[ 0 ], r[ 1 ], d.w, d.h ) );
+} ).catch( fail );
+} else {
+bmp( d.blob, d.w ).then( function ( b ) { done( b, [ b ] ); } ).catch( fail );
+}
+} catch ( err ) { fail(); }
+};
+}
+var helper = null, helperUrl = '', helperOff = false, asked = {}, askId = 0, idle = 0;
+function dismiss( broken ) {
+var waiting = asked;
+if ( helper ) { helper.terminate(); }
+helper = null;
+asked = {};
+if ( broken ) { helperOff = true; }
+Object.keys( waiting ).forEach( function ( k ) { waiting[ k ]( null ); } );
+}
+function ask( msg ) {
+if ( helperOff || ! window.Worker || ! window.Blob || ! window.URL || ! URL.createObjectURL ) { return Promise.resolve( null ); }
+try {
+if ( ! helper ) {
+helperUrl = helperUrl || URL.createObjectURL( new Blob( [ '(' + work + ')(' + tally + ')' ], { type: 'text/javascript' } ) );
+helper = new Worker( helperUrl );
+helper.onmessage = function ( e ) {
+var f = asked[ e.data.id ];
+delete asked[ e.data.id ];
+if ( f ) { f( e.data.out ); }
+clearTimeout( idle );
+if ( ! Object.keys( asked ).length ) { idle = setTimeout( function () { dismiss( false ); }, 8000 ); }
+};
+helper.onerror = function ( e ) {
+if ( e && e.preventDefault ) { e.preventDefault(); }
+dismiss( true );
+};
+}
+} catch ( e ) {
+helper = null;
+helperOff = true;
+return Promise.resolve( null );
+}
+return new Promise( function ( ok ) {
+msg.id = ++askId;
+asked[ msg.id ] = ok;
+clearTimeout( idle );
+helper.postMessage( msg );
+} );
+}
 function bitmap( pic, width ) {
 if ( ! pic.blob ) { return Promise.resolve( null ); }
+return ask( { blob: pic.blob, w: width } ).then( function ( made ) {
+if ( made ) { return made; }
 var o = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' };
 if ( width ) { o.resizeWidth = width; o.resizeQuality = 'high'; }
 try {
 return createImageBitmap( pic.blob, o ).catch( function () { return null; } );
-} catch ( e ) { return Promise.resolve( null ); }
+} catch ( e ) { return null; }
+} );
 }
 function pixels( src, w, h ) {
 var c = document.createElement( 'canvas' );
@@ -1089,12 +1160,8 @@ var x = c.getContext( '2d', { willReadFrequently: true } );
 x.drawImage( src, 0, 0, w, h );
 return x.getImageData( 0, 0, w, h ).data;
 }
-function measure( pic, mask ) {
-var img = pic.img, w = 360, h = Math.min( 2900, Math.max( 1, Math.round( w * img.naturalHeight / img.naturalWidth ) ) );
-return Promise.all( [ bitmap( pic, w ), mask ? bitmap( mask, w ) : null ] ).then( function ( small ) {
-var p = pixels( small[ 0 ] || img, w, h ), out = { alpha: 0, edge: [ 0, 0, 0 ] }, prod = [], back = [], low = [], i, n = w * h;
-var m = mask ? pixels( small[ 1 ] || mask.img, w, h ) : null;
-small.forEach( function ( b ) { if ( b && b.close ) { b.close(); } } );
+function tally( p, m, w, h ) {
+var out = { alpha: 0, edge: [ 0, 0, 0 ] }, prod = [], back = [], low = [], i, n = w * h;
 for ( i = 0; m && i < n; i++ ) { if ( m[ i * 4 + 3 ] < 128 ) { out.alpha = 1; break; } }
 for ( i = 0; i < n; i++ ) {
 var j = i * 4, keep = 0, pr = 0;
@@ -1120,13 +1187,27 @@ q = ( keys[ k ] % 1048576 ) * 4;
 s[ 0 ] += p[ q ]; s[ 1 ] += p[ q + 1 ]; s[ 2 ] += p[ q + 2 ];
 count++;
 }
-return s.map( function ( v ) { return v / 255 / count; } );
+return [ s[ 0 ] / 255 / count, s[ 1 ] / 255 / count, s[ 2 ] / 255 / count ];
 }
 out.prod = typical( prod, .55, .9 ) || [ .5, .5, .5 ];
 out.back = typical( back, .5, .9 ) || [ .5, .5, .5 ];
 out.edge = typical( low, 0, 1 ) || out.back;
 return out;
+}
+function measure( pic, mask ) {
+var img = pic.img, w = 360, h = Math.min( 2900, Math.max( 1, Math.round( w * img.naturalHeight / img.naturalWidth ) ) );
+function here() {
+return Promise.all( [ bitmap( pic, w ), mask ? bitmap( mask, w ) : null ] ).then( function ( small ) {
+var p = pixels( small[ 0 ] || img, w, h ), m = mask ? pixels( small[ 1 ] || mask.img, w, h ) : null;
+small.forEach( function ( b ) { if ( b && b.close ) { b.close(); } } );
+return tally( p, m, w, h );
 } );
+}
+if ( ! pic.blob || ( mask && ! mask.blob ) ) { return here(); }
+return ask( { measure: 1, blob: pic.blob, mask: mask ? mask.blob : null, w: w, h: h } ).then( function ( out ) { return out || here(); } );
+}
+function pair( r ) {
+return Promise.all( [ part( r[ 0 ] ), part( r[ 1 ] ) ] ).then( function ( q ) { return { img: q[ 0 ], mask: q[ 1 ] }; } );
 }
 function start( root ) {
 if ( root.shadeOn ) { return; }
@@ -1149,11 +1230,17 @@ var canvas = $( '.sc-shade__canvas' ), gl = null;
 try { gl = canvas.getContext( 'webgl', { antialias: false, alpha: true, premultipliedAlpha: true } ); } catch ( e ) {}
 if ( ! gl || ! cfg.mask ) { plain(); return; }
 var built = build( gl ), par = gl.getExtension( 'KHR_parallel_shader_compile' );
+var ready = photo.complete && photo.naturalWidth ? Promise.resolve( photo ) : new Promise( function ( ok, no ) {
+photo.addEventListener( 'load', function () { ok( photo ); }, { once: true } );
+photo.addEventListener( 'error', no, { once: true } );
+} );
+var first = Promise.all( [ ready, load( cfg.mask ) ] ).then( pair );
+first.catch( function () {} );
 var go = function () {
 var prog = finish( gl, built );
 if ( prog ) { begin( prog ); } else { plain(); }
 };
-if ( ! par ) { go(); return; }
+if ( ! par ) { gl.flush(); first.then( go, go ); return; }
 ( function wait() {
 if ( gl.isContextLost() ) { plain(); return; }
 if ( gl.getProgramParameter( built, par.COMPLETION_STATUS_KHR ) ) { go(); } else { requestAnimationFrame( wait ); }
@@ -1234,9 +1321,6 @@ swatches.forEach( function ( b, k ) { if ( ! shades[ k ].color ) { b.style.setPr
 pics[ i ] = p;
 } );
 }
-function pair( r ) {
-return Promise.all( [ part( r[ 0 ] ), part( r[ 1 ] ) ] ).then( function ( q ) { return { img: q[ 0 ], mask: q[ 1 ] }; } );
-}
 function wide() {
 if ( ! cfg.over ) { return; }
 var top = root.getBoundingClientRect().top + window.pageYOffset;
@@ -1266,7 +1350,12 @@ fit = [ x, y, iw, iw * cfg.ratio ];
 if ( spots ) {
 [ 'left', 'top', 'width', 'height' ].forEach( function ( k, i ) { spots.style[ k ] = fit[ i ] + 'px'; } );
 }
-if ( live ) { words( false ); kick(); upload().then( kick ); }
+if ( live ) {
+words( false );
+frame( performance.now() );
+kick();
+upload().then( kick );
+}
 }
 function words( speak ) {
 var s = shades[ cur ];
@@ -1467,11 +1556,7 @@ var n = c.querySelector( '.sc-shade__name' );
 } );
 }
 words( false );
-var ready = photo.complete && photo.naturalWidth ? Promise.resolve( photo ) : new Promise( function ( ok, no ) {
-photo.addEventListener( 'load', function () { ok( photo ); }, { once: true } );
-photo.addEventListener( 'error', no, { once: true } );
-} );
-Promise.all( [ ready, load( cfg.mask ) ] ).then( pair ).then( function ( p ) {
+first.then( function ( p ) {
 return learn( 0, p );
 } ).then( function () {
 if ( dead ) { return null; }

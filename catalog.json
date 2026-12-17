@@ -389,7 +389,7 @@
       "title": "Odalyne",
       "category": "Beauty",
       "tier": "free",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "A site for a small nail polish brand. On the home page visitors pick one of six bottles and the colour spreads across the picture: the nails, the background and the buttons all change to that shade, and one click shows it up close on the hand. A shop with every shade, a full page for each colour, a step-by-step guide to applying it, the story of the brand, and an order form that already knows which shade was picked.",
       "signature": "Pick a shade and the whole page changes colour",
       "pages": [
@@ -417,7 +417,7 @@
       },
       "photos": "Our own 3D renders (bottles, ribbons) and AI-generated hand pictures, free to use; details in photo-sources.json",
       "preview": "https://templates.unysonplus.com/odalyne/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/odalyne-v1.0.3/odalyne.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/odalyne-v1.0.4/odalyne.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/odalyne/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/odalyne/thumb.mp4",
       "previews": [

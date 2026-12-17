@@ -815,12 +815,24 @@ root.burnOn = true;
 var canvas = root.querySelector( '.sc-burn__fire' );
 var gl = canvas && canvas.getContext( 'webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' } );
 if ( ! gl ) { root.classList.add( 'is-plain' ); return; }
+var info = gl.getExtension( 'WEBGL_debug_renderer_info' );
+var soft = /swiftshader|llvmpipe|software|basic render/i.test( info ? String( gl.getParameter( info.UNMASKED_RENDERER_WEBGL ) ) : '' );
+if ( soft ) {
+var fresh = canvas.cloneNode( false ), gl2 = fresh.getContext( 'webgl2', { antialias: false, alpha: false, preserveDrawingBuffer: true } );
+if ( gl2 ) {
+var lose = gl.getExtension( 'WEBGL_lose_context' );
+if ( lose ) { lose.loseContext(); }
+canvas.parentNode.replaceChild( fresh, canvas );
+canvas = fresh;
+gl = gl2;
+}
+}
 var began = performance.now();
 var pf = build( gl, FIRE ), ph = build( gl, HEAT ), par = gl.getExtension( 'KHR_parallel_shader_compile' );
 var ready = function () {
 var fire = finish( gl, pf ), heat = finish( gl, ph );
 if ( ! fire || ! heat ) { root.classList.add( 'is-plain' ); return; }
-live( root, canvas, gl, fire, heat, performance.now() - began < 600 );
+live( root, canvas, gl, fire, heat, performance.now() - began < 600, soft );
 };
 if ( ! par ) { ready(); return; }
 ( function wait() {
@@ -829,7 +841,7 @@ if ( gl.getProgramParameter( pf, par.COMPLETION_STATUS_KHR ) && gl.getProgramPar
 requestAnimationFrame( wait );
 }() );
 }
-function live( root, canvas, gl, fire, heat, quick ) {
+function live( root, canvas, gl, fire, heat, quick, soft ) {
 var scenes = [].map.call( root.querySelectorAll( '.sc-burn__scene' ), function ( el ) {
 return { el: el, img: el.querySelector( '.sc-burn__photo' ), title: el.querySelector( '.sc-burn__title' ), kind: el.querySelector( '.sc-burn__photo' ) ? 0 : 1, w: 1, h: 1 };
 } );
@@ -838,7 +850,7 @@ var scroll = root.getAttribute( 'data-play' ) === 'scroll';
 var usePointer = root.getAttribute( 'data-pointer' ) === '1';
 var col = rgb( getComputedStyle( root ).getPropertyValue( '--burn-color' ).trim() || '#ff5b1f' );
 scenes.forEach( function ( s ) { s.ink = s.title ? getComputedStyle( s.title ).color : '#fff'; } );
-root.classList.add( 'is-live' );
+if ( ! soft ) { root.classList.add( 'is-live' ); }
 var quad = gl.createBuffer();
 gl.bindBuffer( gl.ARRAY_BUFFER, quad );
 gl.bufferData( gl.ARRAY_BUFFER, new Float32Array( [ -1, -1, 3, -1, -1, 3 ] ), gl.STATIC_DRAW );
@@ -883,10 +895,54 @@ return { t: t, f: f };
 } );
 var W = 1, H = 1, dpr = 1;
 var quality = 1, small = true, full = 1, step = 0, gaps = [], skip = 2, late = 0, FLOOR = .5;
-var info = gl.getExtension( 'WEBGL_debug_renderer_info' );
-var soft = /swiftshader|llvmpipe|software|basic render/i.test( info ? String( gl.getParameter( info.UNMASKED_RENDERER_WEBGL ) ) : '' );
-var lastPos = -1, drawn = false;
-if ( soft ) { step = 2; small = false; }
+var lastPos = -1, drawn = false, plain = null, back = null, job = 0, busy = false;
+if ( soft ) {
+step = 2; small = false;
+back = document.createElement( 'canvas' );
+plain = document.createElement( 'canvas' );
+plain.className = canvas.className;
+plain.setAttribute( 'aria-hidden', 'true' );
+canvas.parentNode.insertBefore( plain, canvas.nextSibling );
+canvas.style.visibility = 'hidden';
+}
+function when( next ) {
+if ( ! gl.fenceSync ) { next(); return; }
+var sign = gl.fenceSync( gl.SYNC_GPU_COMMANDS_COMPLETE, 0 ), since = performance.now();
+gl.flush();
+( function look() {
+if ( gl.isContextLost() ) { busy = false; return; }
+if ( gl.getSyncParameter( sign, gl.SYNC_STATUS ) === gl.SIGNALED || performance.now() - since > 5000 ) { gl.deleteSync( sign ); next(); return; }
+setTimeout( look, 4 );
+}() );
+}
+function strips( done ) {
+var mine = ++job, w = canvas.width, h = canvas.height, y = 0, rows = 16, to;
+busy = true;
+if ( back.width !== w || back.height !== h ) { back.width = w; back.height = h; }
+to = back.getContext( '2d' );
+gl.enable( gl.SCISSOR_TEST );
+function piece() {
+if ( mine !== job ) { return; }
+if ( gl.isContextLost() ) { busy = false; return; }
+var t = performance.now(), n = Math.min( rows, h - y );
+gl.scissor( 0, h - y - n, w, n );
+gl.drawArrays( gl.TRIANGLES, 0, 3 );
+when( function () {
+if ( mine !== job ) { return; }
+to.drawImage( canvas, 0, y, w, n, 0, y, w, n );
+y += n;
+rows = Math.max( 4, Math.min( 160, Math.round( rows * Math.max( .4, Math.min( 2, 22 / Math.max( 1, performance.now() - t ) ) ) ) ) );
+if ( y < h ) { setTimeout( piece, 0 ); return; }
+gl.disable( gl.SCISSOR_TEST );
+if ( plain.width !== w || plain.height !== h ) { plain.width = w; plain.height = h; }
+plain.getContext( '2d' ).drawImage( back, 0, 0 );
+busy = false;
+root.classList.add( 'is-live' );
+done();
+} );
+}
+piece();
+}
 function pace( gap ) {
 if ( step > 1 ) { return; }
 if ( skip > 0 ) { skip--; return; }
@@ -946,6 +1002,7 @@ dpr = small ? Math.min( dpr, FLOOR ) : Math.max( Math.min( dpr, FLOOR ), dpr * q
 canvas.width = Math.max( 1, Math.round( W * dpr ) );
 canvas.height = Math.max( 1, Math.round( H * dpr ) );
 scenes.forEach( function ( s ) { s.stale = true; } );
+if ( busy ) { job++; busy = false; drawn = false; gl.disable( gl.SCISSOR_TEST ); }
 }
 size();
 if ( document.fonts && document.fonts.ready ) { document.fonts.ready.then( size ); }
@@ -996,9 +1053,16 @@ var i = Math.min( Math.floor( pos ), Math.max( 0, last1 - 1 ) ), f = pos - i;
 var prog = Math.max( 0, Math.min( 1, ( f - .22 ) / .7 ) );
 var A = scenes[ i ], B = scenes[ Math.min( i + 1, last1 ) ], kindA = A.kind, seed = i;
 if ( soft ) {
+if ( busy ) { return; }
 var change = ! drawn || pos !== lastPos || ( moved && now - moved < 2200 ) || A.upload || A.stale || B.upload || B.stale;
-lastPos = pos;
 if ( ! change ) { return; }
+var due = [ A, B ].filter( function ( s ) { return s.upload || s.stale; } )[ 0 ];
+if ( due ) {
+drawn = false;
+if ( due.upload ) { due.upload(); } else { drawText( due ); }
+return;
+}
+lastPos = pos;
 drawn = true;
 }
 var lit = ignite ? Math.min( 1, ( now - born ) / 2400 ) : 1;
@@ -1006,10 +1070,12 @@ var intro = lit < 1 && i === 0 && prog === 0;
 if ( intro ) { B = A; kindA = 2; prog = 1 - Math.pow( 1 - lit, 2.2 ); seed = 9; }
 var on = intro && lit < .55 ? -1 : ( ! intro && f > .5 && prog > .42 ? Math.min( i + 1, last1 ) : i );
 if ( ! intro && prog > .12 && prog < .8 ) { on = -1; }
-if ( on !== shown ) {
+var show = function () {
+if ( on === shown ) { return; }
 shown = on;
 scenes.forEach( function ( s, k ) { s.el.classList.toggle( 'is-on', k === on ); } );
-}
+};
+if ( ! soft ) { show(); }
 var still = now - moved, to = still < 180 ? mouse : null, seg = [ -9, -9, -9, -9 ], add = 0;
 if ( usePointer && ! intro && last1 > 0 ) {
 if ( ! to && ! soft && ( ! mouse || still > 3500 ) ) {
@@ -1059,7 +1125,7 @@ gl.uniform1f( u.seed, seed );
 gl.uniform1f( u.embers, root.getAttribute( 'data-embers' ) === '1' ? 1 : 0 );
 gl.uniform1f( u.glow, A.kind === 1 || ( prog > 0 && prog < 1 ) ? 1 : .25 );
 gl.uniform3f( u.col, col[ 0 ], col[ 1 ], col[ 2 ] );
-gl.drawArrays( gl.TRIANGLES, 0, 3 );
+if ( soft ) { strips( show ); } else { gl.drawArrays( gl.TRIANGLES, 0, 3 ); }
 }
 function go() {
 if ( seen && ! running && ! document.hidden ) {
