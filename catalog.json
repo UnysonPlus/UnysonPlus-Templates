@@ -210,6 +210,50 @@
         "https://templates.unysonplus.com/_gallery/korrane/phone-2.jpg"
       ]
     },
+    "larkmelt": {
+      "slug": "larkmelt",
+      "title": "Larkmelt",
+      "category": "Food and drink",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A site for a small drinking chocolate bar. The home page pours one cup from start to finish: chocolate, then cream, then warm sauce run down through four bright colours with dripping edges, and scrolling sets the pace. A menu where every drink has its own cup, the story of how the chocolate is made, opening hours with directions and common questions, and an order form that already knows which drink was picked. Importing it needs the Template Library extension 1.1.15 or later.",
+      "signature": "A cup that fills as you scroll",
+      "pages": [
+        "Home",
+        "Menu",
+        "Our chocolate",
+        "Find us",
+        "Order ahead"
+      ],
+      "requires": {
+        "unysonplus": "3.0.98",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "contact-forms",
+          "page-builder",
+          "shortcodes"
+        ]
+      },
+      "photos": "3D pictures made for this template; no outside photos",
+      "preview": "https://templates.unysonplus.com/larkmelt/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/larkmelt-v1.0.0/larkmelt.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/larkmelt/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/larkmelt/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/larkmelt/home.jpg",
+        "https://templates.unysonplus.com/_gallery/larkmelt/pour.jpg",
+        "https://templates.unysonplus.com/_gallery/larkmelt/cream.jpg",
+        "https://templates.unysonplus.com/_gallery/larkmelt/finished.jpg",
+        "https://templates.unysonplus.com/_gallery/larkmelt/cups.jpg",
+        "https://templates.unysonplus.com/_gallery/larkmelt/menu.jpg",
+        "https://templates.unysonplus.com/_gallery/larkmelt/chocolate.jpg",
+        "https://templates.unysonplus.com/_gallery/larkmelt/find-us.jpg",
+        "https://templates.unysonplus.com/_gallery/larkmelt/order.jpg",
+        "https://templates.unysonplus.com/_gallery/larkmelt/phone.jpg",
+        "https://templates.unysonplus.com/_gallery/larkmelt/phone-2.jpg"
+      ]
+    },
     "mara-lindqvist": {
       "slug": "mara-lindqvist",
       "title": "Mara Lindqvist",
