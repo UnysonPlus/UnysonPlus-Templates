@@ -573,6 +573,51 @@
         "https://templates.unysonplus.com/_gallery/plonk/phone.jpg",
         "https://templates.unysonplus.com/_gallery/plonk/phone-2.jpg"
       ]
+    },
+    "sarn-vey": {
+      "slug": "sarn-vey",
+      "title": "Sarn & Vey",
+      "category": "Shop",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A website for a small jeweller who makes rings to order. The page opens with a diamond ring putting itself together in a flash of light. Scroll on, and a rough sapphire is cut into a finished stone, with its 57 facets counted as they appear. Four rings can be turned by dragging, a bill shows where the price of one ring goes, and the making is told week by week. Further pages cover the rings, how a commission works, reworking old stones, and visiting, with a contact form. Deep plum, lilac and yellow, set in one warm serif. Importing it needs the Template Library extension 1.1.15 or later and the Animation Engine 1.6.20 or later.",
+      "signature": "A sapphire cut facet by facet as you scroll",
+      "pages": [
+        "Home",
+        "Rings",
+        "Made for you",
+        "Old stones",
+        "Visit the bench"
+      ],
+      "requires": {
+        "unysonplus": "3.0.98",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "contact-forms",
+          "page-builder",
+          "shortcodes"
+        ]
+      },
+      "photos": "Free photos from Pixabay (commercial use allowed, no credit needed); the rings and stones were made in 3D for this template",
+      "preview": "https://templates.unysonplus.com/sarn-vey/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/sarn-vey-v1.0.0/sarn-vey.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/sarn-vey/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/sarn-vey/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/sarn-vey/home.jpg",
+        "https://templates.unysonplus.com/_gallery/sarn-vey/cut.jpg",
+        "https://templates.unysonplus.com/_gallery/sarn-vey/cut-end.jpg",
+        "https://templates.unysonplus.com/_gallery/sarn-vey/rings-four.jpg",
+        "https://templates.unysonplus.com/_gallery/sarn-vey/price.jpg",
+        "https://templates.unysonplus.com/_gallery/sarn-vey/wide.jpg",
+        "https://templates.unysonplus.com/_gallery/sarn-vey/rings.jpg",
+        "https://templates.unysonplus.com/_gallery/sarn-vey/made-for-you.jpg",
+        "https://templates.unysonplus.com/_gallery/sarn-vey/old-stones.jpg",
+        "https://templates.unysonplus.com/_gallery/sarn-vey/visit.jpg",
+        "https://templates.unysonplus.com/_gallery/sarn-vey/phone.jpg",
+        "https://templates.unysonplus.com/_gallery/sarn-vey/phone-2.jpg"
+      ]
     }
   }
 }
