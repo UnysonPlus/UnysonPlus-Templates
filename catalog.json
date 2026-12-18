@@ -344,7 +344,7 @@
       "title": "Morrowfell",
       "category": "Hospitality",
       "tier": "free",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "A site for a small mountain hotel. The home page opens on the peak behind the hotel, and as visitors scroll the light moves from dawn to noon to night while the clock shows what is happening at that hour: breakfast, a walk, the sauna, supper by the fire. Three rooms with their prices and a full page for one of them, a page for the food, walks from the door, and a booking page with a request form that already knows which room was picked.",
       "signature": "Scroll through a day at the hotel",
       "pages": [
@@ -367,7 +367,7 @@
       },
       "photos": "Pixabay photos and video stills (Pixabay Content License); sources in photo-sources.json",
       "preview": "https://templates.unysonplus.com/morrowfell/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/morrowfell-v1.0.2/morrowfell.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/morrowfell-v1.0.3/morrowfell.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/morrowfell/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/morrowfell/thumb.mp4",
       "previews": [
@@ -389,7 +389,7 @@
       "title": "Odalyne",
       "category": "Beauty",
       "tier": "free",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "description": "A site for a small nail polish brand. On the home page visitors pick one of six bottles and the colour spreads across the picture: the nails, the background and the buttons all change to that shade, and one click shows it up close on the hand. A shop with every shade, a full page for each colour, a step-by-step guide to applying it, the story of the brand, and an order form that already knows which shade was picked.",
       "signature": "Pick a shade and the whole page changes colour",
       "pages": [
@@ -417,7 +417,7 @@
       },
       "photos": "Our own 3D renders (bottles, ribbons) and AI-generated hand pictures, free to use; details in photo-sources.json",
       "preview": "https://templates.unysonplus.com/odalyne/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/odalyne-v1.0.5/odalyne.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/odalyne-v1.0.6/odalyne.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/odalyne/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/odalyne/thumb.mp4",
       "previews": [

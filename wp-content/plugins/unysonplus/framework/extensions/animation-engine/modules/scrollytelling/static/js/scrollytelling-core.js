@@ -60,75 +60,50 @@
 		wrap.setAttribute('aria-hidden', 'true');
 		var api = { update: function () {} };
 
-		var frameList = (bcfg.type === 'sequence' && bcfg.frames && bcfg.frames.length > 1) ? bcfg.frames : null;
-		if (bcfg.type === 'sequence' && (frameList || bcfg.pattern)) {
+		var list = bcfg.type === 'sequence' && bcfg.frames && bcfg.frames.length > 1 ? bcfg.frames : [];
+		if (bcfg.type === 'sequence' && !list.length && bcfg.pattern) {
+			for (var f = 0; f < Math.max(2, bcfg.count | 0); f++) {
+				var num = String((bcfg.start | 0) + f);
+				while (num.length < (bcfg.pad | 0)) { num = '0' + num; }
+				list.push(bcfg.pattern.replace('%d', num));
+			}
+		}
+		// A lighter set of the same film for phones.
+		if (list.length && bcfg.phone && bcfg.phone.length > 1 && mql('(max-width: 767px)').matches) { list = bcfg.phone; }
+		if (list.length && window.upwFrames) {
 			var canvas = document.createElement('canvas');
 			wrap.appendChild(canvas);
 			var ctx2d = canvas.getContext('2d');
-			var count = frameList ? frameList.length : Math.max(2, bcfg.count | 0);
-			var start = bcfg.start | 0;
-			var pad = bcfg.pad | 0;
-			var frames = new Array(count);
-			var current = -1, pending = -1;
-			function src(i) {
-				if (frameList) { return frameList[i]; }
-				var n = String(start + i);
-				while (pad && n.length < pad) { n = '0' + n; }
-				return bcfg.pattern.replace('%d', n);
-			}
-			function draw(img) {
-				var w = canvas.clientWidth || wrap.clientWidth, h = canvas.clientHeight || wrap.clientHeight;
-				if (!w || !h || !img || !img.naturalWidth) { return; }
-				var dpr = Math.min(2, window.devicePixelRatio || 1);
-				if (canvas.width !== (w * dpr) | 0) { canvas.width = (w * dpr) | 0; canvas.height = (h * dpr) | 0; }
-				var cw = canvas.width, ch = canvas.height;
-				var s = (bcfg.fit === 'contain' ? Math.min : Math.max)(cw / img.naturalWidth, ch / img.naturalHeight);
-				var dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+			var want = 0, shown = -1, cw = 0, ch = 0;
+			// Draws the wanted picture, or the closest one that is here.
+			var paint = function () {
+				var i = film.nearest(want), img = film.pic[i];
+				if (i < 0 || i === shown) { return; }
+				if (!cw) {
+					var dpr = Math.min(2, window.devicePixelRatio || 1);
+					cw = (canvas.clientWidth * dpr) | 0; ch = (canvas.clientHeight * dpr) | 0;
+					if (!cw || !ch) { cw = 0; return; }
+					if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+				}
+				var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+				if (!iw || !ih) { return; }
+				var s = (bcfg.fit === 'contain' ? Math.min : Math.max)(cw / iw, ch / ih);
+				shown = i;
 				ctx2d.clearRect(0, 0, cw, ch);
-				ctx2d.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
-			}
-			function load(i, cb) {
-				if (frames[i]) {
-					var had = frames[i];
-					if (cb && had.complete) { cb(had); }
-					else if (cb) { had.addEventListener('load', function () { cb(had); }, { once: true }); } // asked for, still on its way
-					return;
-				}
-				var img = new Image();
-				img.decoding = 'async';
-				img.onload = function () { cb && cb(img); };
-				img.src = src(i);
-				frames[i] = img;
-			}
-			// Warm the sequence in coarse passes so scrubbing has nearby frames early.
-			var strides = [Math.max(1, Math.floor(count / 12)), Math.max(1, Math.floor(count / 48)), 1];
-			(function warm(si, i) {
-				if (si >= strides.length) { return; }
-				var st = strides[si];
-				function step(j) {
-					if (j >= count) { warm(si + 1, 0); return; }
-					load(j, null);
-					setTimeout(function () { step(j + st); }, 12);
-				}
-				step(i);
-			})(0, 0);
-			api.update = function (p) {
-				var idx = Math.max(0, Math.min(count - 1, Math.round(p * (count - 1))));
-				if (idx === current) { return; }
-				pending = idx;
-				load(idx, function (img) {
-					if (pending !== idx) { return; }
-					current = idx;
-					draw(img);
-				});
-				if (frames[idx] && frames[idx].complete && frames[idx].naturalWidth) { current = idx; draw(frames[idx]); }
+				ctx2d.drawImage(img, (cw - iw * s) / 2, (ch - ih * s) / 2, iw * s, ih * s);
 			};
-			var onResize = function () { current = -1; api.update(lastP); };
-			var lastP = 0;
-			var origUpdate = api.update;
-			api.update = function (p) { lastP = p; origUpdate(p); };
+			// Gradual loading, decoding around the current picture (static/js/upw-frames.js).
+			var film = window.upwFrames({ el: el, frames: list, wait: true, paint: paint });
+			var started = false;
+			api.update = function (p) {
+				want = Math.max(0, Math.min(list.length - 1, Math.round(p * (list.length - 1))));
+				film.focus(want);
+				if (!started) { started = true; film.load(want); }
+				paint();
+			};
+			var onResize = function () { cw = 0; shown = -1; paint(); };
 			window.addEventListener('resize', onResize);
-			teardown.push(function () { window.removeEventListener('resize', onResize); });
+			teardown.push(function () { window.removeEventListener('resize', onResize); film.stop(); });
 		} else if (bcfg.type === 'video' && bcfg.url) {
 			var video = document.createElement('video');
 			video.muted = true; video.playsInline = true; video.preload = 'auto';
@@ -152,6 +127,87 @@
 			wrap.appendChild(im);
 		}
 		return { el: wrap, update: api.update };
+	}
+
+	/* ---- Scene menu: the names of the scenes with a progress line. Real buttons, in reading order. ---- */
+	function buildMenu(el, row, beats, teardown) {
+		var mcfg = {};
+		try { mcfg = JSON.parse(window.atob(el.getAttribute('data-story-menu') || '')); } catch (e) {}
+		var names = mcfg.names || [];
+		var nav = document.createElement('nav');
+		nav.className = 'upw-story-menu';
+		nav.setAttribute('aria-label', mcfg.label || 'Scenes');
+		if (mcfg.colour) { nav.style.setProperty('--story-menu-on', mcfg.colour); }
+		var items = beats.map(function (s, k) {
+			var h = s.querySelector('h1, h2, h3, h4, h5, h6');
+			var b = document.createElement('button');
+			var t = document.createElement('span');
+			b.type = 'button';
+			t.textContent = names[k] || (h && h.textContent.trim()) || (mcfg.scene || 'Scene %d').replace('%d', k + 1);
+			b.appendChild(t);
+			b.addEventListener('click', function () { go(k); });
+			nav.appendChild(b);
+			return b;
+		});
+		el.classList.add('upw-story--menu');
+		row.appendChild(nav);
+
+		// Phones stack the scenes instead of pinning them (a site may keep the pin): the menu then follows the scene
+		// in the middle of the screen, over a background of its own.
+		var stacked = false, on = -1;
+		function measure() {
+			stacked = getComputedStyle(row).position.indexOf('sticky') < 0;
+			nav.classList.toggle('is-stacked', stacked);
+			// Only the current name shows when they do not all fit.
+			nav.classList.remove('is-compact');
+			if (window.innerWidth < 768 || items.some(function (b) { return b.firstChild.scrollWidth > b.firstChild.clientWidth + 1; })) { nav.classList.add('is-compact'); }
+			if (stacked && !el.classList.contains('upw-story--has-backdrop')) {
+				for (var n = row, c = ''; n && n.nodeType === 1; n = n.parentElement) {
+					c = getComputedStyle(n).backgroundColor;
+					if (c && c !== 'transparent' && !/, ?0\)$/.test(c)) { break; }
+					c = '';
+				}
+				nav.style.setProperty('--story-menu-bg', c || '#fff');
+			}
+		}
+		function go(k) {
+			var y;
+			if (stacked) { y = beats[k].getBoundingClientRect().top + window.pageYOffset; }
+			else {
+				// The middle of the scene's share of the scroll, where it stands complete; the first one opens the story.
+				var run = Math.max(1, el.offsetHeight - (window.innerHeight || 1));
+				y = el.getBoundingClientRect().top + window.pageYOffset + (k ? run * (k + 0.5) / beats.length : 1);
+			}
+			if (window.__upwLenis && typeof window.__upwLenis.scrollTo === 'function') { window.__upwLenis.scrollTo(y); }
+			else { window.scrollTo({ top: y, behavior: 'smooth' }); }
+		}
+		measure();
+		window.addEventListener('resize', measure);
+		if (document.fonts && document.fonts.ready) { document.fonts.ready.then(measure); }
+		teardown.push(function () { window.removeEventListener('resize', measure); });
+
+		return { update: function (vh, p) {
+			var i = Math.min(beats.length - 1, Math.floor(p * beats.length));
+			var parts = beats.map(function (s, k) { return p * beats.length - k; });
+			if (stacked) {
+				i = 0;
+				parts = beats.map(function (s, k) {
+					var b = s.getBoundingClientRect(), f = (vh / 2 - b.top) / (b.height || 1);
+					if (f >= 0) { i = k; }
+					return f;
+				});
+			}
+			items.forEach(function (b, k) {
+				var f = Math.max(0, Math.min(1, parts[k])).toFixed(3);
+				if (b.__f !== f) { b.__f = f; b.style.setProperty('--f', f); }
+			});
+			if (i === on) { return; }
+			on = i;
+			items.forEach(function (b, k) {
+				b.classList.toggle('is-active', k === i);
+				if (k === i) { b.setAttribute('aria-current', 'true'); } else { b.removeAttribute('aria-current'); }
+			});
+		} };
 	}
 
 	/* ---- Full-screen Stage layout: every column is a scene; backdrop scrubs behind ---- */
@@ -229,7 +285,8 @@
 
 		// Progress rail (dots = scenes; click scrolls to that scene's segment).
 		var rail = null, dots = [];
-		if (prog !== 'none') {
+		var menu = prog === 'menu' ? buildMenu(el, row, beats, teardown) : null;
+		if (prog !== 'none' && !menu) {
 			rail = document.createElement('div');
 			rail.className = 'upw-story-progress upw-story-progress--' + (prog === 'bar' ? 'bar' : 'dots');
 			rail.setAttribute('aria-hidden', 'true');
@@ -342,6 +399,7 @@
 			var p = Math.max(0, Math.min(1, -r.top / runway));
 			if (p === lastP) { return; } // no scroll change while pinned → skip the whole read/write pass
 			lastP = p;
+			if (menu) { menu.update(vh, p); }
 			el.__storyProgress = p;           // publish for child scrubbers (galleries, group moves)
 			el.style.setProperty('--story-progress', p.toFixed(4));
 			activate(Math.min(beats.length - 1, Math.floor(p * beats.length)));
@@ -367,7 +425,9 @@
 		var offView = window.upwInView(el, function (v) { inView = v; if (inView) { run(); } else { stop(); } }, { threshold: 0 });
 		teardown.push(function () { stop(); offView(); });
 		activate(0);
-		if (backdrop) { backdrop.update(0); }
+		if (menu) { menu.update(window.innerHeight || 1, 0); }
+		// The film opens where the page is (a reload keeps the scroll position).
+		if (backdrop) { var at0 = el.getBoundingClientRect(); backdrop.update(Math.max(0, Math.min(1, -at0.top / Math.max(1, at0.height - (window.innerHeight || 1))))); }
 		bdApply(0);
 		requestAnimationFrame(function () {
 			requestAnimationFrame(function () { el.classList.remove('upw-story--boot'); });
