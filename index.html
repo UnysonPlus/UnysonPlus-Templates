@@ -67,6 +67,7 @@ button.btn{background:none;cursor:pointer}button.card__dl{text-decoration:underl
 @media (max-width:560px){.bar nav a[href="#import"]{display:none}}
 /* See the editor: one window, filled from the button that opened it */
 .see{--h:172px;width:min(1280px,100vw - 32px,(100dvh - var(--h)) * 1.6);max-width:none;max-height:none;padding:0;border:0;border-radius:12px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 30px 90px rgba(10,13,14,.45)}
+.see:has(.see__ps:not([hidden])){--h:228px}
 .see::backdrop{background:rgba(10,13,14,.72)}
 body:has(.see[open]){overflow:hidden}
 .see__top{display:flex;align-items:center;gap:1rem;padding:.7rem 1rem}
@@ -75,13 +76,17 @@ body:has(.see[open]){overflow:hidden}
 .see__tabs button{min-height:34px;padding:.4rem .9rem;border:0;border-radius:6px;background:none;font:700 13px/1 Montserrat,sans-serif;color:var(--grey);cursor:pointer}
 .see__tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(28,30,34,.16)}
 .see__x{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:none;cursor:pointer}.see__x:hover{background:#eef2f1}
+.see__ps{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.1rem;padding:.55rem 1rem .7rem;border-top:1px solid #eef2f1;font-size:13px;line-height:1.35;color:var(--grey)}.see__ps[hidden]{display:none}
+.see__ps ul{display:flex;gap:.9rem;margin:0;padding:0;list-style:none}.see__ps li{display:flex;align-items:center;gap:.4rem;font-weight:600;color:var(--ink)}
+.see__ps b{display:grid;place-items:center;width:34px;height:34px;border:3px solid #0cce6b;border-radius:50%;background:#e6f9ef;font:700 12px/1 Montserrat,sans-serif;color:#007a3d}
+.see__ps a{font-weight:700;color:#00806b}
 .see__pane{position:relative;aspect-ratio:16/10;background:#1d2327}.see__pane[hidden]{display:none}
 .see__pane video{width:100%;height:100%}
 .see__pane--wp{overflow:auto;overscroll-behavior:contain;background:#f0f0f1}.see__pane--wp img{width:100%;height:auto}
 .see__pause{position:absolute;left:12px;bottom:12px;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:rgba(10,13,14,.72);color:#fff;cursor:pointer}
 .see__end{display:flex;align-items:center;gap:.6rem;padding:.8rem 1rem}.see__end p{margin:0 auto 0 0;font-size:13.5px;line-height:1.45;color:var(--grey)}
 .see__end .btn{min-height:40px;padding-inline:1.1rem;white-space:nowrap}.see__end .btn--line{border:1.5px solid #b9c2c0;color:var(--ink)}.see__end .btn--line:hover{border-color:var(--ink)}
-@media (max-width:700px){.see{width:calc(100vw - 16px)}.see__top{flex-wrap:wrap;gap:.5rem;padding:.6rem .75rem}.see__tabs{order:3;width:100%}.see__tabs button{flex:1;min-height:40px}
+@media (max-width:700px){.see__ps{padding:.55rem .75rem .7rem}.see__ps ul{flex-wrap:wrap;gap:.45rem .8rem}.see{width:calc(100vw - 16px)}.see__top{flex-wrap:wrap;gap:.5rem;padding:.6rem .75rem}.see__tabs{order:3;width:100%}.see__tabs button{flex:1;min-height:40px}
 	.see__pane--wp{aspect-ratio:auto;height:calc(100dvh - 300px)}.see__pane--wp img{width:900px;max-width:none}.see__end{flex-wrap:wrap;padding:.75rem}.see__end p{width:100%}.see__end .btn{flex:1}}
 /* how to import */
 .band{background:var(--mint);padding:clamp(2.5rem,6vw,4rem) var(--wrap)}
@@ -137,7 +142,7 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 					<p class="card__fx">Residences that slide sideways and recolour the page · 5 pages</p>
 					<div class="card__actions card__actions--3">
 						<a class="btn btn--primary" href="ashby-wren/" target="_blank" rel="noopener">Live preview<span class="sr"> (opens in a new tab)</span></a>
-						<button class="btn btn--light" type="button" aria-haspopup="dialog" data-see="ashby-wren" data-title="Ashby Wren" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ashby-wren-v1.0.3/ashby-wren.zip">See the editor</button>
+						<button class="btn btn--light" type="button" aria-haspopup="dialog" data-see="ashby-wren" data-title="Ashby Wren" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ashby-wren-v1.0.3/ashby-wren.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-ashby-wren/im92p5wxys32gz6swgmx67">See the editor</button>
 						<a class="btn btn--light" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ashby-wren-v1.0.3/ashby-wren.zip">Download</a>
 					</div>
 				</div>
@@ -146,7 +151,7 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="ashby-wren/" target="_blank" rel="noopener">Ashby Wren<span class="sr"> (opens in a new tab)</span></a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Real estate</span>
-				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="ashby-wren" data-title="Ashby Wren" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ashby-wren-v1.0.3/ashby-wren.zip">See the editor</button>
+				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="ashby-wren" data-title="Ashby Wren" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ashby-wren-v1.0.3/ashby-wren.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-ashby-wren/im92p5wxys32gz6swgmx67">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ashby-wren-v1.0.3/ashby-wren.zip">Download</a>
 			</div>
 		</li>
@@ -206,7 +211,7 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 					<p class="card__fx">Burning reveal · 4 pages</p>
 					<div class="card__actions card__actions--3">
 						<a class="btn btn--primary" href="ember-rye/" target="_blank" rel="noopener">Live preview<span class="sr"> (opens in a new tab)</span></a>
-						<button class="btn btn--light" type="button" aria-haspopup="dialog" data-see="ember-rye" data-title="Ember &amp; Rye" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ember-rye-v1.0.3/ember-rye.zip">See the editor</button>
+						<button class="btn btn--light" type="button" aria-haspopup="dialog" data-see="ember-rye" data-title="Ember &amp; Rye" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ember-rye-v1.0.3/ember-rye.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-ember-rye/1gyhg0xmthfykhhx7m8pzn">See the editor</button>
 						<a class="btn btn--light" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ember-rye-v1.0.3/ember-rye.zip">Download</a>
 					</div>
 				</div>
@@ -215,7 +220,7 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="ember-rye/" target="_blank" rel="noopener">Ember &amp; Rye<span class="sr"> (opens in a new tab)</span></a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Restaurant</span>
-				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="ember-rye" data-title="Ember &amp; Rye" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ember-rye-v1.0.3/ember-rye.zip">See the editor</button>
+				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="ember-rye" data-title="Ember &amp; Rye" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ember-rye-v1.0.3/ember-rye.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-ember-rye/1gyhg0xmthfykhhx7m8pzn">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ember-rye-v1.0.3/ember-rye.zip">Download</a>
 			</div>
 		</li>
@@ -252,7 +257,7 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 					<p class="card__fx">A cup that fills as you scroll · 5 pages</p>
 					<div class="card__actions card__actions--3">
 						<a class="btn btn--primary" href="larkmelt/" target="_blank" rel="noopener">Live preview<span class="sr"> (opens in a new tab)</span></a>
-						<button class="btn btn--light" type="button" aria-haspopup="dialog" data-see="larkmelt" data-title="Larkmelt" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/larkmelt-v1.0.3/larkmelt.zip">See the editor</button>
+						<button class="btn btn--light" type="button" aria-haspopup="dialog" data-see="larkmelt" data-title="Larkmelt" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/larkmelt-v1.0.3/larkmelt.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-larkmelt/yayj8rn4ktmwmh0alfmwzv">See the editor</button>
 						<a class="btn btn--light" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/larkmelt-v1.0.3/larkmelt.zip">Download</a>
 					</div>
 				</div>
@@ -261,7 +266,7 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="larkmelt/" target="_blank" rel="noopener">Larkmelt<span class="sr"> (opens in a new tab)</span></a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Food and drink</span>
-				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="larkmelt" data-title="Larkmelt" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/larkmelt-v1.0.3/larkmelt.zip">See the editor</button>
+				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="larkmelt" data-title="Larkmelt" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/larkmelt-v1.0.3/larkmelt.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-larkmelt/yayj8rn4ktmwmh0alfmwzv">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/larkmelt-v1.0.3/larkmelt.zip">Download</a>
 			</div>
 		</li>
@@ -275,7 +280,7 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 					<p class="card__fx">Hover image list · 5 pages</p>
 					<div class="card__actions card__actions--3">
 						<a class="btn btn--primary" href="mara-lindqvist/" target="_blank" rel="noopener">Live preview<span class="sr"> (opens in a new tab)</span></a>
-						<button class="btn btn--light" type="button" aria-haspopup="dialog" data-see="mara-lindqvist" data-title="Mara Lindqvist" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/mara-lindqvist-v1.0.1/mara-lindqvist.zip">See the editor</button>
+						<button class="btn btn--light" type="button" aria-haspopup="dialog" data-see="mara-lindqvist" data-title="Mara Lindqvist" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/mara-lindqvist-v1.0.1/mara-lindqvist.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-mara-lindqvist/402mlkt0mr6vpyvd4vudda">See the editor</button>
 						<a class="btn btn--light" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/mara-lindqvist-v1.0.1/mara-lindqvist.zip">Download</a>
 					</div>
 				</div>
@@ -284,7 +289,7 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="mara-lindqvist/" target="_blank" rel="noopener">Mara Lindqvist<span class="sr"> (opens in a new tab)</span></a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Portfolio</span>
-				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="mara-lindqvist" data-title="Mara Lindqvist" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/mara-lindqvist-v1.0.1/mara-lindqvist.zip">See the editor</button>
+				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="mara-lindqvist" data-title="Mara Lindqvist" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/mara-lindqvist-v1.0.1/mara-lindqvist.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-mara-lindqvist/402mlkt0mr6vpyvd4vudda">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/mara-lindqvist-v1.0.1/mara-lindqvist.zip">Download</a>
 			</div>
 		</li>
@@ -298,7 +303,7 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 					<p class="card__fx">One line that draws a heart, a tooth and a knee down the page · 5 pages</p>
 					<div class="card__actions card__actions--3">
 						<a class="btn btn--primary" href="merrin-row/" target="_blank" rel="noopener">Live preview<span class="sr"> (opens in a new tab)</span></a>
-						<button class="btn btn--light" type="button" aria-haspopup="dialog" data-see="merrin-row" data-title="Merrin Row" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/merrin-row-v1.0.1/merrin-row.zip">See the editor</button>
+						<button class="btn btn--light" type="button" aria-haspopup="dialog" data-see="merrin-row" data-title="Merrin Row" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/merrin-row-v1.0.1/merrin-row.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-merrin-row/embw4y4cxpg1803gw6v8h8">See the editor</button>
 						<a class="btn btn--light" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/merrin-row-v1.0.1/merrin-row.zip">Download</a>
 					</div>
 				</div>
@@ -307,7 +312,7 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="merrin-row/" target="_blank" rel="noopener">Merrin Row<span class="sr"> (opens in a new tab)</span></a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Healthcare</span>
-				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="merrin-row" data-title="Merrin Row" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/merrin-row-v1.0.1/merrin-row.zip">See the editor</button>
+				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="merrin-row" data-title="Merrin Row" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/merrin-row-v1.0.1/merrin-row.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-merrin-row/embw4y4cxpg1803gw6v8h8">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/merrin-row-v1.0.1/merrin-row.zip">Download</a>
 			</div>
 		</li>
@@ -344,8 +349,8 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 					<p class="card__fx">Pick a shade and the whole page changes colour · 11 pages</p>
 					<div class="card__actions card__actions--3">
 						<a class="btn btn--primary" href="odalyne/" target="_blank" rel="noopener">Live preview<span class="sr"> (opens in a new tab)</span></a>
-						<button class="btn btn--light" type="button" aria-haspopup="dialog" data-see="odalyne" data-title="Odalyne" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/odalyne-v1.0.4/odalyne.zip">See the editor</button>
-						<a class="btn btn--light" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/odalyne-v1.0.4/odalyne.zip">Download</a>
+						<button class="btn btn--light" type="button" aria-haspopup="dialog" data-see="odalyne" data-title="Odalyne" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/odalyne-v1.0.5/odalyne.zip">See the editor</button>
+						<a class="btn btn--light" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/odalyne-v1.0.5/odalyne.zip">Download</a>
 					</div>
 				</div>
 			</div>
@@ -353,8 +358,8 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="odalyne/" target="_blank" rel="noopener">Odalyne<span class="sr"> (opens in a new tab)</span></a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Beauty</span>
-				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="odalyne" data-title="Odalyne" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/odalyne-v1.0.4/odalyne.zip">See the editor</button>
-				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/odalyne-v1.0.4/odalyne.zip">Download</a>
+				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="odalyne" data-title="Odalyne" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/odalyne-v1.0.5/odalyne.zip">See the editor</button>
+				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/odalyne-v1.0.5/odalyne.zip">Download</a>
 			</div>
 		</li>
 		<li class="card" data-cat="Portfolio">
@@ -390,7 +395,7 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 					<p class="card__fx">Small print struck out until the headline is left · 5 pages</p>
 					<div class="card__actions card__actions--3">
 						<a class="btn btn--primary" href="pennick-vale/" target="_blank" rel="noopener">Live preview<span class="sr"> (opens in a new tab)</span></a>
-						<button class="btn btn--light" type="button" aria-haspopup="dialog" data-see="pennick-vale" data-title="Pennick Vale" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/pennick-vale-v1.0.0/pennick-vale.zip">See the editor</button>
+						<button class="btn btn--light" type="button" aria-haspopup="dialog" data-see="pennick-vale" data-title="Pennick Vale" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/pennick-vale-v1.0.0/pennick-vale.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-pennick-vale/y17i0el3h0icym7bskdz3j">See the editor</button>
 						<a class="btn btn--light" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/pennick-vale-v1.0.0/pennick-vale.zip">Download</a>
 					</div>
 				</div>
@@ -399,7 +404,7 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="pennick-vale/" target="_blank" rel="noopener">Pennick Vale<span class="sr"> (opens in a new tab)</span></a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Professional services</span>
-				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="pennick-vale" data-title="Pennick Vale" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/pennick-vale-v1.0.0/pennick-vale.zip">See the editor</button>
+				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="pennick-vale" data-title="Pennick Vale" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/pennick-vale-v1.0.0/pennick-vale.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-pennick-vale/y17i0el3h0icym7bskdz3j">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/pennick-vale-v1.0.0/pennick-vale.zip">Download</a>
 			</div>
 		</li>
@@ -413,7 +418,7 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 					<p class="card__fx">Work you can pick up and throw · 9 pages</p>
 					<div class="card__actions card__actions--3">
 						<a class="btn btn--primary" href="plonk/" target="_blank" rel="noopener">Live preview<span class="sr"> (opens in a new tab)</span></a>
-						<button class="btn btn--light" type="button" aria-haspopup="dialog" data-see="plonk" data-title="Plonk" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/plonk-v1.0.1/plonk.zip">See the editor</button>
+						<button class="btn btn--light" type="button" aria-haspopup="dialog" data-see="plonk" data-title="Plonk" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/plonk-v1.0.1/plonk.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-plonk/afayypcco4d4zaaw3q6di9">See the editor</button>
 						<a class="btn btn--light" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/plonk-v1.0.1/plonk.zip">Download</a>
 					</div>
 				</div>
@@ -422,7 +427,7 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="plonk/" target="_blank" rel="noopener">Plonk<span class="sr"> (opens in a new tab)</span></a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Agency</span>
-				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="plonk" data-title="Plonk" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/plonk-v1.0.1/plonk.zip">See the editor</button>
+				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="plonk" data-title="Plonk" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/plonk-v1.0.1/plonk.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-plonk/afayypcco4d4zaaw3q6di9">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/plonk-v1.0.1/plonk.zip">Download</a>
 			</div>
 		</li>
@@ -449,6 +454,10 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 			<button type="button" role="tab" id="see-b" aria-controls="see-pb">Page builder</button>
 		</div>
 		<button class="see__x" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
+	</div>
+	<div class="see__ps" hidden>
+		<ul aria-label="Google PageSpeed scores of the preview's home page"><li><b>100</b>Performance</li><li><b>100</b>Accessibility</li><li><b>100</b>Best Practices</li><li><b>100</b>SEO</li></ul>
+		<span>on phone and desktop, tested <span class="see__ps-d"></span>. <a target="_blank" rel="noopener">See Google’s report<span class="sr"> (opens in a new tab)</span></a></span>
 	</div>
 	<div class="see__pane" role="tabpanel" id="see-pa" aria-labelledby="see-a">
 		<video muted loop playsinline preload="none" width="1440" height="900"></video>
@@ -502,6 +511,8 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 		slug = b.dataset.see; title = b.dataset.title;
 		q('h2').textContent = title; links[0].href = slug + '/'; links[1].href = b.dataset.dl;
 		v.setAttribute('aria-label', 'Editing the ' + title + ' home page in the Live Editor'); v.poster = '_gallery/' + slug + '/editor-live.jpg'; v.src = '_gallery/' + slug + '/editor-live.mp4';
+		var ps = q('.see__ps'); ps.hidden = !b.dataset.ps;
+		if (b.dataset.ps) { q('.see__ps-d').textContent = new Date(b.dataset.ps + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); q('.see__ps a').href = b.dataset.psLink; }
 		img.removeAttribute('src'); q('.see__pane--wp').scrollTop = 0;
 		d.showModal(); show(0); tabs[0].focus();
 	}); });
