@@ -165,6 +165,52 @@
         "https://templates.unysonplus.com/_gallery/ember-rye/phone.jpg"
       ]
     },
+    "farrow-quay": {
+      "slug": "farrow-quay",
+      "title": "Farrow Quay",
+      "category": "Transport",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A site for a company that moves homes overseas. On the home page a living room packs itself into a yellow container as you scroll: the big things first, then the boxes, then the doors shut and a crane lifts it away, and only the plant is left. A line at the bottom counts how full the container is. Sailings with the days door to door, prices for a few boxes, a flat or a house, what you cannot take to six countries, a windowsill for the plants that stay, and a price form that arrives with the place and size already chosen. Phones get their own lighter film. Importing it needs the Template Library extension 1.1.15 or later and the Animation Engine 1.6.20 or later.",
+      "signature": "A room that packs itself into a container, except the plant",
+      "pages": [
+        "Home",
+        "Sailings",
+        "What it costs",
+        "What stays",
+        "Get a price"
+      ],
+      "requires": {
+        "unysonplus": "3.0.98",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "contact-forms",
+          "page-builder",
+          "shortcodes"
+        ]
+      },
+      "photos": "Free photos from Pixabay (commercial use allowed, no credit needed) and pictures made for this template from public-domain 3D models",
+      "preview": "https://templates.unysonplus.com/farrow-quay/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/farrow-quay-v1.0.0/farrow-quay.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/farrow-quay/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/farrow-quay/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/farrow-quay/home.jpg",
+        "https://templates.unysonplus.com/_gallery/farrow-quay/packing.jpg",
+        "https://templates.unysonplus.com/_gallery/farrow-quay/boxes.jpg",
+        "https://templates.unysonplus.com/_gallery/farrow-quay/sealed.jpg",
+        "https://templates.unysonplus.com/_gallery/farrow-quay/crane.jpg",
+        "https://templates.unysonplus.com/_gallery/farrow-quay/ports.jpg",
+        "https://templates.unysonplus.com/_gallery/farrow-quay/sailings.jpg",
+        "https://templates.unysonplus.com/_gallery/farrow-quay/what-it-costs.jpg",
+        "https://templates.unysonplus.com/_gallery/farrow-quay/what-stays.jpg",
+        "https://templates.unysonplus.com/_gallery/farrow-quay/get-a-price.jpg",
+        "https://templates.unysonplus.com/_gallery/farrow-quay/phone.jpg",
+        "https://templates.unysonplus.com/_gallery/farrow-quay/phone-2.jpg",
+        "https://templates.unysonplus.com/_gallery/farrow-quay/phone-3.jpg"
+      ]
+    },
     "korrane": {
       "slug": "korrane",
       "title": "Korrane",
