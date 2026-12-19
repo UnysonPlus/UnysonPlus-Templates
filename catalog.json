@@ -211,6 +211,54 @@
         "https://templates.unysonplus.com/_gallery/farrow-quay/phone-3.jpg"
       ]
     },
+    "heave": {
+      "slug": "heave",
+      "title": "Heave & Co.",
+      "category": "Home services",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A site for a company that hauls away furniture, appliances and whole garages. Visitors click what they want gone, it flies into the trailer and the price adds up; then they follow the trailer down the road as they scroll. It has a price for every item, the day told hour by hour, the towns by weekday, the crew, and a form to send the list. Orange, concrete grey and white, with one native element for every part and no code blocks. Importing it needs the Template Library extension 1.1.16 or later and the Animation Engine 1.6.24 or later.",
+      "signature": "A 3D driveway where you throw your junk into the trailer and the price follows",
+      "pages": [
+        "Home",
+        "Prices",
+        "How it works",
+        "Towns",
+        "The crew",
+        "Book"
+      ],
+      "requires": {
+        "unysonplus": "3.0.98",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "contact-forms",
+          "page-builder",
+          "shortcodes"
+        ]
+      },
+      "photos": "Pictures made for this template from public-domain 3D models, free to use",
+      "preview": "https://templates.unysonplus.com/heave/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/heave-v1.0.0/heave.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/heave/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/heave/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/heave/home.jpg",
+        "https://templates.unysonplus.com/_gallery/heave/loaded.jpg",
+        "https://templates.unysonplus.com/_gallery/heave/price.jpg",
+        "https://templates.unysonplus.com/_gallery/heave/road.jpg",
+        "https://templates.unysonplus.com/_gallery/heave/garage.jpg",
+        "https://templates.unysonplus.com/_gallery/heave/prices.jpg",
+        "https://templates.unysonplus.com/_gallery/heave/trailers.jpg",
+        "https://templates.unysonplus.com/_gallery/heave/how.jpg",
+        "https://templates.unysonplus.com/_gallery/heave/next.jpg",
+        "https://templates.unysonplus.com/_gallery/heave/towns.jpg",
+        "https://templates.unysonplus.com/_gallery/heave/crew.jpg",
+        "https://templates.unysonplus.com/_gallery/heave/book.jpg",
+        "https://templates.unysonplus.com/_gallery/heave/phone.jpg",
+        "https://templates.unysonplus.com/_gallery/heave/phone-2.jpg"
+      ]
+    },
     "korrane": {
       "slug": "korrane",
       "title": "Korrane",
