@@ -67,7 +67,7 @@ button.btn{background:none;cursor:pointer}button.card__dl{text-decoration:underl
 .soon span{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#00806b}.soon b{font:700 1.05rem "Josefin Sans",sans-serif;color:var(--ink)}
 .card--soon .card__cap h3{color:var(--grey);font-weight:600}
 /* touch screens have no hover: keep the video clean and put Download in the caption */
-@media (hover:none){.card__over{display:none}.card__dl{display:inline;margin-left:.75rem}.card__cat{margin-left:auto}.card__cap:has(button) .card__cat{display:none}.card__cap button.card__dl{margin-left:auto}}
+@media (hover:none){.card__over{display:none}.card__dl{display:inline-flex;align-items:center;min-height:36px}.card__cap{flex-wrap:wrap;gap:0 1.25rem}.card__cat{margin-left:auto}.card__cap::after{content:"";order:1;flex:0 0 100%}.card__cap .card__dl{order:2}.card__cap h3 a{display:inline-flex;align-items:center;min-height:32px}}
 @media (max-width:560px){.bar nav a[href="#import"]{display:none}}
 /* See the editor: one window, filled from the button that opened it */
 .see{--h:172px;width:min(1280px,100vw - 32px,(100dvh - var(--h)) * 1.6);max-width:none;max-height:none;padding:0;border:0;border-radius:12px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 30px 90px rgba(10,13,14,.45)}
@@ -142,7 +142,7 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 	<ul class="grid">
 		<li class="card" data-cat="Real estate">
 			<div class="card__media">
-				<a class="card__link" href="ashby-wren/" target="_blank" rel="noopener" aria-label="Live preview of Ashby Wren (opens in a new tab)">
+				<a class="card__link" href="free-real-estate-wordpress-template/"><span class="sr">Free real estate WordPress template: Ashby Wren</span>
 					<video src="_gallery/ashby-wren/thumb.mp4" poster="_gallery/ashby-wren/thumb-poster.jpg" muted loop playsinline preload="none" width="960" height="600" aria-hidden="true"></video>
 				</a>
 				<div class="card__over">
@@ -159,13 +159,14 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="free-real-estate-wordpress-template/">Ashby Wren</a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Real estate</span>
+				<a class="card__dl" href="ashby-wren/" target="_blank" rel="noopener">Live preview<span class="sr"> of Ashby Wren (opens in a new tab)</span></a>
 				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="ashby-wren" data-title="Ashby Wren" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ashby-wren-v1.0.3/ashby-wren.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-ashby-wren/im92p5wxys32gz6swgmx67">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ashby-wren-v1.0.3/ashby-wren.zip">Download</a>
 			</div>
 		</li>
 		<li class="card" data-cat="Fitness">
 			<div class="card__media">
-				<a class="card__link" href="bellows/" target="_blank" rel="noopener" aria-label="Live preview of Bellows (opens in a new tab)">
+				<a class="card__link" href="free-yoga-studio-wordpress-template/"><span class="sr">Free yoga studio WordPress template: Bellows</span>
 					<video src="_gallery/bellows/thumb.mp4" poster="_gallery/bellows/thumb-poster.jpg" muted loop playsinline preload="none" width="960" height="600" aria-hidden="true"></video>
 				</a>
 				<div class="card__over">
@@ -182,13 +183,14 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="free-yoga-studio-wordpress-template/">Bellows</a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Fitness</span>
+				<a class="card__dl" href="bellows/" target="_blank" rel="noopener">Live preview<span class="sr"> of Bellows (opens in a new tab)</span></a>
 				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="bellows" data-title="Bellows" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/bellows-v1.0.0/bellows.zip">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/bellows-v1.0.0/bellows.zip">Download</a>
 			</div>
 		</li>
 		<li class="card" data-cat="SaaS">
 			<div class="card__media">
-				<a class="card__link" href="driftboard/" target="_blank" rel="noopener" aria-label="Live preview of Driftboard (opens in a new tab)">
+				<a class="card__link" href="free-saas-wordpress-template/"><span class="sr">Free SaaS WordPress template: Driftboard</span>
 					<video src="_gallery/driftboard/thumb.mp4" poster="_gallery/driftboard/thumb-poster.jpg" muted loop playsinline preload="none" width="960" height="600" aria-hidden="true"></video>
 				</a>
 				<div class="card__over">
@@ -205,13 +207,14 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="free-saas-wordpress-template/">Driftboard</a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">SaaS</span>
+				<a class="card__dl" href="driftboard/" target="_blank" rel="noopener">Live preview<span class="sr"> of Driftboard (opens in a new tab)</span></a>
 				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="driftboard" data-title="Driftboard" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/driftboard-v1.0.2/driftboard.zip">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/driftboard-v1.0.2/driftboard.zip">Download</a>
 			</div>
 		</li>
 		<li class="card" data-cat="Restaurant">
 			<div class="card__media">
-				<a class="card__link" href="ember-rye/" target="_blank" rel="noopener" aria-label="Live preview of Ember &amp; Rye (opens in a new tab)">
+				<a class="card__link" href="free-restaurant-wordpress-template/"><span class="sr">Free restaurant WordPress template: Ember &amp; Rye</span>
 					<video src="_gallery/ember-rye/thumb.mp4" poster="_gallery/ember-rye/thumb-poster.jpg" muted loop playsinline preload="none" width="960" height="600" aria-hidden="true"></video>
 				</a>
 				<div class="card__over">
@@ -228,13 +231,14 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="free-restaurant-wordpress-template/">Ember &amp; Rye</a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Restaurant</span>
+				<a class="card__dl" href="ember-rye/" target="_blank" rel="noopener">Live preview<span class="sr"> of Ember &amp; Rye (opens in a new tab)</span></a>
 				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="ember-rye" data-title="Ember &amp; Rye" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ember-rye-v1.0.3/ember-rye.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-ember-rye/1gyhg0xmthfykhhx7m8pzn">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ember-rye-v1.0.3/ember-rye.zip">Download</a>
 			</div>
 		</li>
 		<li class="card" data-cat="Transport">
 			<div class="card__media">
-				<a class="card__link" href="farrow-quay/" target="_blank" rel="noopener" aria-label="Live preview of Farrow Quay (opens in a new tab)">
+				<a class="card__link" href="free-moving-company-wordpress-template/"><span class="sr">Free moving company WordPress template: Farrow Quay</span>
 					<video src="_gallery/farrow-quay/thumb.mp4" poster="_gallery/farrow-quay/thumb-poster.jpg" muted loop playsinline preload="none" width="960" height="600" aria-hidden="true"></video>
 				</a>
 				<div class="card__over">
@@ -251,13 +255,14 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="free-moving-company-wordpress-template/">Farrow Quay</a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Transport</span>
+				<a class="card__dl" href="farrow-quay/" target="_blank" rel="noopener">Live preview<span class="sr"> of Farrow Quay (opens in a new tab)</span></a>
 				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="farrow-quay" data-title="Farrow Quay" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/farrow-quay-v1.0.0/farrow-quay.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-farrow-quay/8kgl6ezjs1n5xtujdskoud">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/farrow-quay-v1.0.0/farrow-quay.zip">Download</a>
 			</div>
 		</li>
 		<li class="card" data-cat="Shop">
 			<div class="card__media">
-				<a class="card__link" href="korrane/" target="_blank" rel="noopener" aria-label="Live preview of Korrane (opens in a new tab)">
+				<a class="card__link" href="free-shoe-store-wordpress-template/"><span class="sr">Free shoe store WordPress template: Korrane</span>
 					<video src="_gallery/korrane/thumb.mp4" poster="_gallery/korrane/thumb-poster.jpg" muted loop playsinline preload="none" width="960" height="600" aria-hidden="true"></video>
 				</a>
 				<div class="card__over">
@@ -274,13 +279,14 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="free-shoe-store-wordpress-template/">Korrane</a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Shop</span>
+				<a class="card__dl" href="korrane/" target="_blank" rel="noopener">Live preview<span class="sr"> of Korrane (opens in a new tab)</span></a>
 				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="korrane" data-title="Korrane" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/korrane-v1.0.2/korrane.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-korrane/qm216g6ds0dsix3369c4iz">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/korrane-v1.0.2/korrane.zip">Download</a>
 			</div>
 		</li>
 		<li class="card" data-cat="Food and drink">
 			<div class="card__media">
-				<a class="card__link" href="larkmelt/" target="_blank" rel="noopener" aria-label="Live preview of Larkmelt (opens in a new tab)">
+				<a class="card__link" href="free-dessert-shop-wordpress-template/"><span class="sr">Free dessert shop WordPress template: Larkmelt</span>
 					<video src="_gallery/larkmelt/thumb.mp4" poster="_gallery/larkmelt/thumb-poster.jpg" muted loop playsinline preload="none" width="960" height="600" aria-hidden="true"></video>
 				</a>
 				<div class="card__over">
@@ -297,13 +303,14 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="free-dessert-shop-wordpress-template/">Larkmelt</a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Food and drink</span>
+				<a class="card__dl" href="larkmelt/" target="_blank" rel="noopener">Live preview<span class="sr"> of Larkmelt (opens in a new tab)</span></a>
 				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="larkmelt" data-title="Larkmelt" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/larkmelt-v1.0.3/larkmelt.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-larkmelt/yayj8rn4ktmwmh0alfmwzv">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/larkmelt-v1.0.3/larkmelt.zip">Download</a>
 			</div>
 		</li>
 		<li class="card" data-cat="Portfolio">
 			<div class="card__media">
-				<a class="card__link" href="mara-lindqvist/" target="_blank" rel="noopener" aria-label="Live preview of Mara Lindqvist (opens in a new tab)">
+				<a class="card__link" href="free-designer-portfolio-wordpress-template/"><span class="sr">Free designer portfolio WordPress template: Mara Lindqvist</span>
 					<video src="_gallery/mara-lindqvist/thumb.mp4" poster="_gallery/mara-lindqvist/thumb-poster.jpg" muted loop playsinline preload="none" width="960" height="600" aria-hidden="true"></video>
 				</a>
 				<div class="card__over">
@@ -320,13 +327,14 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="free-designer-portfolio-wordpress-template/">Mara Lindqvist</a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Portfolio</span>
+				<a class="card__dl" href="mara-lindqvist/" target="_blank" rel="noopener">Live preview<span class="sr"> of Mara Lindqvist (opens in a new tab)</span></a>
 				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="mara-lindqvist" data-title="Mara Lindqvist" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/mara-lindqvist-v1.0.1/mara-lindqvist.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-mara-lindqvist/402mlkt0mr6vpyvd4vudda">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/mara-lindqvist-v1.0.1/mara-lindqvist.zip">Download</a>
 			</div>
 		</li>
 		<li class="card" data-cat="Healthcare">
 			<div class="card__media">
-				<a class="card__link" href="merrin-row/" target="_blank" rel="noopener" aria-label="Live preview of Merrin Row (opens in a new tab)">
+				<a class="card__link" href="free-medical-clinic-wordpress-template/"><span class="sr">Free medical clinic WordPress template: Merrin Row</span>
 					<video src="_gallery/merrin-row/thumb.mp4" poster="_gallery/merrin-row/thumb-poster.jpg" muted loop playsinline preload="none" width="960" height="600" aria-hidden="true"></video>
 				</a>
 				<div class="card__over">
@@ -343,13 +351,14 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="free-medical-clinic-wordpress-template/">Merrin Row</a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Healthcare</span>
+				<a class="card__dl" href="merrin-row/" target="_blank" rel="noopener">Live preview<span class="sr"> of Merrin Row (opens in a new tab)</span></a>
 				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="merrin-row" data-title="Merrin Row" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/merrin-row-v1.0.1/merrin-row.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-merrin-row/embw4y4cxpg1803gw6v8h8">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/merrin-row-v1.0.1/merrin-row.zip">Download</a>
 			</div>
 		</li>
 		<li class="card" data-cat="Hospitality">
 			<div class="card__media">
-				<a class="card__link" href="morrowfell/" target="_blank" rel="noopener" aria-label="Live preview of Morrowfell (opens in a new tab)">
+				<a class="card__link" href="free-hotel-wordpress-template/"><span class="sr">Free hotel WordPress template: Morrowfell</span>
 					<video src="_gallery/morrowfell/thumb.mp4" poster="_gallery/morrowfell/thumb-poster.jpg" muted loop playsinline preload="none" width="960" height="600" aria-hidden="true"></video>
 				</a>
 				<div class="card__over">
@@ -366,13 +375,14 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="free-hotel-wordpress-template/">Morrowfell</a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Hospitality</span>
+				<a class="card__dl" href="morrowfell/" target="_blank" rel="noopener">Live preview<span class="sr"> of Morrowfell (opens in a new tab)</span></a>
 				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="morrowfell" data-title="Morrowfell" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/morrowfell-v1.0.3/morrowfell.zip">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/morrowfell-v1.0.3/morrowfell.zip">Download</a>
 			</div>
 		</li>
 		<li class="card" data-cat="Beauty">
 			<div class="card__media">
-				<a class="card__link" href="odalyne/" target="_blank" rel="noopener" aria-label="Live preview of Odalyne (opens in a new tab)">
+				<a class="card__link" href="free-cosmetics-wordpress-template/"><span class="sr">Free cosmetics WordPress template: Odalyne</span>
 					<video src="_gallery/odalyne/thumb.mp4" poster="_gallery/odalyne/thumb-poster.jpg" muted loop playsinline preload="none" width="960" height="600" aria-hidden="true"></video>
 				</a>
 				<div class="card__over">
@@ -389,13 +399,14 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="free-cosmetics-wordpress-template/">Odalyne</a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Beauty</span>
+				<a class="card__dl" href="odalyne/" target="_blank" rel="noopener">Live preview<span class="sr"> of Odalyne (opens in a new tab)</span></a>
 				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="odalyne" data-title="Odalyne" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/odalyne-v1.0.6/odalyne.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-odalyne/4tzfvv94vvuw8rn3str9a1">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/odalyne-v1.0.6/odalyne.zip">Download</a>
 			</div>
 		</li>
 		<li class="card" data-cat="Portfolio">
 			<div class="card__media">
-				<a class="card__link" href="otto-brannick/" target="_blank" rel="noopener" aria-label="Live preview of Otto Brannick (opens in a new tab)">
+				<a class="card__link" href="free-developer-portfolio-wordpress-template/"><span class="sr">Free developer portfolio WordPress template: Otto Brannick</span>
 					<video src="_gallery/otto-brannick/thumb.mp4" poster="_gallery/otto-brannick/thumb-poster.jpg" muted loop playsinline preload="none" width="960" height="600" aria-hidden="true"></video>
 				</a>
 				<div class="card__over">
@@ -412,13 +423,14 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="free-developer-portfolio-wordpress-template/">Otto Brannick</a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Portfolio</span>
+				<a class="card__dl" href="otto-brannick/" target="_blank" rel="noopener">Live preview<span class="sr"> of Otto Brannick (opens in a new tab)</span></a>
 				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="otto-brannick" data-title="Otto Brannick" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/otto-brannick-v1.0.0/otto-brannick.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-otto-brannick/1ojc7dxdndlei2vp02aqvj">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/otto-brannick-v1.0.0/otto-brannick.zip">Download</a>
 			</div>
 		</li>
 		<li class="card" data-cat="Professional services">
 			<div class="card__media">
-				<a class="card__link" href="pennick-vale/" target="_blank" rel="noopener" aria-label="Live preview of Pennick Vale (opens in a new tab)">
+				<a class="card__link" href="free-law-firm-wordpress-template/"><span class="sr">Free law firm WordPress template: Pennick Vale</span>
 					<video src="_gallery/pennick-vale/thumb.mp4" poster="_gallery/pennick-vale/thumb-poster.jpg" muted loop playsinline preload="none" width="960" height="600" aria-hidden="true"></video>
 				</a>
 				<div class="card__over">
@@ -435,13 +447,14 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="free-law-firm-wordpress-template/">Pennick Vale</a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Professional services</span>
+				<a class="card__dl" href="pennick-vale/" target="_blank" rel="noopener">Live preview<span class="sr"> of Pennick Vale (opens in a new tab)</span></a>
 				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="pennick-vale" data-title="Pennick Vale" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/pennick-vale-v1.0.0/pennick-vale.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-pennick-vale/y17i0el3h0icym7bskdz3j">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/pennick-vale-v1.0.0/pennick-vale.zip">Download</a>
 			</div>
 		</li>
 		<li class="card" data-cat="Agency">
 			<div class="card__media">
-				<a class="card__link" href="plonk/" target="_blank" rel="noopener" aria-label="Live preview of Plonk (opens in a new tab)">
+				<a class="card__link" href="free-creative-agency-wordpress-template/"><span class="sr">Free creative agency WordPress template: Plonk</span>
 					<video src="_gallery/plonk/thumb.mp4" poster="_gallery/plonk/thumb-poster.jpg" muted loop playsinline preload="none" width="960" height="600" aria-hidden="true"></video>
 				</a>
 				<div class="card__over">
@@ -458,13 +471,14 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="free-creative-agency-wordpress-template/">Plonk</a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Agency</span>
+				<a class="card__dl" href="plonk/" target="_blank" rel="noopener">Live preview<span class="sr"> of Plonk (opens in a new tab)</span></a>
 				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="plonk" data-title="Plonk" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/plonk-v1.0.1/plonk.zip" data-ps="2026-12-18" data-ps-link="https://pagespeed.web.dev/analysis/https-templates-unysonplus-com-plonk/afayypcco4d4zaaw3q6di9">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/plonk-v1.0.1/plonk.zip">Download</a>
 			</div>
 		</li>
 		<li class="card" data-cat="Food and drink">
 			<div class="card__media">
-				<a class="card__link" href="same-again/" target="_blank" rel="noopener" aria-label="Live preview of Same Again (opens in a new tab)">
+				<a class="card__link" href="free-coffee-shop-wordpress-template/"><span class="sr">Free coffee shop WordPress template: Same Again</span>
 					<video src="_gallery/same-again/thumb.mp4" poster="_gallery/same-again/thumb-poster.jpg" muted loop playsinline preload="none" width="960" height="600" aria-hidden="true"></video>
 				</a>
 				<div class="card__over">
@@ -481,13 +495,14 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="free-coffee-shop-wordpress-template/">Same Again</a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Food and drink</span>
+				<a class="card__dl" href="same-again/" target="_blank" rel="noopener">Live preview<span class="sr"> of Same Again (opens in a new tab)</span></a>
 				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="same-again" data-title="Same Again" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/same-again-v1.0.0/same-again.zip">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/same-again-v1.0.0/same-again.zip">Download</a>
 			</div>
 		</li>
 		<li class="card" data-cat="Shop">
 			<div class="card__media">
-				<a class="card__link" href="sarn-vey/" target="_blank" rel="noopener" aria-label="Live preview of Sarn &amp; Vey (opens in a new tab)">
+				<a class="card__link" href="free-jewelry-store-wordpress-template/"><span class="sr">Free jewelry store WordPress template: Sarn &amp; Vey</span>
 					<video src="_gallery/sarn-vey/thumb.mp4" poster="_gallery/sarn-vey/thumb-poster.jpg" muted loop playsinline preload="none" width="960" height="600" aria-hidden="true"></video>
 				</a>
 				<div class="card__over">
@@ -504,13 +519,14 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="free-jewelry-store-wordpress-template/">Sarn &amp; Vey</a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Shop</span>
+				<a class="card__dl" href="sarn-vey/" target="_blank" rel="noopener">Live preview<span class="sr"> of Sarn &amp; Vey (opens in a new tab)</span></a>
 				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="sarn-vey" data-title="Sarn &amp; Vey" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/sarn-vey-v1.0.0/sarn-vey.zip">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/sarn-vey-v1.0.0/sarn-vey.zip">Download</a>
 			</div>
 		</li>
 		<li class="card" data-cat="Travel">
 			<div class="card__media">
-				<a class="card__link" href="tuppenny-sun/" target="_blank" rel="noopener" aria-label="Live preview of Tuppenny Sun (opens in a new tab)">
+				<a class="card__link" href="free-travel-agency-wordpress-template/"><span class="sr">Free travel agency WordPress template: Tuppenny Sun</span>
 					<video src="_gallery/tuppenny-sun/thumb.mp4" poster="_gallery/tuppenny-sun/thumb-poster.jpg" muted loop playsinline preload="none" width="960" height="600" aria-hidden="true"></video>
 				</a>
 				<div class="card__over">
@@ -527,6 +543,7 @@ footer img{width:110px;height:auto}footer a{color:#fff}
 				<h3><a href="free-travel-agency-wordpress-template/">Tuppenny Sun</a></h3>
 				<span class="pill">Free</span>
 				<span class="card__cat">Travel</span>
+				<a class="card__dl" href="tuppenny-sun/" target="_blank" rel="noopener">Live preview<span class="sr"> of Tuppenny Sun (opens in a new tab)</span></a>
 				<button class="card__dl" type="button" aria-haspopup="dialog" data-see="tuppenny-sun" data-title="Tuppenny Sun" data-dl="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/tuppenny-sun-v1.0.0/tuppenny-sun.zip">See the editor</button>
 				<a class="card__dl" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/tuppenny-sun-v1.0.0/tuppenny-sun.zip">Download</a>
 			</div>
