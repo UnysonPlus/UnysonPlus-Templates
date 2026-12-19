@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Coffee Shop WordPress Template: Same Again | Unyson+</title>
+<meta name="description" content="A free WordPress template for coffee shops and cafés: a menu with prices, beans to take home, the story of the shop, opening hours and a form.">
+<link rel="canonical" href="https://templates.unysonplus.com/free-coffee-shop-wordpress-template/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Unyson+ Templates">
+<meta property="og:title" content="Free Coffee Shop WordPress Template: Same Again | Unyson+">
+<meta property="og:description" content="A free WordPress template for coffee shops and cafés: a menu with prices, beans to take home, the story of the shop, opening hours and a form.">
+<meta property="og:url" content="https://templates.unysonplus.com/free-coffee-shop-wordpress-template/">
+<meta property="og:image" content="https://templates.unysonplus.com/_gallery/same-again/thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="image" href="/_gallery/brand/hero-bg.webp" media="(min-width:821px)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="/_gallery/brand/josefin-sans-latin-700.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/_gallery/brand/montserrat-latin.woff2" crossorigin>
+<style>
+@font-face{font-family:"Josefin Sans";font-weight:700;font-display:swap;src:url(/_gallery/brand/josefin-sans-latin-700.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:500 700;font-display:swap;src:url(/_gallery/brand/montserrat-latin.woff2) format("woff2")}
+:root{--green:#00806b;--bright:#2AD38B;--mint:#E9FFF6;--ink:#1C1E22;--grey:#565a5e;--line:#E3E7E6;--wrap:max(1.25rem,(100% - 1200px) / 2);--gap:clamp(3.5rem,7vw,6.5rem)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:500 16px/1.65 Montserrat,system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:"Josefin Sans",Montserrat,sans-serif;font-weight:700;line-height:1.12;margin:0;text-wrap:balance}h2{font-size:clamp(1.7rem,3vw,2.5rem)}h3{font-size:1.5rem}
+p{margin:0;text-wrap:pretty}a{color:inherit}img,video{display:block;max-width:100%;height:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--bright);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.5rem;border-radius:6px;font:700 15px/1 Montserrat,sans-serif;text-decoration:none;transition:background .2s,border-color .2s}
+.btn--primary{background:var(--green);color:#fff}.btn--primary:hover{background:#006a59}
+.btn--line{border:1.5px solid currentColor}.btn--line:hover{background:rgba(255,255,255,.14)}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.shot{border-radius:6px;box-shadow:0 2px 4px rgba(28,30,34,.08),0 18px 48px rgba(28,30,34,.16);width:100%}
+.top{color:#fff;background:linear-gradient(180deg,rgba(13,24,26,.62),rgba(13,24,26,.84)),url(/_gallery/brand/hero-bg.webp) center/cover no-repeat #16272a}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem var(--wrap)}.bar img{width:132px}.bar nav{font-weight:600;font-size:14px}
+.hero{display:flex;align-items:center;gap:clamp(2rem,4vw,4rem);padding:clamp(1.5rem,4vw,3.5rem) var(--wrap) clamp(3rem,6vw,5rem)}
+.hero>div{flex:1 1 42%}.hero>.film{flex:1 1 58%}
+.name{font-weight:700;color:var(--bright);margin-bottom:.6rem}
+h1{font-size:clamp(2.2rem,4.4vw,3.6rem)}.hero .lead{margin:1.1rem 0 1.75rem;max-width:56ch;color:rgba(255,255,255,.88)}
+.hero video,.hero img.film{border-radius:6px;box-shadow:0 24px 70px rgba(0,0,0,.5);width:100%}
+.small{margin-top:1rem;font-size:14px;color:rgba(255,255,255,.75)}
+section{padding:var(--gap) var(--wrap) 0}
+.intro{display:flex;gap:clamp(1.5rem,5vw,5rem)}.intro h2{flex:1 1 38%}.intro div{flex:1 1 62%;display:grid;gap:1rem;max-width:68ch}
+.pages{display:grid;gap:clamp(2.5rem,5vw,4.5rem);margin-top:clamp(1.75rem,3vw,2.75rem)}
+.pg{display:flex;align-items:center;gap:clamp(1.5rem,4vw,4rem)}.pg>*{flex:1 1 36%}.pg picture{display:contents}.pg picture img{flex:1 1 64%;min-width:0;width:64%}.pg:nth-child(even) picture img{order:2}.pg p{margin-top:.6rem;color:var(--grey);max-width:46ch}
+.edit{background:var(--mint);margin-top:var(--gap);padding-block:clamp(2.5rem,5vw,4.5rem)}.edit__head p{margin-top:1rem;max-width:68ch}
+.film{position:relative}.pg>.film{flex:1 1 64%;min-width:0}.film>button{position:absolute;right:.75rem;bottom:.75rem;width:44px;height:44px;border:0;border-radius:50%;background:rgba(28,30,34,.82);color:#fff;display:grid;place-items:center;cursor:pointer}.film>button:focus-visible{outline:3px solid var(--bright);outline-offset:3px}
+.more-link{color:var(--green);font-weight:700}
+.speed{display:flex;align-items:center;gap:clamp(1.5rem,5vw,5rem)}.speed>div{flex:1 1 38%}.speed>.speed__sets{flex:1 1 62%;display:grid;gap:2rem}.speed p{margin-top:1rem;color:var(--grey);max-width:52ch}.speed h3{font-size:1.2rem}
+.speed ul{display:flex;gap:1rem;margin:1rem 0 0;padding:0;list-style:none}.speed li{flex:1 1 0;display:grid;justify-items:center;gap:.6rem;text-align:center;font-weight:600;font-size:14px;line-height:1.3}.speed b{display:grid;place-items:center;width:84px;height:84px;border:6px solid #0cce6b;border-radius:50%;background:#e6f9ef;color:#007a3d;font-size:1.6rem;line-height:1}
+.facts{display:flex;gap:clamp(1.5rem,5vw,5rem)}.facts>*{flex:1 1 50%}
+dl{margin:1.25rem 0 0}dl div{display:flex;gap:1rem;padding:.75rem 0;border-top:1px solid var(--line)}dt{flex:0 0 9.5rem;font-weight:700}dd{margin:0;color:var(--grey)}dd a{color:var(--green);font-weight:600}
+.facts ol{margin:1.25rem 0 0;padding-left:1.3rem;display:grid;gap:.8rem}.facts ol a{color:var(--green);font-weight:600}.facts ::marker{font-weight:700;color:var(--green)}
+.good{margin-top:1.75rem;color:var(--grey)}
+.faq{max-width:none}.faq>div{margin-top:1.25rem;max-width:820px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;font-weight:700;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--green)}details[open] summary::after{content:"\2212"}details p{padding:0 0 1.25rem;color:var(--grey);max-width:70ch}
+.more ul{list-style:none;margin:1.5rem 0 0;padding:0;display:flex;gap:1.5rem}.more li{flex:1 1 0}.more a{text-decoration:none;font-weight:700}.more a:hover{text-decoration:underline}.more img{border-radius:6px;box-shadow:0 6px 20px rgba(28,30,34,.1);margin-bottom:.7rem;width:100%}.more span{font-weight:500;color:var(--grey)}
+footer{margin-top:var(--gap);background:var(--ink);color:rgba(255,255,255,.78);padding:1.75rem var(--wrap);font-size:14px;display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center}footer img{width:110px}footer a{color:#fff}
+@media (max-width:820px){.top{background-image:linear-gradient(180deg,rgba(13,24,26,.62),rgba(13,24,26,.84)),url(data:image/webp;base64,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)}.hero,.intro,.pg,.speed,.facts{flex-direction:column;align-items:stretch}.pg picture img,.pg>.film{width:100%}.pg picture img{order:-1!important}.speed b{width:64px;height:64px;border-width:5px;font-size:1.2rem}.speed ul{gap:.4rem}.speed li{font-size:12.5px}.more ul{flex-direction:column}.hero .btn{flex:1}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://templates.unysonplus.com/free-coffee-shop-wordpress-template/","url":"https://templates.unysonplus.com/free-coffee-shop-wordpress-template/","name":"Free Coffee Shop WordPress Template: Same Again | Unyson+","description":"A free WordPress template for coffee shops and cafés: a menu with prices, beans to take home, the story of the shop, opening hours and a form.","inLanguage":"en","primaryImageOfPage":"https://templates.unysonplus.com/_gallery/same-again/home.jpg","isPartOf":{"@id":"https://templates.unysonplus.com/#website"},"mainEntity":{"@id":"https://templates.unysonplus.com/free-coffee-shop-wordpress-template/#template"}},{"@type":"CreativeWork","@id":"https://templates.unysonplus.com/free-coffee-shop-wordpress-template/#template","name":"Same Again WordPress template","description":"A website for a small coffee shop that remembers your order. The page opens with a burst of coffee beans and a steaming blue cup between two huge words. Scroll on and the same cup travels down the page with you: it turns, tips and gets emptier while the hours of the day slide past sideways, each in its own colour. Further pages cover the menu with six drinks and their prices, the beans to take home, the shop and its book of regulars, and how to find it, with opening hours and a form for telling them your usual. Coffee browns, toast and a clear sky blue, set in one chunky rounded typeface. Importing it needs the Template Library extension 1.1.15 or later and the Animation Engine 1.6.22 or later.","genre":"Food and drink","version":"1.0.0","isAccessibleForFree":true,"image":["https://templates.unysonplus.com/_gallery/same-again/home.jpg","https://templates.unysonplus.com/_gallery/same-again/day.jpg","https://templates.unysonplus.com/_gallery/same-again/menu.jpg","https://templates.unysonplus.com/_gallery/same-again/beans.jpg","https://templates.unysonplus.com/_gallery/same-again/the-shop.jpg","https://templates.unysonplus.com/_gallery/same-again/find-us.jpg"],"creator":{"@id":"https://www.unysonplus.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WordPress templates","item":"https://templates.unysonplus.com/"},{"@type":"ListItem","position":2,"name":"Same Again","item":"https://templates.unysonplus.com/free-coffee-shop-wordpress-template/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this coffee shop template really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The template, the Unyson+ plugin and the Unyson+ theme are free, and the photos, the cup and the beans are free for commercial use. You need your own domain name and WordPress hosting."}},{"@type":"Question","name":"Can people order beans online?","acceptedAnswer":{"@type":"Answer","text":"Not from the page as it is: it shows the bags and the prices. To sell them, add the free WooCommerce plugin and link each bag to its product."}},{"@type":"Question","name":"What happens when someone leaves their usual?","acceptedAnswer":{"@type":"Answer","text":"The form sends you their name, the drink, the milk and anything else they wrote. What you do with it at the counter is up to you."}},{"@type":"Question","name":"Will it change the site I already have?","acceptedAnswer":{"@type":"Answer","text":"You choose what to add when you import it, and the whole import can be undone. If your site is already live, try it on a copy first."}}]}]}</script>
+</head>
+<body>
+<header class="top">
+	<div class="bar"><a href="https://www.unysonplus.com"><img src="/_gallery/brand/unysonplus-logo-white.webp" alt="Unyson+" width="520" height="120"></a><nav aria-label="Site"><a href="/">All templates</a></nav></div>
+	<div class="hero">
+		<div>
+			<p class="name">Same Again</p>
+			<h1>Free coffee shop WordPress template</h1>
+			<p class="lead">Same Again is a complete site for a small coffee shop. It has a menu with prices, the beans you sell, the people behind the counter, opening hours and a form where regulars leave their usual.</p>
+			<div class="btns"><a class="btn btn--primary" href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/same-again-v1.0.0/same-again.zip">Download free<span class="sr"> Same Again</span></a><a class="btn btn--line" href="/same-again/" target="_blank" rel="noopener">Live preview<span class="sr"> (opens in a new tab)</span></a></div>
+			<p class="small">5 pages, pictures included. No sign-up.</p>
+		</div>
+		<div class="film"><a href="/same-again/" target="_blank" rel="noopener" aria-label="Live preview of Same Again (opens in a new tab)"><video src="/_gallery/same-again/thumb.mp4" poster="/_gallery/same-again/phone/thumb-poster.webp" muted loop playsinline preload="none" width="960" height="600" aria-hidden="true"></video></a></div>
+	</div>
+</header>
+<main>
+	<section class="intro"><h2>One cup goes all the way down</h2><div><p>The page opens with a burst of beans and a steaming blue cup between two huge words. Scroll, and the same cup travels down the page: it turns, tips and gets emptier while the hours of the day slide past, each in its own colour.</p><p>At the bottom you look into the empty cup, and it asks whether you would like the same again.</p></div></section>
+	<section><h2>What is inside</h2>
+		<div class="pages">
+			<div class="pg"><picture><source media="(max-width:820px)" srcset="/_gallery/same-again/phone/home.webp" type="image/webp"><img class="shot" src="/_gallery/same-again/home.jpg" alt="Home page of the Same Again food and drink template" width="1440" height="900" loading="lazy"></picture><div><h3>Home</h3><p>The cup, a day in the shop from ten past seven, the drinks with prices and the beans.</p></div></div>
+			<div class="pg"><picture><source media="(max-width:820px)" srcset="/_gallery/same-again/phone/day.webp" type="image/webp"><img class="shot" src="/_gallery/same-again/day.jpg" alt="The blue cup beside the time 10:45 on the Same Again home page" width="1440" height="900" loading="lazy"></picture><div><h3>A day in the shop</h3><p>Four moments of the day, what people order at each and what it costs.</p></div></div>
+			<div class="pg"><picture><source media="(max-width:820px)" srcset="/_gallery/same-again/phone/menu.webp" type="image/webp"><img class="shot" src="/_gallery/same-again/menu.jpg" alt="Menu page of the Same Again food and drink template" width="1440" height="900" loading="lazy"></picture><div><h3>Menu</h3><p>Six drinks with a picture and a price, then the food and the kinds of milk.</p></div></div>
+			<div class="pg"><picture><source media="(max-width:820px)" srcset="/_gallery/same-again/phone/beans.webp" type="image/webp"><img class="shot" src="/_gallery/same-again/beans.jpg" alt="Beans page of the Same Again food and drink template" width="1440" height="900" loading="lazy"></picture><div><h3>Beans</h3><p>Three bags to take home: how each tastes, where it is from and how to make it.</p></div></div>
+			<div class="pg"><picture><source media="(max-width:820px)" srcset="/_gallery/same-again/phone/the-shop.webp" type="image/webp"><img class="shot" src="/_gallery/same-again/the-shop.jpg" alt="The shop page of the Same Again food and drink template" width="1440" height="900" loading="lazy"></picture><div><h3>The shop</h3><p>The book with everybody’s usual in it, and the people who pour the coffee.</p></div></div>
+			<div class="pg"><picture><source media="(max-width:820px)" srcset="/_gallery/same-again/phone/find-us.webp" type="image/webp"><img class="shot" src="/_gallery/same-again/find-us.jpg" alt="Find us page of the Same Again food and drink template" width="1440" height="900" loading="lazy"></picture><div><h3>Find us</h3><p>Opening hours for each day, a form for telling you their usual, and questions asked over the counter.</p></div></div>
+		</div>
+	</section>
+	<section class="edit">
+		<div class="edit__head"><h2>Change it to your own shop</h2><p>Drinks, prices, hours and people are ordinary elements. The cup is a set of pictures with “Same Again” on its side, so for your own name on the cup you would need new ones.</p></div>
+		<div class="pages">
+			<div class="pg"><div class="film"><video class="shot" src="/_gallery/same-again/editor-live.mp4" data-poster="/_gallery/same-again/phone/editor-live.webp" muted loop playsinline preload="none" width="1440" height="900" aria-label="The Same Again home page being edited in the Live Editor"></video></div><div><h3>Live Editor</h3><p>Type on the page as guests see it. In this clip, “Take the beans home” becomes “Take the beans to work”.</p></div></div>
+			<div class="pg"><picture><source media="(max-width:820px)" srcset="/_gallery/same-again/phone/editor-builder.webp" type="image/webp"><img class="shot" src="/_gallery/same-again/editor-builder.webp" alt="The Same Again home page in the page builder, inside the WordPress admin" width="1425" height="1300" style="aspect-ratio:1425/1300;object-fit:cover;object-position:top" loading="lazy"></picture><div><h3>Page builder in WordPress</h3><p>The same home page inside WordPress. Each hour of the day and each drink is its own block.</p><p><a class="more-link" href="/_gallery/same-again/editor-builder.webp" target="_blank" rel="noopener">See the whole screen<span class="sr"> (opens in a new tab)</span></a></p></div></div>
+		</div>
+	</section>
+	<section class="facts">
+		<div><h2>What you get</h2><dl>
+			<div><dt>Price</dt><dd>Free</dd></div>
+			<div><dt>Pages</dt><dd>Home, Menu, Beans, The shop, Find us</dd></div>
+			<div><dt>Version</dt><dd>1.0.0</dd></div>
+			<div><dt>Needs</dt><dd>WordPress 5.8 and PHP 8.0 or newer, with the free Unyson+ plugin (3.0.98 or newer) and the Unyson+ theme</dd></div>
+			<div><dt>Extensions used</dt><dd>Animation Engine, Contact Forms, Page Builder, Shortcodes, all free</dd></div>
+			<div><dt>Pictures</dt><dd>Included, free for commercial use</dd></div>
+		</dl></div>
+		<div><h2>How to use it</h2><ol>
+			<li>Add the free <a href="https://www.unysonplus.com">Unyson+</a> plugin and theme to your WordPress site.</li>
+			<li><a href="https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/same-again-v1.0.0/same-again.zip">Download Same Again</a>. You get one .zip file; leave it zipped.</li>
+			<li>In wp-admin, open Unyson+ › Template Library › Starter Sites, choose the .zip, pick what to add and press Import.</li>
+			<li>Replace the words and photos with your own.</li>
+		</ol><p class="good">A good start for: coffee shops and cafés, tea rooms, coffee roasters, bakeries with a counter.</p></div>
+	</section>
+	<section class="faq"><h2>Before you download</h2><div><details><summary>Is this coffee shop template really free?</summary><p>Yes. The template, the Unyson+ plugin and the Unyson+ theme are free, and the photos, the cup and the beans are free for commercial use. You need your own domain name and WordPress hosting.</p></details><details><summary>Can people order beans online?</summary><p>Not from the page as it is: it shows the bags and the prices. To sell them, add the free WooCommerce plugin and link each bag to its product.</p></details><details><summary>What happens when someone leaves their usual?</summary><p>The form sends you their name, the drink, the milk and anything else they wrote. What you do with it at the counter is up to you.</p></details><details><summary>Will it change the site I already have?</summary><p>You choose what to add when you import it, and the whole import can be undone. If your site is already live, try it on a copy first.</p></details></div></section>
+	<section class="more"><h2>More free templates</h2><ul><li><a href="/free-dessert-shop-wordpress-template/"><img src="/_gallery/larkmelt/phone/thumb-poster.webp" alt="" width="960" height="600" loading="lazy">Larkmelt</a> <span>Food and drink</span></li><li><a href="/free-jewelry-store-wordpress-template/"><img src="/_gallery/sarn-vey/phone/thumb-poster.webp" alt="" width="960" height="600" loading="lazy">Sarn &amp; Vey</a> <span>Shop</span></li><li><a href="/free-travel-agency-wordpress-template/"><img src="/_gallery/tuppenny-sun/phone/thumb-poster.webp" alt="" width="960" height="600" loading="lazy">Tuppenny Sun</a> <span>Travel</span></li></ul></section>
+</main>
+<footer><a href="https://www.unysonplus.com"><img src="/_gallery/brand/unysonplus-logo-white.webp" alt="Unyson+" width="520" height="120" loading="lazy"></a><p><a href="/">See all the free WordPress templates</a></p></footer>
+<script>
+/* Films play only while they are on screen, with a pause button; with reduced motion they wait for a press. */
+addEventListener('load', function () {
+	var still = matchMedia('(prefers-reduced-motion: reduce)').matches, P = '<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="';
+	document.querySelectorAll('.film').forEach(function (box, n) {
+		var v = box.querySelector('video'), off = still, b = document.createElement('button'); b.type = 'button';
+		function show() { b.setAttribute('aria-label', off ? 'Play the film' : 'Pause the film'); b.innerHTML = P + (off ? 'M3 1l10 6-10 6z' : 'M2 1h3.5v12H2zM8.5 1H12v12H8.5z') + '"/></svg>'; }
+		function play() { var p = v.play(); if (p) p.catch(function () {}); }
+		b.onclick = function () { off = !off; off ? v.pause() : play(); show(); };
+		show(); box.appendChild(b);
+		if (v.dataset.poster) new IntersectionObserver(function (e, o) { if (e[e.length - 1].isIntersecting) { v.poster = v.dataset.poster; o.disconnect(); } }, { rootMargin: '900px' }).observe(v);
+		/* The first film waits two seconds, so it never competes with the page itself for a phone's connection. */
+		setTimeout(function () { new IntersectionObserver(function (e) { e[e.length - 1].isIntersecting && !off ? play() : v.pause(); }, { threshold: .25 }).observe(v); }, n ? 0 : 2000);
+	});
+});
+</script>
+<!-- Default Statcounter code for Unyson+ Templates
+https://templates.unysonplus.com/ -->
+<script type="text/javascript">
+var sc_project=13382473; 
+var sc_invisible=1; 
+var sc_security="dc287d07"; 
+</script>
+<script>
+/* The counter waits for the first scroll, tap, key or mouse move, so it never slows the page down while it opens. */
+(function (w, ev) {
+	function go() { ev.forEach(function (e) { w.removeEventListener(e, go, true); }); var s = document.createElement('script'); s.async = true; s.src = 'https://www.statcounter.com/counter/counter.js'; document.body.appendChild(s); }
+	ev.forEach(function (e) { w.addEventListener(e, go, { capture: true, passive: true }); });
+})(window, ['scroll', 'pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown']);
+</script>
+<noscript><div class="statcounter"><a title="Web Analytics"
+href="https://statcounter.com/" target="_blank"><img
+class="statcounter"
+src="https://c.statcounter.com/13382473/0/dc287d07/1/"
+alt="Web Analytics"
+referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+</body>
+</html>
