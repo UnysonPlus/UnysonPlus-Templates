@@ -664,6 +664,54 @@
         "https://templates.unysonplus.com/_gallery/sarn-vey/phone.jpg",
         "https://templates.unysonplus.com/_gallery/sarn-vey/phone-2.jpg"
       ]
+    },
+    "tuppenny-sun": {
+      "slug": "tuppenny-sun",
+      "title": "Tuppenny Sun",
+      "category": "Travel",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A site for a company that runs small group trips to twelve warm towns by the water. It has a page with the whole year of trips, one week told day by day, the four ways to spend a day, an about page, and an enquiry form that reads as a handwritten note. Prices appear as a till receipt, and every photograph is a print with a line written under it. Sun yellow, navy and white, with one native element for every part and no code blocks. Importing it needs the Template Library extension 1.1.15 or later and the Animation Engine 1.6.20 or later.",
+      "signature": "Photo prints that scatter on the table, light up with the list of places, and turn over",
+      "pages": [
+        "Home",
+        "Places",
+        "A week in Procida",
+        "Ways to go",
+        "About us",
+        "Plan a week"
+      ],
+      "requires": {
+        "unysonplus": "3.0.98",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "contact-forms",
+          "page-builder",
+          "shortcodes"
+        ]
+      },
+      "photos": "Free photos from Pixabay (commercial use allowed, no credit needed)",
+      "preview": "https://templates.unysonplus.com/tuppenny-sun/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/tuppenny-sun-v1.0.0/tuppenny-sun.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/tuppenny-sun/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/tuppenny-sun/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/tuppenny-sun/home.jpg",
+        "https://templates.unysonplus.com/_gallery/tuppenny-sun/prints.jpg",
+        "https://templates.unysonplus.com/_gallery/tuppenny-sun/turned.jpg",
+        "https://templates.unysonplus.com/_gallery/tuppenny-sun/ways.jpg",
+        "https://templates.unysonplus.com/_gallery/tuppenny-sun/bill.jpg",
+        "https://templates.unysonplus.com/_gallery/tuppenny-sun/note.jpg",
+        "https://templates.unysonplus.com/_gallery/tuppenny-sun/places.jpg",
+        "https://templates.unysonplus.com/_gallery/tuppenny-sun/procida.jpg",
+        "https://templates.unysonplus.com/_gallery/tuppenny-sun/procida-2.jpg",
+        "https://templates.unysonplus.com/_gallery/tuppenny-sun/ways-page.jpg",
+        "https://templates.unysonplus.com/_gallery/tuppenny-sun/about.jpg",
+        "https://templates.unysonplus.com/_gallery/tuppenny-sun/plan.jpg",
+        "https://templates.unysonplus.com/_gallery/tuppenny-sun/phone.jpg",
+        "https://templates.unysonplus.com/_gallery/tuppenny-sun/phone-2.jpg"
+      ]
     }
   }
 }
