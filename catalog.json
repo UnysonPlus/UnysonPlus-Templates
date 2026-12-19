@@ -620,6 +620,53 @@
         "https://templates.unysonplus.com/_gallery/plonk/phone-2.jpg"
       ]
     },
+    "same-again": {
+      "slug": "same-again",
+      "title": "Same Again",
+      "category": "Food and drink",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A website for a small coffee shop that remembers your order. The page opens with a burst of coffee beans and a steaming blue cup between two huge words. Scroll on and the same cup travels down the page with you: it turns, tips and gets emptier while the hours of the day slide past sideways, each in its own colour. Further pages cover the menu with six drinks and their prices, the beans to take home, the shop and its book of regulars, and how to find it, with opening hours and a form for telling them your usual. Coffee browns, toast and a clear sky blue, set in one chunky rounded typeface. Importing it needs the Template Library extension 1.1.15 or later and the Animation Engine 1.6.22 or later.",
+      "signature": "One coffee cup that travels down the page and empties as the day goes by",
+      "pages": [
+        "Home",
+        "Menu",
+        "Beans",
+        "The shop",
+        "Find us"
+      ],
+      "requires": {
+        "unysonplus": "3.0.98",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "contact-forms",
+          "page-builder",
+          "shortcodes"
+        ]
+      },
+      "photos": "Free photos from Pixabay (commercial use allowed, no credit needed); the cup, the drinks and the beans were made in 3D for this template",
+      "preview": "https://templates.unysonplus.com/same-again/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/same-again-v1.0.0/same-again.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/same-again/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/same-again/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/same-again/home.jpg",
+        "https://templates.unysonplus.com/_gallery/same-again/say.jpg",
+        "https://templates.unysonplus.com/_gallery/same-again/day.jpg",
+        "https://templates.unysonplus.com/_gallery/same-again/day-end.jpg",
+        "https://templates.unysonplus.com/_gallery/same-again/menu-home.jpg",
+        "https://templates.unysonplus.com/_gallery/same-again/usual.jpg",
+        "https://templates.unysonplus.com/_gallery/same-again/bags.jpg",
+        "https://templates.unysonplus.com/_gallery/same-again/end.jpg",
+        "https://templates.unysonplus.com/_gallery/same-again/menu.jpg",
+        "https://templates.unysonplus.com/_gallery/same-again/beans.jpg",
+        "https://templates.unysonplus.com/_gallery/same-again/the-shop.jpg",
+        "https://templates.unysonplus.com/_gallery/same-again/find-us.jpg",
+        "https://templates.unysonplus.com/_gallery/same-again/phone.jpg",
+        "https://templates.unysonplus.com/_gallery/same-again/phone-2.jpg"
+      ]
+    },
     "sarn-vey": {
       "slug": "sarn-vey",
       "title": "Sarn & Vey",
