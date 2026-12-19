@@ -216,7 +216,7 @@
       "title": "Heave & Co.",
       "category": "Home services",
       "tier": "free",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "A site for a company that hauls away furniture, appliances and whole garages. Visitors click what they want gone, it flies into the trailer and the price adds up; then they follow the trailer down the road as they scroll. It has a price for every item, the day told hour by hour, the towns by weekday, the crew, and a form to send the list. Orange, concrete grey and white, with one native element for every part and no code blocks. Importing it needs the Template Library extension 1.1.16 or later and the Animation Engine 1.6.24 or later.",
       "signature": "A 3D driveway where you throw your junk into the trailer and the price follows",
       "pages": [
@@ -239,7 +239,7 @@
       },
       "photos": "Pictures made for this template from public-domain 3D models, free to use",
       "preview": "https://templates.unysonplus.com/heave/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/heave-v1.0.0/heave.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/heave-v1.0.1/heave.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/heave/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/heave/thumb.mp4",
       "previews": [

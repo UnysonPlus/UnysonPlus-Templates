@@ -1098,7 +1098,7 @@ var calm = cfg.calm && window.upwReduceMotion(), root = el.closest('.fw-page-bui
 var parts = {}, by = {}, T = cfg.text;
 cfg.things.forEach(function (t) { by[t.k] = t; });
 Object.keys(cfg.parts).forEach(function (k) { parts[k] = cfg.parts[k] ? document.getElementById(cfg.parts[k]) : null; });
-if (editing) { html.classList.add('upw-loadup-edit'); } else {
+if (editing) { html.classList.add('upw-loadup-edit'); preview(root); } else {
 root.classList.add('upw-depth');
 root.insertBefore(layer, root.firstChild);
 words(root);
@@ -1114,6 +1114,37 @@ var s = document.createElement('span'); s.setAttribute('data-loadup', TOKENS[p])
 });
 n.parentNode.replaceChild(f, n);
 });
+}
+function preview(box) {
+var ZERO = { '{total}': cfg.after ? '0' + cfg.currency : cfg.currency + '0', '{things}': T.none, '{last thing}': T.last0, '{load}': T.load0 };
+function show(n) {
+if (n.nodeType === 1) {
+var w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), t, all = [];
+while ((t = w.nextNode())) { all.push(t); }
+all.forEach(show); return;
+}
+var up = n.parentNode;
+if (n.nodeType !== 3 || !up || !/\{(total|last thing|things|load)\}/.test(n.nodeValue) || /^(SCRIPT|STYLE|TEXTAREA)$/.test(up.nodeName) || up.closest('[contenteditable="true"]')) { return; }
+var f = document.createDocumentFragment();
+n.nodeValue.split(/(\{(?:total|last thing|things|load)\})/).forEach(function (p) {
+if (!ZERO[p]) { if (p) { f.appendChild(document.createTextNode(p)); } return; }
+var s = document.createElement('span'); s.setAttribute('data-loadup-word', p); s.textContent = ZERO[p]; f.appendChild(s);
+});
+up.replaceChild(f, n);
+}
+function braces(n) {
+each('[data-loadup-word]', n, function (s) { s.parentNode.replaceChild(document.createTextNode(s.getAttribute('data-loadup-word')), s); });
+n.normalize();
+}
+var o = new MutationObserver(function (list) {
+list.forEach(function (m) {
+if (m.type === 'attributes') { if (m.target.getAttribute('contenteditable') === 'true') { braces(m.target); } else { show(m.target); } return; }
+Array.prototype.forEach.call(m.addedNodes, show);
+});
+o.takeRecords();
+});
+show(box);
+o.observe(box, { subtree: true, childList: true, attributes: true, attributeFilter: ['contenteditable'] });
 }
 function spans(name, climbing, f) {
 each('[data-loadup="' + name + '"]', document, function (s) { if (climbing === null || !!(parts.climb && parts.climb.contains(s)) === climbing) { f(s); } });
