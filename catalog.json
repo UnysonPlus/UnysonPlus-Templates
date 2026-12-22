@@ -264,7 +264,7 @@
       "title": "Korrane",
       "category": "Shop",
       "tier": "free",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "A site for a small brand that sells one running shoe in three colours. On the home page the shoe comes apart as visitors scroll: the upper, the insole, the midsole and the outsole float away from each other, each with its own label. Below it a colour picker changes the shoe and the whole band around it. A shop page, a full page for each colour, a page that explains every part and what a new one costs, the story of the brand, and an order form that already knows which shoe or part was picked.",
       "signature": "The shoe comes apart as you scroll",
       "pages": [
@@ -289,7 +289,7 @@
       },
       "photos": "AI-generated pictures made for this template, free to use; details in photo-sources.json",
       "preview": "https://templates.unysonplus.com/korrane/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/korrane-v1.0.2/korrane.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/korrane-v1.0.3/korrane.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/korrane/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/korrane/thumb.mp4",
       "previews": [
