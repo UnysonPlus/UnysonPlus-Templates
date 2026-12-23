@@ -394,6 +394,53 @@
         "https://templates.unysonplus.com/_gallery/larkmelt/phone-2.jpg"
       ]
     },
+    "lobwell": {
+      "slug": "lobwell",
+      "title": "Lobwell",
+      "category": "Sports clubs",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A website for a padel and clay tennis club. The page opens on a court seen from straight above; the camera comes down to a floodlit side view while a ball is served, bounces off the back glass and lands at the end of the headline. Below it, visitors book a real court: they pick padel or clay, a day, a time, the players and extras, and get a reference by email straight away. The site also has the courts, this week's events as a scoreboard, coaching with four courses and five coaches, three memberships and a visitors' page with opening hours, directions and a form. Every section comes in with its own animation, and a heap of tennis balls at the bottom can be thrown about. Night navy, padel blue, ball yellow and clay orange. Importing it needs the Template Library extension 1.1.16 or later, the Animation Engine 1.6.24 or later, and the Bookings extension.",
+      "signature": "The camera drops onto a padel court and the served ball lands as the headline's full stop",
+      "pages": [
+        "Home",
+        "Book a court",
+        "Coaching",
+        "Membership",
+        "Visit"
+      ],
+      "requires": {
+        "unysonplus": "3.0.98",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "bookings",
+          "contact-forms",
+          "page-builder",
+          "shortcodes"
+        ]
+      },
+      "photos": "Free photos from Pixabay (commercial use allowed, no credit needed); the court is drawn by the Sports Court element",
+      "preview": "https://templates.unysonplus.com/lobwell/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/lobwell-v1.0.0/lobwell.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/lobwell/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/lobwell/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/lobwell/home.jpg",
+        "https://templates.unysonplus.com/_gallery/lobwell/book-home.jpg",
+        "https://templates.unysonplus.com/_gallery/lobwell/courts.jpg",
+        "https://templates.unysonplus.com/_gallery/lobwell/week.jpg",
+        "https://templates.unysonplus.com/_gallery/lobwell/coaching-home.jpg",
+        "https://templates.unysonplus.com/_gallery/lobwell/join.jpg",
+        "https://templates.unysonplus.com/_gallery/lobwell/find.jpg",
+        "https://templates.unysonplus.com/_gallery/lobwell/book.jpg",
+        "https://templates.unysonplus.com/_gallery/lobwell/coaching.jpg",
+        "https://templates.unysonplus.com/_gallery/lobwell/membership.jpg",
+        "https://templates.unysonplus.com/_gallery/lobwell/visit.jpg",
+        "https://templates.unysonplus.com/_gallery/lobwell/phone.jpg",
+        "https://templates.unysonplus.com/_gallery/lobwell/phone-2.jpg"
+      ]
+    },
     "mara-lindqvist": {
       "slug": "mara-lindqvist",
       "title": "Mara Lindqvist",
