@@ -87,6 +87,52 @@
         "https://templates.unysonplus.com/_gallery/bellows/phone.jpg"
       ]
     },
+    "brannock-hale": {
+      "slug": "brannock-hale",
+      "title": "Brannock & Hale",
+      "category": "Construction",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A site for builders of new homes, extensions, loft conversions and renovations. On the home page a house goes up as you scroll, in ten stages over thirty weeks: pegs and string, the slab, the frame, the roof, brick and cladding, keys. A yellow tape measure counts the weeks. What we build with times on site and starting prices, how a build runs week by week with the three promises in the contract, recent builds, and a price form that arrives with the kind of job already chosen. Phones get their own lighter film. Importing it needs the Template Library extension 1.1.15 or later and the Animation Engine 1.6.30 or later.",
+      "signature": "A house built week by week as you scroll, with a tape measure counting",
+      "pages": [
+        "Home",
+        "What we build",
+        "How we work",
+        "Recent builds",
+        "Get a price"
+      ],
+      "requires": {
+        "unysonplus": "3.0.98",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "contact-forms",
+          "page-builder",
+          "shortcodes"
+        ]
+      },
+      "photos": "Free photos from Pixabay (commercial use allowed, no credit needed) and pictures of the build made for this template",
+      "preview": "https://templates.unysonplus.com/brannock-hale/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/brannock-hale-v1.0.0/brannock-hale.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/brannock-hale/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/brannock-hale/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/brannock-hale/home.jpg",
+        "https://templates.unysonplus.com/_gallery/brannock-hale/frame.jpg",
+        "https://templates.unysonplus.com/_gallery/brannock-hale/roof.jpg",
+        "https://templates.unysonplus.com/_gallery/brannock-hale/cladding.jpg",
+        "https://templates.unysonplus.com/_gallery/brannock-hale/keys.jpg",
+        "https://templates.unysonplus.com/_gallery/brannock-hale/services.jpg",
+        "https://templates.unysonplus.com/_gallery/brannock-hale/what-we-build.jpg",
+        "https://templates.unysonplus.com/_gallery/brannock-hale/how-we-work.jpg",
+        "https://templates.unysonplus.com/_gallery/brannock-hale/recent-builds.jpg",
+        "https://templates.unysonplus.com/_gallery/brannock-hale/get-a-price.jpg",
+        "https://templates.unysonplus.com/_gallery/brannock-hale/phone.jpg",
+        "https://templates.unysonplus.com/_gallery/brannock-hale/phone-2.jpg",
+        "https://templates.unysonplus.com/_gallery/brannock-hale/phone-3.jpg"
+      ]
+    },
     "driftboard": {
       "slug": "driftboard",
       "title": "Driftboard",
