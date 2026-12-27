@@ -354,6 +354,50 @@
         "https://templates.unysonplus.com/_gallery/farrow-quay/phone-3.jpg"
       ]
     },
+    "fernmere": {
+      "slug": "fernmere",
+      "title": "Fernmere",
+      "category": "Home services",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A site for a company that designs, builds and looks after garden ponds. The home page opens on a live koi pond: the fish bend as they turn, lily pads drift, and the water ripples and the koi scatter when you move over it. Four kinds of pond with starting prices, four steps from site visit to first fish, recent gardens, three care plans, a planting section, questions with answers, and a site-visit form that arrives with the kind of pond already ticked. The care plans page opens on an autumn pond where leaves fall and settle on the water. Importing it needs the Template Library extension 1.1.16 or later, which fetches the Living Scene element by itself, and the Animation Engine 1.6.24 or later.",
+      "signature": "A live koi pond under the headline",
+      "pages": [
+        "Home",
+        "Ponds",
+        "Our work",
+        "Care plans",
+        "Book a visit"
+      ],
+      "requires": {
+        "unysonplus": "3.0.98",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "contact-forms",
+          "page-builder",
+          "shortcodes"
+        ]
+      },
+      "photos": "Free photos from Pixabay (commercial use allowed, no credit needed)",
+      "preview": "https://templates.unysonplus.com/fernmere/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/fernmere-v1.0.0/fernmere.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/fernmere/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/fernmere/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/fernmere/home.jpg",
+        "https://templates.unysonplus.com/_gallery/fernmere/kinds.jpg",
+        "https://templates.unysonplus.com/_gallery/fernmere/gardens.jpg",
+        "https://templates.unysonplus.com/_gallery/fernmere/plans.jpg",
+        "https://templates.unysonplus.com/_gallery/fernmere/planted.jpg",
+        "https://templates.unysonplus.com/_gallery/fernmere/ponds.jpg",
+        "https://templates.unysonplus.com/_gallery/fernmere/our-work.jpg",
+        "https://templates.unysonplus.com/_gallery/fernmere/care-plans.jpg",
+        "https://templates.unysonplus.com/_gallery/fernmere/book-a-visit.jpg",
+        "https://templates.unysonplus.com/_gallery/fernmere/phone.jpg",
+        "https://templates.unysonplus.com/_gallery/fernmere/phone-2.jpg"
+      ]
+    },
     "heave": {
       "slug": "heave",
       "title": "Heave & Co.",
