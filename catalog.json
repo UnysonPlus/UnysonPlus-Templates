@@ -133,6 +133,52 @@
         "https://templates.unysonplus.com/_gallery/brannock-hale/phone-3.jpg"
       ]
     },
+    "coil-crumb": {
+      "slug": "coil-crumb",
+      "title": "Coil & Crumb",
+      "category": "Food and drink",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A website for a small bakery that sells cinnamon buns by the box. The first screen shows today's tray under a teal wash, the icing being poured and how many buns are left today. Below it, visitors pick a box of two, four or six and choose every bun: each one drops into an open box, a till receipt lists them with the 50p extras, and the lid only closes once the box is in the basket. The header basket shows the count and a small cart. There are eight flavours, each with its own stock, so a sold-out bun says \"Not today\". Visitors can collect from the counter or have the box delivered nearby, and pay at the counter or to the driver. The site also has how the day works, a pick-up and delivery page with opening hours, a party-tray form and questions and answers. Every section comes in with its own animation. Teal, white, light aqua and cinnamon brown. Importing it needs the Template Library extension 1.1.19 or later and the Shop extension 1.0.6 or later.",
+      "signature": "Fill a box bun by bun: each one drops into the box, the receipt prints, and the lid closes into the basket",
+      "pages": [
+        "Home",
+        "Pick-up and delivery",
+        "Cart",
+        "Checkout"
+      ],
+      "requires": {
+        "unysonplus": "3.0.98",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "contact-forms",
+          "page-builder",
+          "payments",
+          "shop",
+          "shortcodes"
+        ]
+      },
+      "photos": "AI-generated pictures made for this template, free to use; details in photo-sources.json",
+      "preview": "https://templates.unysonplus.com/coil-crumb/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/coil-crumb-v1.0.0/coil-crumb.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/coil-crumb/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/coil-crumb/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/coil-crumb/home.jpg",
+        "https://templates.unysonplus.com/_gallery/coil-crumb/counter.jpg",
+        "https://templates.unysonplus.com/_gallery/coil-crumb/box-full.jpg",
+        "https://templates.unysonplus.com/_gallery/coil-crumb/basket.jpg",
+        "https://templates.unysonplus.com/_gallery/coil-crumb/buns.jpg",
+        "https://templates.unysonplus.com/_gallery/coil-crumb/how.jpg",
+        "https://templates.unysonplus.com/_gallery/coil-crumb/the-shop.jpg",
+        "https://templates.unysonplus.com/_gallery/coil-crumb/faq.jpg",
+        "https://templates.unysonplus.com/_gallery/coil-crumb/pick-up.jpg",
+        "https://templates.unysonplus.com/_gallery/coil-crumb/box-page.jpg",
+        "https://templates.unysonplus.com/_gallery/coil-crumb/phone.jpg",
+        "https://templates.unysonplus.com/_gallery/coil-crumb/phone-2.jpg"
+      ]
+    },
     "corvessa": {
       "slug": "corvessa",
       "title": "Corvessa",
@@ -450,7 +496,7 @@
       "title": "Lobwell",
       "category": "Sports clubs",
       "tier": "free",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "A website for a padel and clay tennis club. The page opens on a court seen from straight above; the camera comes down to a floodlit side view while a ball is served, bounces off the back glass and lands at the end of the headline. Below it, visitors book a real court: they pick padel or clay, a day, a time, the players and extras, and get a reference by email straight away. The site also has the courts, this week's events as a scoreboard, coaching with four courses and five coaches, three memberships and a visitors' page with opening hours, directions and a form. Every section comes in with its own animation, and a heap of tennis balls at the bottom can be thrown about. Night navy, padel blue, ball yellow and clay orange. Importing it needs the Template Library extension 1.1.16 or later, the Animation Engine 1.6.24 or later, and the Bookings extension.",
       "signature": "The camera drops onto a padel court and the served ball lands as the headline's full stop",
       "pages": [
@@ -473,7 +519,7 @@
       },
       "photos": "Free photos from Pixabay (commercial use allowed, no credit needed); the court is drawn by the Sports Court element",
       "preview": "https://templates.unysonplus.com/lobwell/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/lobwell-v1.0.1/lobwell.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/lobwell-v1.0.2/lobwell.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/lobwell/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/lobwell/thumb.mp4",
       "previews": [
