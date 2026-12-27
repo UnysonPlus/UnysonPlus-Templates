@@ -328,22 +328,34 @@
 		var cfg = window.fwShop || {};
 		var choices = form.querySelector( '[data-fw-shop-choices]' ), summary = form.querySelector( '[data-fw-shop-summary]' );
 		var result = form.querySelector( '.fw-shop-checkout__result' ), btn = form.querySelector( '.fw-shop-checkout__pay' );
-		var asked = 0;
+		var asked = 0, dirty = false, typing = 0, pending = null;
 
 		function requote() {
 			var v = values( form ), mine = ++asked;
+			dirty = false;
+			clearTimeout( typing );
 			form.setAttribute( 'aria-busy', 'true' );
-			api( 'checkout/quote', { address: v.address || {}, shipping_method: v.shipping_method || '', payment: v.payment || '', email: v.email || '' } ).then( function ( j ) {
+			var done = function () { if ( mine === asked ) { pending = null; } };
+			pending = api( 'checkout/quote', { address: v.address || {}, shipping_method: v.shipping_method || '', payment: v.payment || '', email: v.email || '' } ).then( function ( j ) {
 				if ( mine !== asked ) { return; } // a newer answer is on its way
 				form.removeAttribute( 'aria-busy' );
 				if ( j.reload ) { window.location.reload(); return; }
 				if ( typeof j.choices === 'string' ) { choices.innerHTML = j.choices; }
 				if ( typeof j.summary === 'string' ) { summary.innerHTML = j.summary; }
 				setCount( j.count );
-			} ).catch( function () { form.removeAttribute( 'aria-busy' ); } );
+			} ).catch( function () { form.removeAttribute( 'aria-busy' ); } ).then( done );
+			return pending;
 		}
 		form.addEventListener( 'change', function ( e ) {
 			if ( e.target.hasAttribute && e.target.hasAttribute( 'data-fw-shop-requote' ) ) { requote(); }
+		} );
+		// Typing a postcode changes the delivery choices before the field is left: price it as it is typed,
+		// so "Place order" pressed straight after typing does not send a choice for the old address.
+		form.addEventListener( 'input', function ( e ) {
+			if ( ! ( e.target.hasAttribute && e.target.hasAttribute( 'data-fw-shop-requote' ) ) ) { return; }
+			dirty = true;
+			clearTimeout( typing );
+			typing = setTimeout( requote, 600 );
 		} );
 		// A browser may fill the country in by itself: price for what is really chosen.
 		var country = form.querySelector( '[name="address[country]"]' );
@@ -357,6 +369,17 @@
 		form.addEventListener( 'submit', function ( e ) {
 			e.preventDefault();
 			if ( ! form.checkValidity() ) { form.reportValidity(); return; }
+			if ( dirty || pending ) {
+				// The address changed since it was last priced (or is being priced now: leaving the postcode
+				// field for this button starts it): wait for that answer, and when it changes what the customer
+				// sees (the delivery choices or the total), show it instead of placing the order.
+				var before = summary.innerHTML + '|' + choices.innerHTML;
+				( dirty ? requote() : pending ).then( function () {
+					if ( summary.innerHTML + '|' + choices.innerHTML === before ) { form.requestSubmit ? form.requestSubmit( btn ) : form.dispatchEvent( new Event( 'submit', { cancelable: true } ) ); }
+					else { say( cfg.requoted || '' ); }
+				} );
+				return;
+			}
 			say( '' );
 			btn.disabled    = true;
 			btn.textContent = cfg.placing || btn.textContent;
