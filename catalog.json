@@ -902,6 +902,54 @@
         "https://templates.unysonplus.com/_gallery/plonk/phone-2.jpg"
       ]
     },
+    "pulpwright": {
+      "slug": "pulpwright",
+      "title": "Pulpwright",
+      "category": "Food and drink",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A website for a small cold-press juice bar that sells bottles and cleanse packs to collect or have delivered by bike. The first screen is a stage: one bottle at a time, with its name, price and fruit floating around it, and the whole screen turns that juice's colour. A new juice steps up every few seconds, or visitors pick one of the four below. \"Add to order\" sends the bottle flying into the header basket without leaving the page. Each juice comes in 250 ml and 500 ml and has its own page. There are three cleanse packs, how the juice is pressed, with numbers that count up, three steps from order to bottle, questions and answers, opening hours and a contact form. Visitors collect from the bar or, within two miles, get a bike delivery that is free over £30, and pay when they collect or to the rider. Every section comes in with its own animation. Near-black, cream, blood orange and gold. Importing it needs the Template Library extension 1.1.19 or later and the Shop extension 1.0.10 or later.",
+      "signature": "Each juice takes the stage in its own colour, with its fruit floating round the bottle",
+      "pages": [
+        "Home",
+        "Juices",
+        "Cleanses",
+        "Our press",
+        "Visit",
+        "Cart",
+        "Checkout"
+      ],
+      "requires": {
+        "unysonplus": "3.0.98",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "contact-forms",
+          "page-builder",
+          "payments",
+          "shop",
+          "shortcodes"
+        ]
+      },
+      "photos": "AI-generated pictures made for this template, free to use; details in photo-sources.json",
+      "preview": "https://templates.unysonplus.com/pulpwright/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/pulpwright-v1.0.0/pulpwright.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/pulpwright/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/pulpwright/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/pulpwright/home.jpg",
+        "https://templates.unysonplus.com/_gallery/pulpwright/stage-green.jpg",
+        "https://templates.unysonplus.com/_gallery/pulpwright/added.jpg",
+        "https://templates.unysonplus.com/_gallery/pulpwright/juices.jpg",
+        "https://templates.unysonplus.com/_gallery/pulpwright/press.jpg",
+        "https://templates.unysonplus.com/_gallery/pulpwright/cleanses.jpg",
+        "https://templates.unysonplus.com/_gallery/pulpwright/how.jpg",
+        "https://templates.unysonplus.com/_gallery/pulpwright/visit.jpg",
+        "https://templates.unysonplus.com/_gallery/pulpwright/product.jpg",
+        "https://templates.unysonplus.com/_gallery/pulpwright/phone.jpg",
+        "https://templates.unysonplus.com/_gallery/pulpwright/phone-2.jpg"
+      ]
+    },
     "same-again": {
       "slug": "same-again",
       "title": "Same Again",
