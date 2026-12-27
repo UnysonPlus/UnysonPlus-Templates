@@ -7,7 +7,7 @@
  * visual (crossfade / slide / zoom / wipe / blur / ken-burns / parallax / pixelate).
  *
  * Per-style runtimes (scrub / canvas styles only) self-register into window.upwStoryFx as
- *   upwStoryFx[<style>] = { scrub?:bool, onActivate?(layer,i,ctx), onProgress?(section,p,ctx) }
+ *   upwStoryFx[<style>] = { scrub?:bool, onActivate?(layer,i,ctx), onProgress?(section,p,ctx), onPlain?(section,scenes) }
  * and load as their own on-demand partial. CSS-only styles need no entry.
  */
 (function () {
@@ -76,7 +76,13 @@
 			}
 		}
 		// A lighter set of the same film for phones.
-		if (list.length && bcfg.phone && bcfg.phone.length > 1 && mql('(max-width: 767px)').matches) { list = bcfg.phone; }
+		var restAt = bcfg.rest | 0;
+		if (list.length && bcfg.phone && bcfg.phone.length > 1 && mql('(max-width: 767px)').matches) { list = bcfg.phone; restAt = bcfg.phoneRest | 0; }
+		// A film may end on repeats of its last picture, to rest there: the rest starts at the first of them
+		// (same address, or files the server found identical).
+		var rest = list.length - 1;
+		while (rest > 0 && list[rest - 1] === list[list.length - 1]) { rest--; }
+		if (restAt > 0 && restAt < rest) { rest = restAt; }
 		if (list.length && window.upwFrames) {
 			var canvas = document.createElement('canvas');
 			wrap.appendChild(canvas);
@@ -98,12 +104,20 @@
 				shown = i;
 				ctx2d.clearRect(0, 0, cw, ch);
 				ctx2d.drawImage(img, (cw - iw * s) / 2, (ch - ih * s) / 2, iw * s, ih * s);
+				pub.index = i; pub.size = [iw, ih]; pub.atEnd = (i >= rest);
+				try { el.dispatchEvent(new CustomEvent('upw:story-frame', { detail: { index: i, count: list.length, atEnd: pub.atEnd } })); } catch (e) {}
 			};
+			// Published for elements that draw over the film (Hold to spray): where it is drawn, which
+			// picture shows, and "hold": while true and the film shows its last picture, it stays there.
+			var pub = el.__storyFilm = { wrap: wrap, canvas: canvas, fit: bcfg.fit === 'contain' ? 'contain' : 'cover', count: list.length, restFrom: rest, index: -1, size: null, atEnd: false, hold: false, repaint: function () { api.update(lastP); } };
+			var lastP = 0;
 			// Gradual loading, decoding around the current picture (static/js/upw-frames.js).
 			var film = window.upwFrames({ el: el, frames: list, wait: true, paint: paint });
 			var started = false;
 			api.update = function (p) {
+				lastP = p;
 				want = Math.max(0, Math.min(list.length - 1, Math.round(p * (list.length - 1))));
+				if (pub.hold && shown >= rest && want < rest) { want = shown; }
 				film.focus(want);
 				if (!started) { started = true; film.load(want); }
 				paint();
@@ -132,6 +146,9 @@
 			im.src = bcfg.url; im.alt = '';
 			im.style.objectFit = bcfg.fit || 'cover';
 			wrap.appendChild(im);
+			// A still backdrop is always "at its last picture".
+			el.__storyFilm = { wrap: wrap, img: im, fit: bcfg.fit === 'contain' ? 'contain' : 'cover', count: 1, restFrom: 0, index: 0, size: null, atEnd: true, hold: false, repaint: function () {} };
+			im.addEventListener('load', function () { el.__storyFilm.size = [im.naturalWidth, im.naturalHeight]; try { el.dispatchEvent(new CustomEvent('upw:story-frame', { detail: { index: 0, count: 1, atEnd: true } })); } catch (e) {} });
 		}
 		return { el: wrap, update: api.update };
 	}
@@ -157,6 +174,7 @@
 			return b;
 		});
 		el.classList.add('upw-story--menu');
+		if (mcfg.all) { nav.classList.add('is-all'); }
 		row.appendChild(nav);
 
 		// Phones stack the scenes instead of pinning them (a site may keep the pin): the menu then follows the scene
@@ -167,7 +185,8 @@
 			nav.classList.toggle('is-stacked', stacked);
 			// Only the current name shows when they do not all fit.
 			nav.classList.remove('is-compact');
-			if (window.innerWidth < 768 || items.some(function (b) { return b.firstChild.scrollWidth > b.firstChild.clientWidth + 1; })) { nav.classList.add('is-compact'); }
+			// "Show every name on phones": never compact; the names wrap instead (CSS: .is-all).
+			if (!mcfg.all && (window.innerWidth < 768 || items.some(function (b) { return b.firstChild.scrollWidth > b.firstChild.clientWidth + 1; }))) { nav.classList.add('is-compact'); }
 			if (stacked && !el.classList.contains('upw-story--has-backdrop')) {
 				for (var n = row, c = ''; n && n.nodeType === 1; n = n.parentElement) {
 					c = getComputedStyle(n).backgroundColor;
@@ -452,8 +471,14 @@
 		var at    = parseFloat(el.getAttribute('data-story-at')) || 50;
 		var prog  = el.getAttribute('data-story-progress') || 'dots';
 
-		// Reduced motion / mobile-disabled: leave the Section as plain columns (linear fallback).
-		if (reduce || (cfg.disableMobile && isMobile)) { el.classList.add('upw-story--plain'); return; }
+		// Reduced motion / mobile-disabled: leave the Section as plain columns (linear fallback). A style may still
+		// dress the plain columns (Mist gives each scene its picture): FX[style].onPlain(section).
+		var plain = function () {
+			el.classList.add('upw-story--plain');
+			var pd = FX[style];
+			if (pd && typeof pd.onPlain === 'function') { try { var pf = rowOf(el, false); pd.onPlain(el, pf ? pf.cols : []); } catch (e) {} }
+		};
+		if (reduce || (cfg.disableMobile && isMobile)) { plain(); return; }
 
 		// Full-screen Stage layout branches off before the panel/steps wiring.
 		if (el.getAttribute('data-story-layout') === 'stage') {
@@ -464,7 +489,7 @@
 					el.__upwStoryCleanup = [];
 				};
 				tracked.push(el);
-			} else { el.classList.add('upw-story--plain'); } // not a stage after all: show every column
+			} else { plain(); } // not a stage after all: show every column
 			return;
 		}
 
