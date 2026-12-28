@@ -1,0 +1,23 @@
+{
+  "slug": "halvane",
+  "unysonplus": "3.1.0",
+  "exported": "2026-12-28T13:04:37.587Z",
+  "pages": [
+    "halvane/",
+    "halvane/cart/",
+    "halvane/checkout/",
+    "halvane/fitting/",
+    "halvane/helmet/nocturne-carbon/",
+    "halvane/helmet/opaline/",
+    "halvane/helmet/paddock-green/",
+    "halvane/helmet/scree/",
+    "halvane/helmet/cobalt-sprint/",
+    "halvane/helmet/marquee-crimson/",
+    "halvane/helmets/",
+    "halvane/product-category/road/",
+    "halvane/product-category/retro/",
+    "halvane/product-category/off-road/",
+    "halvane/product-category/track/",
+    "halvane/product-category/touring/"
+  ]
+}
