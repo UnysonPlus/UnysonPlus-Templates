@@ -17,8 +17,15 @@ s.textContent = txt;
 return s;
 }
 function wrapPieces(target, mode) {
-var text = target.textContent, frag = document.createDocumentFragment(), out = [], i;
-target.textContent = '';
+var texts = [], out = [], walk = function (n) {
+for (var c = n.firstChild; c; c = c.nextSibling) {
+if (c.nodeType === 3) { texts.push(c); } else if (c.nodeType === 1 && !/^(SCRIPT|STYLE|TEMPLATE|SVG)$/i.test(c.nodeName)) { walk(c); }
+}
+};
+walk(target);
+for (var t = 0; t < texts.length; t++) {
+var node = texts[t], text = node.nodeValue, frag = document.createDocumentFragment(), i;
+if (!/\S/.test(text)) { continue; }
 if (mode === 'words') {
 var parts = text.split(/(\s+)/);
 for (i = 0; i < parts.length; i++) {
@@ -27,35 +34,55 @@ if (/^\s+$/.test(parts[i])) { frag.appendChild(document.createTextNode(parts[i])
 var w = piece(parts[i]); frag.appendChild(w); out.push(w);
 }
 } else {
-for (i = 0; i < text.length; i++) {
-if (text[i] === ' ') { frag.appendChild(document.createTextNode(' ')); continue; }
-var c = piece(text[i]); frag.appendChild(c); out.push(c);
+var chars = Array.from ? Array.from(text) : text.split('');
+for (i = 0; i < chars.length; i++) {
+if (/\s/.test(chars[i])) { frag.appendChild(document.createTextNode(chars[i])); continue; }
+var c = piece(chars[i]); frag.appendChild(c); out.push(c);
 }
 }
-target.appendChild(frag);
+node.parentNode.replaceChild(frag, node);
+}
 return out;
 }
 function wrapLines(target) {
 var words = wrapPieces(target, 'words');
 if (!words.length) { return []; }
-for (var i = 0; i < words.length; i++) { words[i]._top = words[i].offsetTop; }
-var nodes = Array.prototype.slice.call(target.childNodes);
-var lines = [], cur = [], top = null;
-for (i = 0; i < nodes.length; i++) {
-var n = nodes[i];
+var leaves = [], walk = function (n, chain) {
+for (var c = n.firstChild; c; c = c.nextSibling) {
+if (c.nodeType === 1 && !(c.classList && c.classList.contains('upw-text-piece')) && c.getElementsByClassName('upw-text-piece').length) { walk(c, chain.concat([c])); }
+else { leaves.push({ n: c, chain: chain }); }
+}
+};
+walk(target, []);
+var line = -1, top = null, i;
+for (i = 0; i < leaves.length; i++) {
+var n = leaves[i].n;
 if (n.nodeType === 1 && n.classList && n.classList.contains('upw-text-piece')) {
-if (top === null) { top = n._top; }
-if (Math.abs(n._top - top) > 2) { lines.push(cur); cur = []; top = n._top; }
+var r = n.getBoundingClientRect();
+if (top === null || r.top > top + r.height * 0.5) { line++; top = r.top; }
 }
-cur.push(n);
+leaves[i].line = Math.max(line, 0);
 }
-if (cur.length) { lines.push(cur); }
-var lineSpans = [];
-for (i = 0; i < lines.length; i++) {
-var line = document.createElement('span'); line.className = 'upw-text-line';
-for (var j = 0; j < lines[i].length; j++) { line.appendChild(lines[i][j]); }
-target.appendChild(line); lineSpans.push(line);
+var lineSpans = [], cur = null, stack = [], used = [];
+for (i = 0; i < leaves.length; i++) {
+var L = leaves[i];
+if (!cur || L.line !== lineSpans.length - 1) {
+cur = document.createElement('span'); cur.className = 'upw-text-line';
+lineSpans.push(cur); stack = [];
 }
+var k = 0;
+while (k < stack.length && k < L.chain.length && stack[k].orig === L.chain[k]) { k++; }
+stack.length = k;
+for (; k < L.chain.length; k++) {
+var o = L.chain[k], cl = o.cloneNode(false);
+if (used.indexOf(o) >= 0) { cl.removeAttribute('id'); } else { used.push(o); }
+(k ? stack[k - 1].el : cur).appendChild(cl);
+stack.push({ orig: o, el: cl });
+}
+(stack.length ? stack[stack.length - 1].el : cur).appendChild(L.n);
+}
+target.textContent = '';
+for (i = 0; i < lineSpans.length; i++) { target.appendChild(lineSpans[i]); }
 return lineSpans;
 }
 function cssEffect(cls) { return function (el, target) { target.classList.add(cls); }; }
