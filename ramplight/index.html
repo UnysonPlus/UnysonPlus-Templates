@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head><style id="fw-ao-image-ratio">@layer fw-ao-image-ratio{img[style*="--fw-ao-aspect-ratio"]{aspect-ratio:var(--fw-ao-aspect-ratio)}}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ramplight | Feature flags, staged rollouts and automatic rollback</title>
+<meta name='robots' content='index, follow' />
+
+<!-- UnysonPlus SEO -->
+<meta name="description" content="Feature flags, staged rollouts and a guard that pulls a release back before customers notice. Release on any day of the week. Free for small teams." />
+<link rel="canonical" href="https://templates.unysonplus.com/ramplight/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Ramplight | Feature flags, staged rollouts and automatic rollback" />
+<meta property="og:description" content="Feature flags, staged rollouts and a guard that pulls a release back before customers notice. Release on any day of the week. Free for small teams." />
+<meta property="og:url" content="https://templates.unysonplus.com/ramplight/" />
+<meta property="og:site_name" content="Ramplight" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://templates.unysonplus.com/ramplight/wp-content/uploads/2026/12/ramplight-monitors.webp" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="530" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Ramplight | Feature flags, staged rollouts and automatic rollback" />
+<meta name="twitter:description" content="Feature flags, staged rollouts and a guard that pulls a release back before customers notice. Release on any day of the week. Free for small teams." />
+<meta name="twitter:image" content="https://templates.unysonplus.com/ramplight/wp-content/uploads/2026/12/ramplight-monitors.webp" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://templates.unysonplus.com/ramplight/#organization","name":"Ramplight","url":"https://templates.unysonplus.com/ramplight/","logo":{"@type":"ImageObject","@id":"https://templates.unysonplus.com/ramplight/#logo","url":"https://templates.unysonplus.com/ramplight/wp-content/uploads/2026/12/ramplight-logo-light.svg","width":602,"height":113},"image":{"@id":"https://templates.unysonplus.com/ramplight/#logo"}},{"@type":"WebSite","@id":"https://templates.unysonplus.com/ramplight/#website","url":"https://templates.unysonplus.com/ramplight/","name":"Ramplight","inLanguage":"en-US","publisher":{"@id":"https://templates.unysonplus.com/ramplight/#organization"}},{"@type":["WebPage","FAQPage"],"@id":"https://templates.unysonplus.com/ramplight/#page","url":"https://templates.unysonplus.com/ramplight/","name":"Ramplight | Feature flags, staged rollouts and automatic rollback","inLanguage":"en-US","isPartOf":{"@id":"https://templates.unysonplus.com/ramplight/#website"},"datePublished":"2026-12-28T16:01:24+00:00","dateModified":"2026-12-28T16:01:24+00:00","about":{"@id":"https://templates.unysonplus.com/ramplight/#organization"},"description":"Feature flags, staged rollouts and a guard that pulls a release back before customers notice. Release on any day of the week. Free for small teams.","image":{"@type":"ImageObject","@id":"https://templates.unysonplus.com/ramplight/#primaryimage","url":"https://templates.unysonplus.com/ramplight/wp-content/uploads/2026/12/ramplight-monitors.webp","width":1200,"height":530},"primaryImageOfPage":{"@id":"https://templates.unysonplus.com/ramplight/#primaryimage"},"mainEntity":[{"@type":"Question","name":"Does a flag slow my app down?","acceptedAnswer":{"@type":"Answer","text":"No. The SDK keeps the rules in memory and decides on the spot, without a network call per check."}},{"@type":"Question","name":"What does the guard watch?","acceptedAnswer":{"@type":"Answer","text":"The numbers you pick: error rate, response time, sign-ups or revenue. You set the line; it steps the release back when a number crosses it."}},{"@type":"Question","name":"Can I move over from another flag tool?","acceptedAnswer":{"@type":"Answer","text":"Yes. Import your flags from a file, keep their names, and switch apps over one at a time."}},{"@type":"Question","name":"What happens when I stop paying?","acceptedAnswer":{"@type":"Answer","text":"Your flags keep their last state and your app keeps working. You can export everything at any time."}},{"@type":"Question","name":"Where is my data kept?","acceptedAnswer":{"@type":"Answer","text":"In the region you choose when you sign up, Europe or the US. Targeting runs inside your app, so your users&rsquo; names and emails never reach us."}}]}]}</script>
+<!-- /UnysonPlus SEO -->
+<link rel="preload" as="font" type="font/woff2" href="https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/asset-optimizer/fonts/ed5a6961-3y9H6as8bTXq_nANBjzKo3IeZx8z6up5BeSl5jBNz_19PpbpMXuECpwUxJBOm_OJWiawA1Xp.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/asset-optimizer/fonts/8143a9d7-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" crossorigin>
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-block-library-inline-css">:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-fit-text{white-space:nowrap!important}.aligncenter{clear:both}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}</style>
+
+<style id="global-styles-inline-css">:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #121317;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #fff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--primary: #ff5b2e;--wp--preset--color--accent: #9db795;--wp--preset--color--text: #15161a;--wp--preset--color--muted: #5d5a53;--wp--preset--color--background: #ffffff;--wp--preset--color--secondary: #15161a;--wp--preset--color--gray: #636c72;--wp--preset--color--light-gray: #bdbdbd;--wp--preset--color--red: #dc3545;--wp--preset--color--pink: #e91e63;--wp--preset--color--purple: #9c27b0;--wp--preset--color--deep-purple: #673ab7;--wp--preset--color--indigo: #3f51b5;--wp--preset--color--blue: #286090;--wp--preset--color--light-blue: #03a9f4;--wp--preset--color--cyan: #00bcd4;--wp--preset--color--teal: #009688;--wp--preset--color--green: #5cb85c;--wp--preset--color--light-green: #8bc34a;--wp--preset--color--lime: #cddc39;--wp--preset--color--yellow: #ffeb3b;--wp--preset--color--amber: #ffc107;--wp--preset--color--orange: #ff9800;--wp--preset--color--deep-orange: #ff5722;--wp--preset--color--brown: #795548;--wp--preset--color--blue-gray: #607d8b;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 0.875rem;--wp--preset--font-size--medium: 1rem;--wp--preset--font-size--large: clamp(1.0625rem, 1.063rem + ((1vw - 0.2rem) * 0.299), 1.25rem);--wp--preset--font-size--x-large: clamp(1.3125rem, 1.313rem + ((1vw - 0.2rem) * 0.699), 1.75rem);--wp--preset--font-size--display-1: clamp(58px, 3.625rem + ((1vw - 3.2px) * 3.8), 96px);--wp--preset--font-size--display-2: clamp(53px, 3.313rem + ((1vw - 3.2px) * 3.5), 88px);--wp--preset--font-size--display-3: clamp(43px, 2.688rem + ((1vw - 3.2px) * 2.9), 72px);--wp--preset--font-size--display-4: clamp(42px, 2.625rem + ((1vw - 3.2px) * 1.4), 56px);--wp--preset--font-size--display-5: clamp(36px, 2.25rem + ((1vw - 3.2px) * 1.2), 48px);--wp--preset--font-size--lead: clamp(19px, 1.188rem + ((1vw - 3.2px) * 0.3), 22px);--wp--preset--font-family--body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--wp--preset--font-family--heading: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--spacing--1: 0.25rem;--wp--preset--spacing--2: 0.5rem;--wp--preset--spacing--3: 1rem;--wp--preset--spacing--4: 1.5rem;--wp--preset--spacing--32-px: 32px;--wp--preset--spacing--40-px: 40px;--wp--preset--spacing--5: 3rem;--wp--preset--spacing--6: 3.5rem;--wp--preset--spacing--7: 4rem;--wp--preset--spacing--8: 4.5rem;--wp--preset--spacing--9: 5rem;--wp--preset--spacing--10: 6rem;--wp--preset--spacing--11: 7rem;--wp--preset--spacing--12: 8rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}:root{ --wp--style--global--content-size: 1240px;--wp--style--global--wide-size: 1320px; }:where(body){ margin: 0; }:root{ --wp--style--block-gap: 24px; }body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}</style>
+
+<link rel='stylesheet' id='unysonplus-asset-optimizer-css-css' href='https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/asset-optimizer/purged-6bf4240d7c67.css' media='all' />
+<style id="upw-gsap-critical">@media (scripting:enabled){.upw-g-pending,.upw-g-pending[data-upw-g="stagger"]>*{opacity:0}}@media (prefers-reduced-motion:reduce){.upw-g-pending,.upw-g-pending[data-upw-g="stagger"]>*{opacity:1!important;transform:none!important}}</style>
+<meta name="generator" content="WordPress 7.2" />
+<style id="fw-ao-fonts-5ce9698a6eaada2b">/*fw-ao-fonts 2 latin,latin-ext*//* latin-ext */ @font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 200 800; font-stretch: 100%; font-display: swap; src: url(https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/asset-optimizer/fonts/bb51b90b-y9H6as8bTXq_nANBjzKo3IeZx8z6up5BeSl5jBNz_19PpbpMXuECpwUxJBOm_OJWiawDVXplDs.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } /* latin */ @font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 200 800; font-stretch: 100%; font-display: swap; src: url(https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/asset-optimizer/fonts/ed5a6961-3y9H6as8bTXq_nANBjzKo3IeZx8z6up5BeSl5jBNz_19PpbpMXuECpwUxJBOm_OJWiawA1Xp.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } /* latin-ext */ @font-face { font-family: 'Inter'; font-style: italic; font-weight: 100 900; font-display: swap; src: url(https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/asset-optimizer/fonts/51c4f7c7-UcC53FwrK3iLTcvneQg7Ca725JhhKnNqk6L3UUMJng.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } /* latin */ @font-face { font-family: 'Inter'; font-style: italic; font-weight: 100 900; font-display: swap; src: url(https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/asset-optimizer/fonts/b4e6a0fb-UcC53FwrK3iLTcvneQg7Ca725JhhKnNqk6L5UUM.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } /* latin-ext */ @font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/asset-optimizer/fonts/e3f2b0fb-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; } /* latin */ @font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/asset-optimizer/fonts/8143a9d7-UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }</style><link rel="icon" href="https://templates.unysonplus.com/ramplight/wp-content/uploads/2026/12/ramplight-site-icon-512-150x150.png" sizes="32x32" />
+<link rel="icon" href="https://templates.unysonplus.com/ramplight/wp-content/uploads/2026/12/ramplight-site-icon-512-250x250.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://templates.unysonplus.com/ramplight/wp-content/uploads/2026/12/ramplight-site-icon-512-250x250.png" />
+<meta name="msapplication-TileImage" content="https://templates.unysonplus.com/ramplight/wp-content/uploads/2026/12/ramplight-site-icon-512-300x300.png" />
+  <style id="animate-css-base-inline-css">
+@media (scripting: enabled){.sc-anim-pending{opacity:0;pointer-events:none;}}.sc-anim-pending.animate__animated{opacity:1;pointer-events:auto;}.animate__animated.sc-anim-exit{animation-direction:reverse !important;}.sc-anim-gone{opacity:0 !important;pointer-events:none !important;}@media (prefers-reduced-motion: reduce){.animate__animated{animation:none !important;}.sc-anim-pending,.sc-anim-gone{opacity:1 !important;pointer-events:auto !important;}}
+/*# sourceURL=animate-css-base-inline-css */
+</style>
+<link rel='stylesheet' id='upw-anim-css-combined-css' href='https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/asset-optimizer/combined-723e7448a5d0.css' media='all' />
+
+</head>
+
+<body class="home wp-singular page-template-default page page-id-9 wp-custom-logo wp-embed-responsive wp-theme-unysonplus-theme page-home unyson page-builder site-full spacing-cozy layout-top sidebar-none sidebar-collapse-lg">
+<div id="page" class="site">
+	<a class="skip-link screen-reader-text" href="#main">Skip to content</a>
+					
+<header id="masthead" class="site-header site-header--sticky header-sticky header-collapse-lg site-header--scroll-change site-header--scroll-border" role="banner" data-hf-behavior="sticky" data-bs-theme="dark">
+
+	
+	
+	<div class="header-main">
+		<div class="fw-container">
+			<div class="header-row">
+								<div class="header-col header-col--start">
+					<div class="header-element header-element--logo"><div class="site-title navbar-brand" ><a href="https://templates.unysonplus.com/ramplight/" rel="home" ><img src="https://templates.unysonplus.com/ramplight/wp-content/uploads/2026/12/ramplight-logo-light.svg" width="150" height="28" alt="Ramplight" class="site-logo site-logo--default img-fluid" /></a></div></div><div class="header-element header-element--menu_area"><nav class="primary-navigation" aria-label="Primary"><ul id="menu-main" class="primary-menu" itemscope itemtype="http://www.schema.org/SiteNavigationElement"><li id="menu-item-22" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-22"><a href="https://templates.unysonplus.com/ramplight/product/" >Product</a></li><li id="menu-item-23" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-23"><a href="https://templates.unysonplus.com/ramplight/pricing/" >Pricing</a></li><li id="menu-item-24" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-24"><a href="https://templates.unysonplus.com/ramplight/customers/" >Customers</a></li><li id="menu-item-25" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-25"><a href="https://templates.unysonplus.com/ramplight/contact/" >Contact</a></li></ul></nav></div>				</div>
+												<div class="header-col header-col--end">
+					<div class="header-element header-element--cta_button"><a href="https://templates.unysonplus.com/ramplight/pricing/" class="header-cta-btn btn btn-primary btn-md"><span class="btn__label">Start free</span></a></div>					<button type="button" class="menu-toggle menu-toggle--bars menu-toggle--style-bars" style="--toggle-color:#f3efe6;" aria-controls="primary-navigation-drawer" aria-expanded="false" aria-label="Toggle navigation"><span class="menu-toggle__bar"></span><span class="menu-toggle__bar"></span><span class="menu-toggle__bar"></span></button>				</div>
+			</div>
+		</div>
+	</div>
+
+	
+	
+</header>
+
+<div id="primary-navigation-drawer" class="primary-navigation-drawer primary-navigation-drawer--submenu-accordion" hidden aria-hidden="true">
+	<div class="primary-navigation-drawer__scrim" data-drawer-close></div>
+	<div class="primary-navigation-drawer__panel" role="dialog" aria-modal="true" aria-label="Site menu">
+		<button type="button" class="primary-navigation-drawer__close" style="--close-color:#f3efe6;" data-drawer-close aria-label="Close menu">&times;</button>		<nav class="primary-navigation" aria-label="Primary"><ul id="menu-main-1" class="primary-menu" itemscope itemtype="http://www.schema.org/SiteNavigationElement"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-22"><a href="https://templates.unysonplus.com/ramplight/product/" >Product</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-23"><a href="https://templates.unysonplus.com/ramplight/pricing/" >Pricing</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-24"><a href="https://templates.unysonplus.com/ramplight/customers/" >Customers</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-25"><a href="https://templates.unysonplus.com/ramplight/contact/" >Contact</a></li></ul></nav><div class="drawer-cta"><div class="header-element header-element--cta_button"><a href="https://templates.unysonplus.com/ramplight/pricing/" class="header-cta-btn btn btn-primary btn-md"><span class="btn__label">Start free</span></a></div></div>	</div>
+</div>
+				<main id="main" class="site-content site-main post-9 page type-page status-publish" role="main">	
+	
+	
+		<div class="fw-page-builder-content entry-content"><section id="top" class="fw-flexbox fx-7371d3de rl-hero rl-first rl-dark fw-full-bleed section--night" ><div class="fw-flexbox fx-9e516ce9 rl-hero__grid fw-grid fw-gap-10 fw-items-center fw-grid-collapse-1" style="grid-template-columns:1fr 1.05fr;" ><div class="fw-flexbox fx-03d643de rl-hero__copy fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 fw-collapse" >
+            <div class="text-block tb-f9900610 rl-kick" >
+            <p><span class="rl-dot"></span>Feature flags · staged rollouts · auto rollback</p>
+        </div>
+    
+    <div class="heading hd-ec9953e3 heading-h1 rl-h1" >
+
+<h1 class="heading-title text-start">Ship to <span class="rl-hl">one percent</span> before you ship to everyone.</h1>
+    </div>
+
+            <div class="text-block tb-17e7da9d rl-lead" >
+            <p>Wrap new code in a flag, let it out to a handful of people, and watch the numbers. Ramplight widens the release while it stays healthy and pulls it back the moment it doesn&rsquo;t.</p>
+        </div>
+    <div class="fw-flexbox fx-3076ab9f rl-cta-row fw-flex fw-gap-3 fw-items-center fw-collapse" ><a href="https://templates.unysonplus.com/ramplight/pricing/"
+   target="_self"
+   class="btn btn-primary btn-lg btn-68d10f19"
+      >
+    <span class="btn__label">Start free</span></a>
+<a href="https://templates.unysonplus.com/ramplight/product/#life"
+   target="_self"
+   class="btn btn-secondary btn-lg btn-282025f3"
+      >
+    <span class="btn__label">See a release go out</span></a>
+</div></div><div class="fw-flexbox fx-f1fe1f7c rl-hero__crowd fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 fw-collapse" >
+            <div class="text-block tb-9cdbfc63 rl-crowdbox" >
+            <div class="rl-crowd" data-crowd="hero">
+<div class="rl-crowd__bar"><span class="rl-crowd__flag">checkout-v2</span><span class="rl-crowd__state" data-hero-state>healthy</span></div>
+<div class="rl-crowd__canvas" data-canvas></div>
+<div class="rl-crowd__foot"><span><b data-hero-pct>10%</b> of users</span><span class="rl-crowd__steps"><i class="on">1%</i><i class="on">10%</i><i>50%</i><i>100%</i></span></div>
+</div>
+        </div>
+    </div></div></section><section class="fw-flexbox fx-7980b8e3 rl-logosec fw-full-bleed section--paper" ><div class="fw-flexbox fx-d86805bd rl-logos fw-flex fw-flex-nowrap fw-gap-8 fw-items-center sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeIn" data-sc-anim-stagger="90" >
+            <div class="text-block tb-1b37caa6 rl-logos__label" >
+            <p>Releasing on a Friday at</p>
+        </div>
+    
+            <div class="text-block tb-14cb51f1 rl-logos__list" >
+            <ul>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>Tallyfin</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 12 4l9 16z"/></svg>Marrowby</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/></svg>Penstock</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>Hexley</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V5l14 14V5"/></svg>Northcote</li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg>Corrin</li>
+</ul>
+        </div>
+    </div></section><section id="life" class="fw-flexbox fx-bef1eef4 rl-life fw-full-bleed section--paper" ><div class="fw-flexbox fx-6de68230 rl-pin fw-grid fw-gap-12 fw-items-center fw-grid-collapse-1" style="grid-template-columns:.9fr 1.1fr;" ><div class="fw-flexbox fx-83b11848 rl-life__copy fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 fw-collapse" >
+            <div class="text-block tb-f340c997 rl-over" >
+            <p>The life of a release</p>
+        </div>
+    
+    <div class="heading hd-0fcae464 heading-h2 rl-life__h" >
+
+<h2 class="heading-title text-start">Four steps, and the scary one is <em>automatic.</em></h2>
+    </div>
+
+            <div class="text-block tb-2e2bdda3 rl-steps" >
+            <ol>
+<li data-step="0" class="on"><b>Wrap</b><span>Put the new code behind a flag. It goes to production switched off, so merging stops being launching.</span></li>
+<li data-step="1"><b>Target</b><span>Pick who sees it first: your own team, one region, the people on the beta list.</span></li>
+<li data-step="2"><b>Ramp</b><span>One percent, then ten, then half. Each step waits until the numbers look right.</span></li>
+<li data-step="3"><b>Guard</b><span>If errors climb past your line, the release steps back on its own and tells you why.</span></li>
+</ol>
+        </div>
+    </div><div class="fw-flexbox fx-e7853e99 rl-life__stage fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 fw-collapse" >
+            <div class="text-block tb-e6194f76 rl-consolebox" >
+            <div class="rl-console">
+<div class="rl-console__top"><i></i><i></i><i></i><span data-life-title>checkout.ts</span><b class="rl-pill" data-life-pill>off</b></div>
+<div class="rl-console__body">
+<pre class="rl-code on" data-panel="0"><code><span class="c">// ships switched off</span>
+<span class="k">if</span> (ramp.<span class="f">on</span>(<span class="s">"checkout-v2"</span>, user)) {
+  <span class="f">renderNewCheckout</span>();
+} <span class="k">else</span> {
+  <span class="f">renderCheckout</span>();
+}</code></pre>
+<div class="rl-seg" data-panel="1">
+<p>Who sees <b>checkout-v2</b> first</p>
+<ul>
+<li class="on">Our own team <small>42 people</small></li>
+<li class="on">Beta list <small>1,180 people</small></li>
+<li>Region: Ireland <small>everyone there</small></li>
+<li>Plan: Enterprise</li>
+</ul>
+</div>
+<div class="rl-ramp" data-panel="2">
+<div class="rl-crowd__canvas" data-canvas></div>
+</div>
+<div class="rl-guard" data-panel="3"><svg viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true"><line class="rl-guard__limit" x1="0" y1="52" x2="400" y2="52"/><text x="396" y="44" text-anchor="end">error limit 2%</text><path class="rl-guard__line" d=""/></svg></p>
+<p class="rl-guard__note" data-guard-note>Watching error rate and sign-ups</p>
+</div>
+</div>
+<div class="rl-console__foot"><span data-life-pct>0%</span> of users <span class="rl-console__meter"><i data-life-meter></i></span></div>
+</div>
+        </div>
+    </div></div></section><section id="features" class="fw-flexbox fx-407ab35e rl-sec rl-features fw-flex fw-flex-column fw-gap-12 fw-full-bleed fw-collapse section--paper" ><div class="fw-flexbox fx-29c6bc26 rl-top fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" >
+            <div class="text-block tb-31d1c35f rl-over" >
+            <p>Everything around a release</p>
+        </div>
+    
+
+<h2 class="heading-title text-start">So the launch is the <em>boring</em> part.</h2>
+</div><div class="fw-flexbox fx-7a569e66 rl-bento fw-grid fw-gap-4 fw-grid-3 fw-grid-collapse" ><div class="fw-flexbox fx-c38efe38 rl-card rl-card--dark rl-card--wide fw-flex fw-flex-column fw-flex-nowrap fw-gap-2 sc-anim-pending sc-phys sc-phys--tilt_inertia fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" data-phys="tilt_inertia" data-phys-max-tilt="4" >
+
+<h3 class="heading-title text-start">Experiments</h3>
+
+            <p>Built on the same flags, so a test is just a rollout with two sides.</p>
+    
+            <div class="text-block tb-4bffba5a rl-pic" >
+            <div class="rl-ab">
+<div><small>A · current</small><b data-to="3.1">3.1</b><span>%</span></div>
+<div><small>B · one-page</small><b data-to="4.4">4.4</b><span>%</span></div>
+<div class="rl-ab__bars" aria-hidden="true"></div>
+</div>
+        </div>
+    </div><div class="fw-flexbox fx-a86f55d6 rl-card rl-card--signal fw-flex fw-flex-column fw-flex-nowrap fw-gap-2 sc-anim-pending sc-phys sc-phys--tilt_inertia fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" style="--animate-delay: 0.08s;" data-phys="tilt_inertia" data-phys-max-tilt="4" >
+
+<h3 class="heading-title text-start">Approvals</h3>
+
+            <p>A second person signs off before a big step.</p>
+    
+            <div class="text-block tb-23b354d5 rl-pic" >
+            <ul class="rl-approve">
+<li><span class="rl-av">MO</span><span>Mei Okafor <small>Product</small></span><i class="rl-sw on"></i></li>
+<li><span class="rl-av">TL</span><span>Tom Larsen <small>Engineering</small></span><i class="rl-sw" data-approve></i></li>
+</ul>
+        </div>
+    </div><div class="fw-flexbox fx-e28ab043 rl-card fw-flex fw-flex-column fw-flex-nowrap fw-gap-2 sc-anim-pending sc-phys sc-phys--tilt_inertia fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" style="--animate-delay: 0.16s;" data-phys="tilt_inertia" data-phys-max-tilt="4" >
+
+<h3 class="heading-title text-start">Quiet hours</h3>
+
+            <p>Schedule a step for a calm moment, never late on a Friday.</p>
+    
+            <div class="text-block tb-12257027 rl-pic" >
+            <div class="rl-heat" aria-hidden="true"></div>
+        </div>
+    </div><div class="fw-flexbox fx-db376f68 rl-card rl-card--sage fw-flex fw-flex-column fw-flex-nowrap fw-gap-2 sc-anim-pending sc-phys sc-phys--tilt_inertia fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" style="--animate-delay: 0.08s;" data-phys="tilt_inertia" data-phys-max-tilt="4" >
+
+<h3 class="heading-title text-start">Audit log</h3>
+
+            <p>Every change, by a person or by the guard.</p>
+    
+            <div class="text-block tb-fe848cce rl-pic" >
+            <ul class="rl-log">
+<li><b>Lena</b> raised checkout-v2 to 50%</li>
+<li><b>Guard</b> stepped back to 10%: errors 2.4%</li>
+<li><b>Tom</b> approved pricing-test</li>
+</ul>
+        </div>
+    </div><div class="fw-flexbox fx-b2b2d458 rl-card rl-card--photo rl-card--wide fw-grid fw-gap-0 sc-anim-pending fw-grid-collapse-1" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" style="--animate-delay: 0.16s;grid-template-columns:1.2fr 1fr;" ><div class="fw-flexbox fx-d9342329 rl-frame fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 fw-collapse" ><div class="image img-8257be52 rl-fill sc-scroll-kf" data-upw-skf="eyJrZiI6W3siYXQiOjAsInYiOnsieCI6MCwieSI6MCwic2NhbGUiOjEuMTIsInJvdGF0aW9uIjowLCJyb3RhdGlvblgiOjAsInJvdGF0aW9uWSI6MCwib3BhY2l0eSI6MSwiYmx1ciI6MH0sImVhc2UiOiJvdXQifSx7ImF0IjoxLCJ2Ijp7IngiOjAsInkiOjAsInNjYWxlIjoxLCJyb3RhdGlvbiI6MCwicm90YXRpb25YIjowLCJyb3RhdGlvblkiOjAsIm9wYWNpdHkiOjEsImJsdXIiOjB9LCJlYXNlIjoib3V0In1dfQ==" data-upw-g-key="u8257be52" ><img class="media-image__img" decoding="async" loading="lazy" style="width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center center;" alt="A developer reading code on two monitors" src="https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/5-ramplight-monitors-706x530-cf3d8dfa.webp" srcset="https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/5-ramplight-monitors-320x240-cf3d8dfa.webp 320w, https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/5-ramplight-monitors-400x300-cf3d8dfa.webp 400w, https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/5-ramplight-monitors-480x360-cf3d8dfa.webp 480w, https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/5-ramplight-monitors-560x420-cf3d8dfa.webp 560w, https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/5-ramplight-monitors-706x530-cf3d8dfa.webp 706w" sizes="auto, 100vw" width="706" height="530" /></div></div><div class="fw-flexbox fx-5198c518 rl-photo__copy fw-flex fw-flex-column fw-flex-nowrap fw-gap-2 fw-justify-center fw-collapse" >
+
+<h3 class="heading-title text-start">One flag, every place you run code</h3>
+
+            <p>Web, iOS, Android, servers and the edge read the same rules. A change reaches all of them in under a second.</p>
+    </div></div><div class="fw-flexbox fx-c57722ae rl-card fw-flex fw-flex-column fw-flex-nowrap fw-gap-2 sc-anim-pending sc-phys sc-phys--tilt_inertia fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" style="--animate-delay: 0.24s;" data-phys="tilt_inertia" data-phys-max-tilt="4" >
+
+<h3 class="heading-title text-start">SDKs</h3>
+
+            <p>Nine languages, one call.</p>
+    
+            <div class="text-block tb-b39095ba rl-pic" >
+            <div class="rl-sdk" data-sdk>
+<pre class="rl-code rl-code--sm"><code>import { ramp } from "ramplight";
+
+if (ramp.on("checkout-v2", user)) {
+  newCheckout();
+}</code></pre>
+</div>
+        </div>
+    </div></div></section><section class="fw-flexbox fx-eddca9c0 rl-numsec rl-dark fw-full-bleed section--night" ><div class="fw-flexbox fx-b6be144c rl-nums fw-grid fw-gap-0 fw-grid-4 fw-grid-collapse" ><div class="fw-flexbox fx-08384b8b rl-num fw-flex fw-flex-column fw-flex-nowrap fw-gap-2 sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" >
+            <div class="text-block tb-67e1f35a rl-num__big sc-text sc-text--countup" data-text="countup" data-text-duration="1.4" data-text-trigger="view" >
+            <p><span class="rl-num__n">200</span><span class="rl-num__u">ms</span></p>
+        </div>
+    
+            <div class="text-block tb-8fbe3d0b rl-num__l" >
+            <p>for a flag change to reach every app</p>
+        </div>
+    </div><div class="fw-flexbox fx-81a2089f rl-num fw-flex fw-flex-column fw-flex-nowrap fw-gap-2 sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" style="--animate-delay: 0.08s;" >
+            <div class="text-block tb-f111ed28 rl-num__big sc-text sc-text--countup" data-text="countup" data-text-duration="1.4" data-text-trigger="view" >
+            <p><span class="rl-num__n">1</span><span class="rl-num__u">click</span></p>
+        </div>
+    
+            <div class="text-block tb-3c7dde4a rl-num__l" >
+            <p>to send everyone back to the last good version</p>
+        </div>
+    </div><div class="fw-flexbox fx-7db966d2 rl-num fw-flex fw-flex-column fw-flex-nowrap fw-gap-2 sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" style="--animate-delay: 0.16s;" >
+            <div class="text-block tb-412a61cf rl-num__big sc-text sc-text--countup" data-text="countup" data-text-duration="1.4" data-text-trigger="view" >
+            <p><span class="rl-num__n">9</span><span class="rl-num__u">SDKs</span></p>
+        </div>
+    
+            <div class="text-block tb-b1c66ba6 rl-num__l" >
+            <p>for the languages your team already writes</p>
+        </div>
+    </div><div class="fw-flexbox fx-ff94fc16 rl-num fw-flex fw-flex-column fw-flex-nowrap fw-gap-2 sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" style="--animate-delay: 0.24s;" >
+            <div class="text-block tb-b7f3eccc rl-num__big" >
+            <p><span class="rl-num__n">0</span><span class="rl-num__u">redeploys</span></p>
+        </div>
+    
+            <div class="text-block tb-79d2f80b rl-num__l" >
+            <p>to turn a feature on, off or halfway</p>
+        </div>
+    </div></div></section><section id="stories" class="fw-flexbox fx-36c61100 rl-sec rl-storysec fw-flex fw-flex-column fw-gap-12 fw-full-bleed fw-collapse section--paper" ><div class="fw-flexbox fx-105759f6 rl-top fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" >
+            <div class="text-block tb-a21b211d rl-over" >
+            <p>How teams use it</p>
+        </div>
+    
+
+<h2 class="heading-title text-start">Releases on any day <em>of the week.</em></h2>
+</div><div class="fw-flexbox fx-1374aea6 rl-stories fw-grid fw-gap-5 fw-grid-collapse-1" style="grid-template-columns:1.15fr 1fr;" ><div class="fw-flexbox fx-3152fd39 rl-story fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" ><div class="fw-flexbox fx-39eca89c rl-frame fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 fw-collapse" ><div class="image img-f308f319 rl-fill sc-scroll-kf" data-upw-skf="eyJrZiI6W3siYXQiOjAsInYiOnsieCI6MCwieSI6MCwic2NhbGUiOjEuMDgsInJvdGF0aW9uIjowLCJyb3RhdGlvblgiOjAsInJvdGF0aW9uWSI6MCwib3BhY2l0eSI6MSwiYmx1ciI6MH0sImVhc2UiOiJvdXQifSx7ImF0IjoxLCJ2Ijp7IngiOjAsInkiOjAsInNjYWxlIjoxLCJyb3RhdGlvbiI6MCwicm90YXRpb25YIjowLCJyb3RhdGlvblkiOjAsIm9wYWNpdHkiOjEsImJsdXIiOjB9LCJlYXNlIjoib3V0In1dfQ==" data-upw-g-key="uf308f319" ><img class="media-image__img" decoding="async" loading="lazy" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center center;" alt="A product team planning a release at a whiteboard" src="https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/3-ramplight-team-768x432-efe42fe0.webp" srcset="https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/3-ramplight-team-320x180-efe42fe0.webp 320w, https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/3-ramplight-team-400x225-efe42fe0.webp 400w, https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/3-ramplight-team-480x270-efe42fe0.webp 480w, https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/3-ramplight-team-560x315-efe42fe0.webp 560w, https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/3-ramplight-team-640x360-efe42fe0.webp 640w, https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/3-ramplight-team-736x414-efe42fe0.webp 736w, https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/3-ramplight-team-768x432-efe42fe0.webp 768w, https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/3-ramplight-team-900x506-efe42fe0.webp 900w, https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/3-ramplight-team-1024x576-efe42fe0.webp 1024w, https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/3-ramplight-team-1189x669-efe42fe0.webp 1189w" sizes="auto, 100vw" width="1189" height="669" /></div></div><div class="fw-flexbox fx-250d0f1a rl-story__body fw-flex fw-flex-column fw-flex-nowrap fw-gap-3 fw-collapse" >
+            <div class="text-block tb-d73fb83c rl-over" >
+            <p>A design tool, 40 people</p>
+        </div>
+    
+
+<h3 class="heading-title text-start">From one big launch a month to small releases every day.</h3>
+
+            <p>Each change goes to the team first, then the beta list, then everyone, so nothing waits for a launch day.</p>
+    
+            <div class="text-block tb-2f50bc89 rl-more" >
+            <p><a href="https://templates.unysonplus.com/ramplight/customers/">Read the story <span aria-hidden="true">→</span></a></p>
+        </div>
+    </div></div><div class="fw-flexbox fx-790c3a58 rl-story rl-story--signal fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" style="--animate-delay: 0.1s;" ><div class="fw-flexbox fx-c1755c4f rl-frame fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 fw-collapse" ><div class="image img-7856ea2a rl-fill sc-scroll-kf" data-upw-skf="eyJrZiI6W3siYXQiOjAsInYiOnsieCI6MCwieSI6MCwic2NhbGUiOjEuMDgsInJvdGF0aW9uIjowLCJyb3RhdGlvblgiOjAsInJvdGF0aW9uWSI6MCwib3BhY2l0eSI6MSwiYmx1ciI6MH0sImVhc2UiOiJvdXQifSx7ImF0IjoxLCJ2Ijp7IngiOjAsInkiOjAsInNjYWxlIjoxLCJyb3RhdGlvbiI6MCwicm90YXRpb25YIjowLCJyb3RhdGlvblkiOjAsIm9wYWNpdHkiOjEsImJsdXIiOjB9LCJlYXNlIjoib3V0In1dfQ==" data-upw-g-key="u7856ea2a" ><img class="media-image__img" decoding="async" loading="lazy" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center center;" alt="An engineer watching a rollout at his desk" src="https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/4-ramplight-focus-768x432-8ed7faf4.webp" srcset="https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/4-ramplight-focus-320x180-8ed7faf4.webp 320w, https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/4-ramplight-focus-400x225-8ed7faf4.webp 400w, https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/4-ramplight-focus-480x270-8ed7faf4.webp 480w, https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/4-ramplight-focus-560x315-8ed7faf4.webp 560w, https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/4-ramplight-focus-640x360-8ed7faf4.webp 640w, https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/4-ramplight-focus-736x414-8ed7faf4.webp 736w, https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/4-ramplight-focus-768x432-8ed7faf4.webp 768w, https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/image-crops/4-ramplight-focus-960x540-8ed7faf4.webp 960w" sizes="auto, 100vw" width="960" height="540" /></div></div><div class="fw-flexbox fx-cf6aa2fd rl-story__body fw-flex fw-flex-column fw-flex-nowrap fw-gap-3 fw-collapse" >
+            <div class="text-block tb-0fb4847d rl-over" >
+            <p>A travel app</p>
+        </div>
+    
+
+<h3 class="heading-title text-start">A new booking flow, tried on one country first.</h3>
+
+            <p>The guard stopped the first version at 5% when payments slowed down. The fix went out the same afternoon.</p>
+    
+            <div class="text-block tb-d5bc265f rl-more" >
+            <p><a href="https://templates.unysonplus.com/ramplight/customers/">Read the story <span aria-hidden="true">→</span></a></p>
+        </div>
+    </div></div></div></section><section class="fw-flexbox fx-b2297502 rl-sec rl-securesec rl-dark fw-flex fw-flex-column fw-gap-12 fw-full-bleed fw-collapse section--night" ><div class="fw-flexbox fx-d1715137 rl-top fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" >
+            <div class="text-block tb-dc97be02 rl-over" >
+            <p>For your security review</p>
+        </div>
+    
+
+<h2 class="heading-title text-start">The questions they will ask, <em>answered.</em></h2>
+</div><div class="fw-flexbox fx-79cb1ee1 rl-secure fw-grid fw-gap-4 fw-grid-4 fw-grid-collapse" ><div class="fw-flexbox fx-fc28ea9b rl-securecard fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" >
+<div class="icon-box ib-dfaca9ca icon-box__wrapper icon-box--style-top-title icon-box--mobile-stack icon-box--full-height rl-feat" >
+    
+    
+        <div class="icon-box__inner icon-box__inner--top">
+                            <div class="icon-box__icon-align text-start">
+                    <span class="icon-box__icon" style="color: #ff5b2e; font-size:32px" aria-hidden="true"><span class="icon-box__icon-font"><svg class="lucide" fill="none" height="24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke="currentColor" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg></span></span>                </div>
+                        <h3 class="icon-box__title  text-start">Your user data stays yours</h3>            <div class="icon-box__content  text-start"><p>Targeting runs inside the SDK. Names and emails never leave your servers.</p></div>        </div>
+
+    
+    </div>
+</div><div class="fw-flexbox fx-5b1b90af rl-securecard fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" style="--animate-delay: 0.08s;" >
+<div class="icon-box ib-80050bc0 icon-box__wrapper icon-box--style-top-title icon-box--mobile-stack icon-box--full-height rl-feat" >
+    
+    
+        <div class="icon-box__inner icon-box__inner--top">
+                            <div class="icon-box__icon-align text-start">
+                    <span class="icon-box__icon" style="color: #ff5b2e; font-size:32px" aria-hidden="true"><span class="icon-box__icon-font"><svg class="lucide" fill="none" height="24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke="currentColor" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M18 21a8 8 0 0 0-16 0" /> <circle cx="10" cy="8" r="5" /> <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /></svg></span></span>                </div>
+                        <h3 class="icon-box__title  text-start">Single sign-on and roles</h3>            <div class="icon-box__content  text-start"><p>SAML, SCIM and per-project roles on every paid plan.</p></div>        </div>
+
+    
+    </div>
+</div><div class="fw-flexbox fx-9398edee rl-securecard fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" style="--animate-delay: 0.16s;" >
+<div class="icon-box ib-9103f293 icon-box__wrapper icon-box--style-top-title icon-box--mobile-stack icon-box--full-height rl-feat" >
+    
+    
+        <div class="icon-box__inner icon-box__inner--top">
+                            <div class="icon-box__icon-align text-start">
+                    <span class="icon-box__icon" style="color: #ff5b2e; font-size:32px" aria-hidden="true"><span class="icon-box__icon-font"><svg class="lucide" fill="none" height="24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke="currentColor" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></svg></span></span>                </div>
+                        <h3 class="icon-box__title  text-start">Keeps working if we don&rsquo;t</h3>            <div class="icon-box__content  text-start"><p>SDKs keep the last rules they saw, so an outage on our side never changes your app.</p></div>        </div>
+
+    
+    </div>
+</div><div class="fw-flexbox fx-9edf51d7 rl-securecard fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" style="--animate-delay: 0.24s;" >
+<div class="icon-box ib-66ead8ae icon-box__wrapper icon-box--style-top-title icon-box--mobile-stack icon-box--full-height rl-feat" >
+    
+    
+        <div class="icon-box__inner icon-box__inner--top">
+                            <div class="icon-box__icon-align text-start">
+                    <span class="icon-box__icon" style="color: #ff5b2e; font-size:32px" aria-hidden="true"><span class="icon-box__icon-font"><svg class="lucide" fill="none" height="24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke="currentColor" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></svg></span></span>                </div>
+                        <h3 class="icon-box__title  text-start">Pick where data lives</h3>            <div class="icon-box__content  text-start"><p>Choose a European or a US region when you sign up.</p></div>        </div>
+
+    
+    </div>
+</div></div></section><section id="pricing" class="fw-flexbox fx-491bc0bd rl-sec rl-pricesec fw-flex fw-flex-column fw-gap-10 fw-full-bleed fw-collapse section--sand" ><div class="fw-flexbox fx-af3374eb rl-top rl-center fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 fw-items-center sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" >
+            <div class="text-block tb-a7557c2b rl-over" >
+            <p>Pricing</p>
+        </div>
+    
+
+<h2 class="heading-title text-center">Start free. Pay when the team <em>grows.</em></h2>
+</div><div class="fw-flexbox fx-b37da0e0 fw-flex fw-flex-column fw-flex-nowrap fw-gap-3 sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" style="--animate-delay: 0.1s;" ><div class="pricing-table pt-069a4787 fw-pt fw-pt--design-outline design-outline fw-pt--cols-3 fw-pt--feat-raise fw-pt--feat-highlight fw-pt--feat-badge fw-pt--feat-accent_button fw-pt--btn-solid fw-pt--text-start fw-pt--no-dividers fw-pt--has-billing rl-pricing" style="--pt-cols:3;--pt-gap:var(--gap-4, 1.5rem);--pt-accent:#ff5b2e;--pt-card-bg:#fbf9f4;" ><div class="fw-pt__billing" role="group" aria-label="Billing period"><span class="fw-pt__billing-label fw-pt__billing-label--monthly is-active" data-pt-billing="monthly">Monthly</span><button type="button" class="fw-pt__billing-switch" role="switch" aria-checked="false" aria-label="Toggle yearly billing"><span class="fw-pt__billing-knob"></span></button><span class="fw-pt__billing-label fw-pt__billing-label--yearly" data-pt-billing="yearly">Yearly</span><span class="fw-pt__billing-note">2 months free</span></div><div class="fw-pt__grid"><div class="fw-pt__plan"><div class="fw-pt__head"><h3 class="fw-pt__name">Starter</h3><div class="fw-pt__subtitle">For side projects and small teams finding their feet.</div></div><div class="fw-pt__price fw-pt__price--monthly"><span class="fw-pt__currency">£</span><span class="fw-pt__amount">0</span><span class="fw-pt__period">for good</span></div><div class="fw-pt__price fw-pt__price--yearly"><span class="fw-pt__currency">£</span><span class="fw-pt__amount">0</span><span class="fw-pt__period">for good</span></div><ul class="fw-pt__features"><li class="fw-pt__feature"><span class="fw-pt__tick" aria-hidden="true">&#10003;</span><span>5 seats</span></li><li class="fw-pt__feature"><span class="fw-pt__tick" aria-hidden="true">&#10003;</span><span>Unlimited flags</span></li><li class="fw-pt__feature"><span class="fw-pt__tick" aria-hidden="true">&#10003;</span><span>Staged rollouts</span></li><li class="fw-pt__feature"><span class="fw-pt__tick" aria-hidden="true">&#10003;</span><span>7 days of history</span></li></ul><div class="fw-pt__cta"><a class="fw-pt__btn" href="https://templates.unysonplus.com/ramplight/contact/">Start free</a></div></div><div class="fw-pt__plan is-featured"><span class="fw-pt__badge">Most teams</span><div class="fw-pt__head"><h3 class="fw-pt__name">Team</h3><div class="fw-pt__subtitle">The guard, approvals and experiments for a team that ships daily.</div></div><div class="fw-pt__price fw-pt__price--monthly"><span class="fw-pt__currency">£</span><span class="fw-pt__amount">24</span><span class="fw-pt__period">a seat a month</span></div><div class="fw-pt__price fw-pt__price--yearly"><span class="fw-pt__currency">£</span><span class="fw-pt__amount">20</span><span class="fw-pt__period">a seat a month, paid yearly</span></div><ul class="fw-pt__features"><li class="fw-pt__feature"><span class="fw-pt__tick" aria-hidden="true">&#10003;</span><span>Automatic rollback</span></li><li class="fw-pt__feature"><span class="fw-pt__tick" aria-hidden="true">&#10003;</span><span>Approvals and quiet hours</span></li><li class="fw-pt__feature"><span class="fw-pt__tick" aria-hidden="true">&#10003;</span><span>Experiments</span></li><li class="fw-pt__feature"><span class="fw-pt__tick" aria-hidden="true">&#10003;</span><span>90 days of history</span></li></ul><div class="fw-pt__cta"><a class="fw-pt__btn" href="https://templates.unysonplus.com/ramplight/contact/">Try it for 14 days</a></div></div><div class="fw-pt__plan"><div class="fw-pt__head"><h3 class="fw-pt__name">Company</h3><div class="fw-pt__subtitle">For many teams, many apps and a security review.</div></div><div class="fw-pt__price fw-pt__price--monthly"><span class="fw-pt__amount">Let&rsquo;s talk</span></div><div class="fw-pt__price fw-pt__price--yearly"><span class="fw-pt__amount">Let&rsquo;s talk</span></div><ul class="fw-pt__features"><li class="fw-pt__feature"><span class="fw-pt__tick" aria-hidden="true">&#10003;</span><span>Single sign-on and SCIM</span></li><li class="fw-pt__feature"><span class="fw-pt__tick" aria-hidden="true">&#10003;</span><span>Data region of your choice</span></li><li class="fw-pt__feature"><span class="fw-pt__tick" aria-hidden="true">&#10003;</span><span>Audit log export</span></li><li class="fw-pt__feature"><span class="fw-pt__tick" aria-hidden="true">&#10003;</span><span>A named engineer</span></li></ul><div class="fw-pt__cta"><a class="fw-pt__btn" href="https://templates.unysonplus.com/ramplight/contact/">Talk to an engineer</a></div></div></div></div></div>
+            <div class="text-block tb-d054393e rl-small rl-center" >
+            <p>Prices in pounds, before VAT. Every plan keeps your flags working if you stop paying.</p>
+        </div>
+    </section><section id="faq" class="fw-flexbox fx-bed975c8 rl-sec rl-faqsec fw-full-bleed section--paper" ><div class="fw-flexbox fx-ce2b5728 fw-grid fw-gap-12 fw-items-start fw-grid-collapse-1" style="grid-template-columns:.8fr 1.2fr;" ><div class="fw-flexbox fx-a50bbfdc fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" >
+            <div class="text-block tb-5c8d8568 rl-over" >
+            <p>Questions</p>
+        </div>
+    
+
+<h2 class="heading-title text-start">Before you <em>flip the switch.</em></h2>
+</div><div class="fw-flexbox fx-4d484c46 fw-flex fw-flex-column fw-flex-nowrap fw-gap-3 sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" style="--animate-delay: 0.1s;" >
+        <div class="accordion ac-e205cf0d rl-faq accordion-icon-plus-minus accordion-icon-right accordion-title-align-left accordion-style-flush accordion-radius-none accordion-elev-none accordion-hover" data-icon-style="plus-minus" data-icon-position="right" data-initially-open="none" data-collapsible="true" data-multiple-open="false" data-hash-linking="false" id="accordion-1" >
+                                                        <div class="accordion-item">
+                                                <h3 class="accordion-title">
+                            <button type="button" class="accordion-trigger"
+                                id="accordion-1-header-0"
+                                aria-controls="accordion-1-panel-0"
+                                aria-expanded="false">
+                                <span class="accordion-icon" aria-hidden="true">
+                                                                        </span>
+                                                                <span class="accordion-title-text">Does a flag slow my app down?</span>
+                            </button>
+                        </h3>
+                        <div class="accordion-content"
+                             id="accordion-1-panel-0"
+                             role="region"
+                             aria-labelledby="accordion-1-header-0"
+                             aria-hidden="true"
+                             style="display:none;">
+                                <p>No. The SDK keeps the rules in memory and decides on the spot, without a network call per check.</p>                        </div>
+                        </div><!-- /.accordion-item -->
+                                        <div class="accordion-item">
+                                                <h3 class="accordion-title">
+                            <button type="button" class="accordion-trigger"
+                                id="accordion-1-header-1"
+                                aria-controls="accordion-1-panel-1"
+                                aria-expanded="false">
+                                <span class="accordion-icon" aria-hidden="true">
+                                                                        </span>
+                                                                <span class="accordion-title-text">What does the guard watch?</span>
+                            </button>
+                        </h3>
+                        <div class="accordion-content"
+                             id="accordion-1-panel-1"
+                             role="region"
+                             aria-labelledby="accordion-1-header-1"
+                             aria-hidden="true"
+                             style="display:none;">
+                                <p>The numbers you pick: error rate, response time, sign-ups or revenue. You set the line; it steps the release back when a number crosses it.</p>                        </div>
+                        </div><!-- /.accordion-item -->
+                                        <div class="accordion-item">
+                                                <h3 class="accordion-title">
+                            <button type="button" class="accordion-trigger"
+                                id="accordion-1-header-2"
+                                aria-controls="accordion-1-panel-2"
+                                aria-expanded="false">
+                                <span class="accordion-icon" aria-hidden="true">
+                                                                        </span>
+                                                                <span class="accordion-title-text">Can I move over from another flag tool?</span>
+                            </button>
+                        </h3>
+                        <div class="accordion-content"
+                             id="accordion-1-panel-2"
+                             role="region"
+                             aria-labelledby="accordion-1-header-2"
+                             aria-hidden="true"
+                             style="display:none;">
+                                <p>Yes. Import your flags from a file, keep their names, and switch apps over one at a time.</p>                        </div>
+                        </div><!-- /.accordion-item -->
+                                        <div class="accordion-item">
+                                                <h3 class="accordion-title">
+                            <button type="button" class="accordion-trigger"
+                                id="accordion-1-header-3"
+                                aria-controls="accordion-1-panel-3"
+                                aria-expanded="false">
+                                <span class="accordion-icon" aria-hidden="true">
+                                                                        </span>
+                                                                <span class="accordion-title-text">What happens when I stop paying?</span>
+                            </button>
+                        </h3>
+                        <div class="accordion-content"
+                             id="accordion-1-panel-3"
+                             role="region"
+                             aria-labelledby="accordion-1-header-3"
+                             aria-hidden="true"
+                             style="display:none;">
+                                <p>Your flags keep their last state and your app keeps working. You can export everything at any time.</p>                        </div>
+                        </div><!-- /.accordion-item -->
+                                        <div class="accordion-item">
+                                                <h3 class="accordion-title">
+                            <button type="button" class="accordion-trigger"
+                                id="accordion-1-header-4"
+                                aria-controls="accordion-1-panel-4"
+                                aria-expanded="false">
+                                <span class="accordion-icon" aria-hidden="true">
+                                                                        </span>
+                                                                <span class="accordion-title-text">Where is my data kept?</span>
+                            </button>
+                        </h3>
+                        <div class="accordion-content"
+                             id="accordion-1-panel-4"
+                             role="region"
+                             aria-labelledby="accordion-1-header-4"
+                             aria-hidden="true"
+                             style="display:none;">
+                                <p>In the region you choose when you sign up, Europe or the US. Targeting runs inside your app, so your users&rsquo; names and emails never reach us.</p>                        </div>
+                        </div><!-- /.accordion-item -->
+                        </div>
+        </div></div></section><section class="fw-flexbox fx-7ca3fafa rl-ctasec rl-dark fw-full-bleed section--night" ><div class="fw-flexbox fx-b2c6d741 rl-cta fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 fw-items-center sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" >
+            <div class="text-block tb-5fa272f8 rl-cta__crowd" >
+            <div class="rl-crowd__canvas" data-canvas aria-hidden="true"></div>
+        </div>
+    
+    <div class="heading hd-26641fe9 heading-h2 rl-cta__h" >
+
+<h2 class="heading-title text-center">Make your next release <em>a quiet one.</em></h2>
+    </div>
+<div class="fw-flexbox fx-ae6c43af rl-cta-row fw-flex fw-gap-3 fw-justify-center fw-items-center fw-collapse" ><a href="https://templates.unysonplus.com/ramplight/pricing/"
+   target="_self"
+   class="btn btn-primary btn-lg btn-3fef70ae"
+      >
+    <span class="btn__label">Start free</span></a>
+<a href="https://templates.unysonplus.com/ramplight/contact/"
+   target="_self"
+   class="btn btn-secondary btn-lg btn-ff060e5b"
+      >
+    <span class="btn__label">Talk to an engineer</span></a>
+</div></div></section><section class="fw-flexbox fx-b0c2ad90 rl-wordsec rl-dark fw-full-bleed section--night" >
+            <div class="text-block tb-90868760 rl-word" >
+            <p aria-hidden="true">ramplight</p>
+        </div>
+    </section></div>
+	
+	</main>												<footer id="colophon" class="footer footer--bt footer--tone-dark footer--heading-color" role="contentinfo">
+		<div class="footer__body"><div class="footer-section footer-section--main-footer">
+                <div class="fw-container footer-section__inner">
+                        <div class="footer-row footer-row--grid" style="--fcols:3fr 3fr 3fr 3fr">
+                                <div class="footer-col"><div class="footer-column"><div class="builder-text-element"><p><img alt="Ramplight" height="22" loading="lazy" src="https://templates.unysonplus.com/ramplight/wp-content/uploads/2026/12/ramplight-logo-light.svg" width="150"></p>
+<p>Release on any day of the week.</p>
+<p>1 Example Street, London</p>
+</div></div></div><div class="footer-col"><div class="footer-column"><div class="builder-text-element"><h4>Product</h4>
+<p><a href="https://templates.unysonplus.com/ramplight/product/#life">Feature flags</a><br /><a href="https://templates.unysonplus.com/ramplight/product/#life">Staged rollouts</a><br /><a href="https://templates.unysonplus.com/ramplight/product/#life">The guard</a><br /><a href="https://templates.unysonplus.com/ramplight/product/#features">Experiments</a></p>
+</div></div></div><div class="footer-col"><div class="footer-column"><div class="builder-text-element"><h4>Company</h4>
+<p><a href="https://templates.unysonplus.com/ramplight/customers/">Customers</a><br /><a href="https://templates.unysonplus.com/ramplight/pricing/">Pricing</a><br /><a href="https://templates.unysonplus.com/ramplight/product/">Security</a><br /><a href="https://templates.unysonplus.com/ramplight/contact/">Contact</a></p>
+</div></div></div><div class="footer-col"><div class="footer-column"><div class="builder-text-element"><h4>Say hello</h4>
+<p><a href="mailto:hello@example.com">hello@example.com</a><br />Weekdays 9:00 to 17:30</p>
+</div></div></div>                        </div>
+                </div>
+        </div></div><div class="footer-section footer-section--copyright">
+                <div class="fw-container footer-section__inner">
+                        <div class="footer-row footer-row--grid" style="--fcols:12fr">
+                                <div class="footer-col text-center"><div class="footer-column"><div class="builder-text-element"><p>&copy; 2026 Ramplight. All rights reserved.<!-- upw credit --> <a data-upw-credit href="/" style="color:inherit;display:inline-block;text-decoration:underline;text-underline-offset:.2em">Created with Unyson+</a><!-- /upw credit --></p>
+</div></div></div>                        </div>
+                </div>
+        </div>			</footer><!-- #colophon -->
+								</div> <!-- #page -->
+		<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/ramplight/*"},{"not":{"href_matches":["/ramplight/wp-*.php","/ramplight/wp-admin/*","/ramplight/wp-content/uploads/sites/34/*","/ramplight/wp-content/*","/ramplight/wp-content/plugins/*","/ramplight/wp-content/themes/unysonplus-theme/*","/ramplight/*\\?(.+)","/ramplight/cart/","/ramplight/cart/*","/ramplight/checkout/","/ramplight/checkout/*","/ramplight/my-account/","/ramplight/my-account/*","/ramplight/account/","/ramplight/account/*"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="unysonplus-asset-optimizer-js-js" src="https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/asset-optimizer/combined-0ee25d38ae7a.js"></script>
+<script id="sc-animations-js" src="https://templates.unysonplus.com/wp-content/plugins/unysonplus/framework/extensions/shortcodes/static/js/sc-animations.min.js?ver=1.0.0"></script>
+<script id="upw-anim-raf-js" src="https://templates.unysonplus.com/wp-content/plugins/unysonplus/framework/extensions/animation-engine/static/js/upw-raf.js?ver=1.6.43.1798454989"></script>
+<script id="upw-physics-js-combined-js-before">
+window.upwPhysicsCfg={"reducedMotion":true,"disableMobile":false};
+//# sourceURL=upw-physics-js-combined-js-before
+</script>
+<script id="upw-physics-js-combined-js" src="https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/asset-optimizer/combined-6a196a485086.js"></script>
+<script id="upw-text-effects-js-combined-js-before">
+window.upwTextCfg={"reducedMotion":true,"disableMobile":false};
+//# sourceURL=upw-text-effects-js-combined-js-before
+</script>
+<script id="upw-text-effects-js-combined-js" src="https://templates.unysonplus.com/ramplight/wp-content/uploads/unysonplus/asset-optimizer/combined-af39e4b02a3a.js"></script>
+<script id="upw-scroll-keyframes-js-before">
+window.upwSkfCfg={"reducedMotion":true};
+//# sourceURL=upw-scroll-keyframes-js-before
+</script>
+<script id="upw-scroll-keyframes-js" src="https://templates.unysonplus.com/wp-content/plugins/unysonplus/framework/extensions/animation-engine/modules/scroll-keyframes/static/js/scroll-keyframes.js?ver=1.6.43.1798454978"></script>
+
+<script id="unysonplus-page-js-9">/* Ramplight page script (each page's Custom JS). The signature: a crowd of dots (your users) that lights up as a
+   release widens: in the first screen on a loop, in the pinned "life of a release" driven by scroll, and behind the
+   closing call. Also the small working pictures in the feature cards and the footer word that fills as you reach it.
+   Stand-in until the native element exists (asked of the Animations Engine session). Without it every part reads. */
+(function () {
+	'use strict';
+	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	var SIGNAL = [255, 91, 46], BAD = [255, 59, 59];
+	var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+	document.documentElement.classList.add('rl-js');
+	var head = document.getElementById('masthead'), setHead = function () { if (head) document.documentElement.style.setProperty('--rl-head', head.offsetHeight + 'px'); };
+	setHead(); window.addEventListener('resize', setHead);
+
+	/* ---------- the crowd ---------- */
+	function Crowd(holder, o) {
+		o = o || {};
+		var canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true'); holder.appendChild(canvas); holder.classList.add('is-live');
+		var ctx = canvas.getContext('2d'), dots = [], w = 0, h = 0, dpr = 1, target = 0, bad = false, raf = 0, gap = o.gap || 13, dim = o.dim || 'rgba(243,239,230,0.09)';
+		function build() {
+			var r = canvas.getBoundingClientRect(); if (!r.width || !r.height) return;
+			dpr = Math.min(2, window.devicePixelRatio || 1); w = r.width; h = r.height;
+			canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+			var cols = Math.floor(w / gap), rows = Math.floor(h / gap), ox = (w - (cols - 1) * gap) / 2, oy = (h - (rows - 1) * gap) / 2;
+			dots = [];
+			var seed = 7, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+			for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
+				// who gets it first: a little clustering, so early people sit in small groups (teams, regions)
+				var cluster = Math.sin(x * 0.35) * Math.cos(y * 0.5) * 0.18;
+				dots.push({ x: ox + x * gap, y: oy + y * gap, rank: Math.min(0.999, Math.max(0, rnd() * 0.82 + 0.09 + cluster)), v: 0 });
+			}
+			dots.sort(function (a, b) { return a.rank - b.rank; }).forEach(function (d, i) { d.rank = i / dots.length; d.v = d.rank < target ? 1 : 0; });
+			kick();
+		}
+		function draw() {
+			raf = 0;
+			ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+			var busy = false, c = bad ? BAD : SIGNAL, rad = gap * 0.2;
+			ctx.fillStyle = dim; ctx.beginPath();
+			dots.forEach(function (d) {
+				var t = d.rank < target ? 1 : 0;
+				if (reduce) d.v = t; else { var nv = d.v + (t - d.v) * (t ? 0.09 : 0.12); if (Math.abs(nv - t) < 0.01) nv = t; else busy = true; d.v = nv; }
+				if (d.v < 0.98) { ctx.moveTo(d.x + rad, d.y); ctx.arc(d.x, d.y, rad, 0, 6.283); }
+			});
+			ctx.fill();
+			dots.forEach(function (d) {
+				if (d.v <= 0.02) return;
+				ctx.fillStyle = 'rgba(' + c + ',' + (d.v * 0.22).toFixed(3) + ')';
+				ctx.beginPath(); ctx.arc(d.x, d.y, rad * (1.6 + d.v * 1.6), 0, 6.283); ctx.fill();
+				ctx.fillStyle = 'rgba(' + c + ',' + d.v.toFixed(3) + ')';
+				ctx.beginPath(); ctx.arc(d.x, d.y, rad * (1 + d.v * 0.35), 0, 6.283); ctx.fill();
+			});
+			if (busy) raf = requestAnimationFrame(draw);
+		}
+		function kick() { if (!raf) raf = requestAnimationFrame(draw); }
+		if (window.ResizeObserver) new ResizeObserver(build).observe(canvas); else build();
+		return { set: function (pct, isBad) { var t = Math.max(0, Math.min(1, pct / 100)); if (t === target && !!isBad === bad) return; target = t; bad = !!isBad; kick(); } };
+	}
+
+	/* ---------- first screen: a release goes out on a loop ---------- */
+	$$('[data-crowd="hero"]').forEach(function (box) {
+		var hero = Crowd($('[data-canvas]', box), { gap: 13 }), pctEl = $('[data-hero-pct]', box), stateEl = $('[data-hero-state]', box), steps = $$('.rl-crowd__steps i', box);
+		var seq = [[1, 1800], [10, 1900], [50, 2200], [100, 3200], [0, 900]], i = 0, visible = true, timer = 0;
+		var show = function (p) {
+			hero.set(p); pctEl.textContent = p + '%';
+			steps.forEach(function (s) { s.classList.toggle('on', parseInt(s.textContent, 10) <= p && p > 0); });
+			stateEl.textContent = p === 0 ? 'starting' : p === 100 ? 'everyone · healthy' : 'healthy';
+		};
+		var next = function () { clearTimeout(timer); if (!visible || document.hidden) return; var s = seq[i % seq.length]; show(s[0]); i++; timer = setTimeout(next, s[1]); };
+		if (reduce) { show(10); return; }
+		new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) next(); else clearTimeout(timer); }).observe(box);
+		document.addEventListener('visibilitychange', next);
+	});
+
+	/* ---------- the life of a release: pinned and driven by scroll ---------- */
+	$$('.rl-life').forEach(function (life) {
+		var lifeCrowd = Crowd($('.rl-ramp [data-canvas]', life), { gap: 12 });
+		var stepsEl = $$('.rl-steps li', life), panels = $$('[data-panel]', life);
+		var pill = $('[data-life-pill]', life), title = $('[data-life-title]', life), pctL = $('[data-life-pct]', life), meter = $('[data-life-meter]', life);
+		var line = $('.rl-guard__line', life), note = $('[data-guard-note]', life);
+		life.classList.add('is-pinned');
+		// the error rate the guard watches, in percent, along 0..400 (the chart's width)
+		var err = function (x) {
+			var base = 0.6 + Math.sin(x * 0.09) * 0.12 + Math.sin(x * 0.31) * 0.06;
+			if (x > 150 && x < 232) base += Math.pow((x - 150) / 82, 2) * 1.9;
+			if (x >= 232 && x < 275) base += 1.9 * (1 - (x - 232) / 43);
+			if (x > 300) base -= 0.15;
+			return base;
+		};
+		var Y = function (e) { return 170 - e * 59; };
+		var setPill = function (t, cls) { pill.textContent = t; pill.className = 'rl-pill' + (cls ? ' ' + cls : ''); };
+		var last = -1;
+		var update = function () {
+			var r = life.getBoundingClientRect(), span = life.offsetHeight - window.innerHeight;
+			var p = span > 0 ? Math.max(0, Math.min(0.999, -r.top / span)) : 0, step = Math.floor(p * 4), q = p * 4 - step, pct = 0, bad = false;
+			if (step !== last) {
+				stepsEl.forEach(function (s, k) { s.classList.toggle('on', k === step); });
+				panels.forEach(function (s, k) { s.classList.toggle('on', k === step); });
+				title.textContent = ['checkout.ts', 'targeting · checkout-v2', 'rollout · checkout-v2', 'guard · checkout-v2'][step];
+				last = step;
+			}
+			if (step === 0) setPill('off');
+			else if (step === 1) { setPill('targeted', 'is-live'); pct = 1; }
+			else if (step === 2) { pct = q < 0.33 ? 1 : q < 0.66 ? 10 : 50; setPill('rolling out', 'is-live'); lifeCrowd.set(pct); }
+			else {
+				var x = Math.round(q * 400), d = 'M0 ' + Y(err(0)).toFixed(1);
+				for (var k = 4; k <= x; k += 4) d += ' L' + k + ' ' + Y(err(k)).toFixed(1);
+				line.setAttribute('d', d);
+				if (x < 200) { pct = 50; setPill('watching', 'is-ok'); note.textContent = 'At 50%. Watching error rate and sign-ups.'; }
+				else if (x < 300) { pct = 10; bad = true; setPill('stepped back', 'is-bad'); note.textContent = 'Errors hit 2.4% at 50%. Stepped back to 10% and told Lena why.'; }
+				else { pct = 100; setPill('everyone', 'is-ok'); note.textContent = 'Fix 1.4.2 is out. Healthy, so it went to everyone.'; }
+				line.classList.toggle('is-bad', bad);
+			}
+			pctL.textContent = pct + '%'; meter.style.width = pct + '%'; meter.classList.toggle('is-bad', bad);
+		};
+		var ticking = false;
+		window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; update(); }); } }, { passive: true });
+		window.addEventListener('resize', update); update();
+	});
+
+	/* ---------- the closing call: everyone lights up ---------- */
+	$$('.rl-cta__crowd [data-canvas]').forEach(function (el) {
+		var cta = Crowd(el, { gap: 18 }), rt = 0;
+		new IntersectionObserver(function (e) {
+			clearInterval(rt); if (!e[0].isIntersecting) return;
+			if (reduce) { cta.set(100); return; }
+			var ramp = 0; rt = setInterval(function () { ramp = Math.min(100, ramp + 4); cta.set(ramp); if (ramp >= 100) clearInterval(rt); }, 90);
+		}, { threshold: 0.3 }).observe(el);
+	});
+
+	/* ---------- the feature cards ---------- */
+	var count = function (el) {
+		var to = parseFloat(el.getAttribute('data-to')), dec = (String(to).split('.')[1] || '').length, t0 = 0;
+		if (reduce) return;
+		var tick = function (t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3); el.textContent = (to * e).toFixed(dec); if (k < 1) requestAnimationFrame(tick); };
+		requestAnimationFrame(tick);
+	};
+	$$('.rl-ab__bars').forEach(function (bars) { [34, 40, 30, 52, 38, 61, 44, 58, 41, 70, 46, 76].forEach(function (v, k) { var b = document.createElement('i'); if (k % 2) b.className = 'b'; b.dataset.h = v; bars.appendChild(b); }); });
+	$$('.rl-heat').forEach(function (heat) {
+		for (var d = 0; d < 5; d++) for (var hr = 0; hr < 12; hr++) {
+			var c = document.createElement('i');
+			if (d === 4 && hr > 6) { c.style.background = 'transparent'; c.style.border = '1px dashed #c9c1b0'; } else if (hr > 2 && hr < 9 && (hr + d) % 3) c.className = 'busy';
+			if (d === 1 && hr === 1) c.setAttribute('data-go', '1');
+			heat.appendChild(c);
+		}
+	});
+	var onIn = function (card) {
+		card.classList.add('rl-in');
+		$$('[data-to]', card).forEach(count);
+		$$('.rl-ab__bars i', card).forEach(function (b) { setTimeout(function () { b.style.height = b.dataset.h + '%'; }, reduce ? 0 : 200); });
+		var ap = $('[data-approve]', card); if (ap) setTimeout(function () { ap.classList.add('on'); }, reduce ? 0 : 1300);
+		var go = $('[data-go]', card); if (go) setTimeout(function () { go.style.background = 'var(--rl-signal)'; }, reduce ? 0 : 900);
+	};
+	var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { onIn(e.target); io.unobserve(e.target); } }); }, { threshold: 0.25 });
+	$$('.rl-card').forEach(function (c) { if (reduce) onIn(c); else io.observe(c); });
+
+	/* ---------- SDK card: pick a language, the code types itself ---------- */
+	var CODE = { JS: 'import { ramp } from "ramplight";\n\nif (ramp.on("checkout-v2", user)) {\n  newCheckout();\n}',
+		Python: 'from ramplight import ramp\n\nif ramp.on("checkout-v2", user):\n    new_checkout()',
+		Go: 'if ramp.On("checkout-v2", user) {\n    NewCheckout()\n}' };
+	$$('[data-sdk]').forEach(function (box) {
+		var code = $('code', box), typer = 0, tabs = document.createElement('div');
+		tabs.className = 'rl-tabs'; tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', 'Language');
+		var type = function (lang) {
+			clearInterval(typer); var s = CODE[lang], n = 0;
+			if (reduce) { code.textContent = s; return; }
+			typer = setInterval(function () { n += 2; code.textContent = s.slice(0, n); if (n >= s.length) clearInterval(typer); }, 22);
+		};
+		Object.keys(CODE).forEach(function (lang, k) {
+			var b = document.createElement('button'); b.type = 'button'; b.textContent = lang; b.setAttribute('aria-pressed', k ? 'false' : 'true');
+			b.addEventListener('click', function () { $$('button', tabs).forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); }); type(lang); });
+			tabs.appendChild(b);
+		});
+		box.insertBefore(tabs, box.firstChild);
+		new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { type('JS'); o.disconnect(); } }).observe(box);
+	});
+
+	/* ---------- the footer word fills with the signal colour as you reach it ---------- */
+	var word = $('.rl-word p');
+	if (word && !reduce) {
+		var fill = function () { var r = word.getBoundingClientRect(), p = Math.max(0, Math.min(1, (window.innerHeight - r.top) / (r.height + 240))); word.style.setProperty('--lit', (p * 100).toFixed(1) + '%'); };
+		window.addEventListener('scroll', fill, { passive: true }); fill();
+	}
+})();
+</script>
+	<script id="upw-preview-shim">/* Static preview: there is no server behind this copy, so forms cannot send (with static_shop, the Add to cart form is let through: shop-preview.js answers it). */
+document.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();var f=e.target,n=f.querySelector('.upw-preview-note');
+if(!n){n=document.createElement('p');n.className='upw-preview-note';n.setAttribute('role','status');n.style.cssText='margin:1rem 0 0;padding:.75rem 1rem;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;font:600 15px/1.4 system-ui,sans-serif';f.appendChild(n);}
+n.textContent='This is a preview, so the form does not send. Import the template into WordPress to make it work.';},true);</script>
+</body>
+</html>
