@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+<script id="upw-preview-shop">(function (D) {
+	var KEY = 'upw-preview-cart-' + D.slug;
+	var load = function () { try { return JSON.parse(sessionStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+	var save = function (c) { try { sessionStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} };
+	var money = function (x) { return D.money.replace('9.99', (Math.round(x * 100) / 100).toFixed(2)); };
+	var esc = function (s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
+	var count = function (c) { return c.reduce(function (n, l) { return n + l.qty; }, 0); };
+
+	// One line's price and its picks, as the server's FW_Shop_Cart::quote gives them (the "free" picks are the dearest).
+	function quote(v, picks, partial) {
+		var p = D.variants[v]; if (!p) { return { ok: false, message: 'Sorry, that is not available any more.' }; }
+		var lines = [], extra = 0, err = '';
+		p.groups.forEach(function (g) {
+			var got = (picks && picks[g.key]) || {}, list = [], n = 0;
+			g.order.forEach(function (k) { var q = +got[k] || 0, c = g.choices[k]; if (q > 0 && c && !c.off) { list.push({ k: k, c: c, q: q }); n += q; } });
+			if (!partial && (n < g.min || (g.max && n > g.max))) { err = 'Please choose ' + g.min + ' for ' + g.name + '.'; }
+			var free = g.free, units = [];
+			list.forEach(function (x) { for (var i = 0; i < x.q; i++) { units.push(x); } });
+			units.sort(function (a, b) { return b.c.price - a.c.price; }).forEach(function (x) { if (free > 0) { free--; x.freeUnits = (x.freeUnits || 0) + 1; } });
+			list.forEach(function (x) {
+				var paid = x.q - (x.freeUnits || 0), each = x.c.price, add = each * paid; extra += add;
+				lines.push({ group: g.name, label: x.c.label, qty: x.q, price: paid ? add : 0 });
+				x.freeUnits = 0;
+			});
+		});
+		if (err) { return { ok: false, message: err }; }
+		var price = p.price + extra;
+		return { ok: true, price: price, total: price, addons: { picks: lines } };
+	}
+	function addonsHtml(picks) {
+		var by = {}, order = [];
+		picks.forEach(function (l) {
+			if (!by[l.group]) { by[l.group] = []; order.push(l.group); }
+			by[l.group].push((l.qty > 1 ? l.qty + ' \u00d7 ' : '') + l.label + (l.price > 0 ? ' (+' + money(l.price) + ')' : ''));
+		});
+		return order.length ? '<ul class="fw-shop-addons-list">' + order.map(function (g) { return '<li><span class="fw-shop-addons-list__group">' + esc(g) + ':</span> ' + esc(by[g].join(', ')) + '</li>'; }).join('') + '</ul>' : '';
+	}
+	function mini(c) {
+		if (!c.length) { return '<p class="fw-shop-mini__empty">Your cart is empty.</p>'; }
+		var sum = 0, html = '<ul class="fw-shop-mini__lines">';
+		c.forEach(function (l) {
+			var p = D.variants[l.variant]; sum += l.each * l.qty;
+			html += '<li class="fw-shop-mini__line">' + (p.image ? '<img class="fw-shop-mini__img" src="' + p.image + '" alt="" loading="lazy" width="56" height="56">' : '<span class="fw-shop-mini__img" aria-hidden="true"></span>');
+			html += '<div class="fw-shop-mini__text"><a href="' + p.url + '">' + esc(p.name) + '</a>' + addonsHtml(l.picks) + '<span class="fw-shop-mini__qty">' + l.qty + ' \u00d7 ' + money(l.each) + '</span></div>';
+			html += '<button type="button" class="fw-shop-remove" data-fw-shop-mini-remove="' + l.key + '" aria-label="Remove ' + esc(p.name) + '">&times;</button></li>';
+		});
+		return html + '</ul><p class="fw-shop-mini__sum"><span>Subtotal</span> <strong>' + money(sum) + '</strong></p>'
+			+ '<p class="fw-shop-muted upw-preview-note" role="note" style="margin:.75rem 0 0;font-size:.8125rem;line-height:1.45">This is a preview, so the basket stops here. Import the template into WordPress to take real orders.</p>';
+	}
+
+	function answer(url, method, body) {
+		var u = new URL(url, location.href);
+		if (/admin-ajax\.php$/.test(u.pathname) && u.searchParams.get('action') === 'fw_shop_nonce') { return { nonce: '' }; }
+		var m = u.pathname.match(/\/wp-json\/fw-shop\/v1\/(cart(?:\/(?:add|set|price))?)$/); if (!m) { return null; }
+		var c = load(), b = {}; try { b = body ? JSON.parse(body) : {}; } catch (e) {}
+		if (m[1] === 'cart') { return u.searchParams.get('mini') ? { count: count(c), mini: mini(c) } : { count: count(c) }; }
+		if (m[1] === 'cart/price') {
+			var q = quote(+b.variant, b.addons, !!b.partial); if (!q.ok) { return q; }
+			var out = { ok: true, price_html: money(q.price), total_html: money(q.total * (+b.qty || 1)), price: q.price, total: q.total, addons: q.addons };
+			if (b.partial) { out.receipt = q.addons.picks.map(function (l) { return { label: l.label, qty: l.qty, price_html: l.price > 0 ? '+' + money(l.price) : '' }; }); }
+			return out;
+		}
+		if (m[1] === 'cart/add') {
+			var a = quote(+b.variant, b.addons, false);
+			if (!a.ok) { return { ok: false, message: a.message, count: count(c), _status: 400 }; }
+			var sig = b.variant + '~' + JSON.stringify(b.addons || {}), line = c.filter(function (l) { return l.sig === sig; })[0];
+			if (line) { line.qty += Math.max(1, +b.qty || 1); } else { line = { key: b.variant + '~' + Math.random().toString(16).slice(2, 12), sig: sig, variant: +b.variant, qty: Math.max(1, +b.qty || 1), each: a.price, picks: a.addons.picks }; c.push(line); }
+			save(c);
+			return { ok: true, message: 'Added to your cart.', count: count(c), line: line.key, price: a.price, total: a.total, addons: a.addons };
+		}
+		// cart/set: the mini cart's remove button (qty 0), or a new quantity.
+		c = c.map(function (l) { if (l.key === String(b.line)) { l.qty = Math.max(0, +b.qty || 0); } return l; }).filter(function (l) { return l.qty > 0; });
+		save(c);
+		return { ok: true, message: '', mini: mini(c), count: count(c) };
+	}
+
+	/* The cart and checkout pages: WordPress wrote them with an empty cart, so fill them from the tab's basket. */
+	var NOTE = '<p class="fw-shop-muted upw-preview-basket" role="note">This is a preview, so the basket stops at checkout. Import the template into WordPress to take real orders.</p>';
+	function variantText(l) { var p = D.variants[l.variant]; return p.variant ? ' <span class="fw-shop-muted">(' + esc(p.variant) + ')</span>' : ''; }
+	function cartHtml(c) {
+		var sum = 0, rows = c.map(function (l, i) {
+			var p = D.variants[l.variant], t = l.each * l.qty; sum += t;
+			return '<tr><td class="fw-shop-lines__img">' + (p.image ? '<img src="' + p.image + '" alt="" loading="lazy" width="150" height="150">' : '') + '</td>'
+				+ '<td class="fw-shop-lines__name"><a href="' + p.url + '">' + esc(p.name) + '</a>' + (p.variant ? '<br><span class="fw-shop-muted">' + esc(p.variant) + '</span>' : '') + addonsHtml(l.picks) + '</td>'
+				+ '<td data-label="Price">' + money(l.each) + '</td>'
+				+ '<td data-label="Quantity"><label class="screen-reader-text" for="upw-line-' + i + '">Quantity of ' + esc(p.name) + '</label><input type="number" id="upw-line-' + i + '" class="fw-shop-lines__qty" value="' + l.qty + '" min="0" step="1" inputmode="numeric" data-upw-qty="' + l.key + '"></td>'
+				+ '<td class="fw-shop-n" data-label="Total">' + money(t) + '</td>'
+				+ '<td><button type="button" class="fw-shop-remove" data-upw-remove="' + l.key + '" aria-label="Remove ' + esc(p.name) + '">&times;</button></td></tr>';
+		}).join('');
+		return '<table class="fw-shop-lines"><thead><tr><th scope="col" colspan="2">Product</th><th scope="col">Price</th><th scope="col">Quantity</th><th scope="col" class="fw-shop-n">Total</th><th scope="col"><span class="screen-reader-text">Remove</span></th></tr></thead><tbody>' + rows + '</tbody></table>'
+			+ '<div class="fw-shop-cart__foot"><div></div><div class="fw-shop-sums"><table class="fw-shop-sums__table"><tbody><tr class="fw-shop-sums__total"><th scope="row">Subtotal</th><td>' + money(sum) + '</td></tr></tbody></table>'
+			+ '<p class="fw-shop-muted">Delivery and tax are worked out at checkout.</p>' + (D.checkoutUrl ? '<p><a class="btn btn-primary fw-shop-cart__go" href="' + D.checkoutUrl + '">Checkout</a></p>' : '') + NOTE + '</div></div>';
+	}
+	function summaryHtml(c) {
+		var sum = 0, li = c.map(function (l) { var p = D.variants[l.variant], t = l.each * l.qty; sum += t; return '<li><span>' + esc(p.name) + variantText(l) + ' &times; ' + l.qty + '</span><span>' + money(t) + '</span></li>'; }).join('');
+		return '<h2 class="fw-shop-checkout__title">Your order</h2><ul class="fw-shop-summary-lines">' + li + '</ul><table class="fw-shop-sums__table"><tbody><tr><th scope="row">Subtotal</th><td>' + money(sum) + '</td></tr><tr class="fw-shop-sums__total"><th scope="row">Total</th><td>' + money(sum) + '</td></tr></tbody></table>' + NOTE;
+	}
+	function setCount(c) {
+		var n = count(c); document.querySelectorAll('[data-fw-shop-count]').forEach(function (e) { e.textContent = n; });
+		document.dispatchEvent(new CustomEvent('fw-shop-cart-changed', { detail: { count: n } }));
+	}
+	function pages() {
+		var c = load().filter(function (l) { return D.variants[l.variant]; });
+		var cart = document.querySelector('.fw-shop-cart-sc [data-fw-shop-cart]');
+		if (cart && c.length) {
+			cart.removeAttribute('data-fw-shop-cart'); // the Shop's own cart script would ask the server
+			cart.innerHTML = cartHtml(c);
+			var set = function (key, q) { var all = load().map(function (l) { if (l.key === key) { l.qty = Math.max(0, q); } return l; }).filter(function (l) { return l.qty > 0; }); save(all); if (all.length) { cart.innerHTML = cartHtml(all); } else { location.reload(); } setCount(all); };
+			cart.addEventListener('click', function (e) { var b = e.target.closest('[data-upw-remove]'); if (b) { set(b.getAttribute('data-upw-remove'), 0); } });
+			cart.addEventListener('change', function (e) { var i = e.target.closest('[data-upw-qty]'); if (i) { set(i.getAttribute('data-upw-qty'), parseInt(i.value, 10) || 0); } });
+		}
+		var co = document.querySelector('.fw-shop-checkout-sc');
+		if (co && c.length && D.checkout) {
+			co.innerHTML = D.checkout;
+			var s = co.querySelector('[data-fw-shop-summary]'); if (s) { s.innerHTML = summaryHtml(c); }
+		}
+	}
+	if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', pages); } else { pages(); }
+
+	var real = window.fetch.bind(window);
+	window.fetch = function (input, init) {
+		var url = typeof input === 'string' ? input : input && input.url, method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+		var a = url ? answer(url, method, init && init.body) : null;
+		if (!a) { return real(input, init); }
+		var status = a._status || 200; delete a._status;
+		return Promise.resolve(new Response(JSON.stringify(a), { status: status, headers: { 'Content-Type': 'application/json' } }));
+	};
+})({"variants":{"1":{"name":"One scoop","variant":"","url":"https://templates.unysonplus.com/pipola/product/one-scoop/","image":"https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-hero-150x150.webp","price":3.5,"groups":[{"key":"scoops","name":"Your scoops","min":1,"max":1,"free":0,"choices":{"bobpl6":{"label":"Fior di latte","price":0,"off":false},"pistachio":{"label":"Pistachio","price":0,"off":false},"hzuusl":{"label":"Dark chocolate","price":0,"off":false},"hazelnut":{"label":"Hazelnut","price":0,"off":false},"hpszel":{"label":"Stracciatella","price":0,"off":false},"314jiu":{"label":"Salted caramel","price":0,"off":false},"coffee":{"label":"Coffee","price":0,"off":false},"d4tq1z":{"label":"Honey & fig","price":0,"off":false},"strawberry":{"label":"Strawberry","price":0,"off":false},"g0dg6p":{"label":"Blood orange","price":0,"off":false},"rekves":{"label":"Lemon & basil","price":0,"off":false},"raspberry":{"label":"Raspberry","price":0,"off":false},"9lsyml":{"label":"Coconut & lime","price":0,"off":false},"mango":{"label":"Mango","price":0,"off":false}},"order":["bobpl6","pistachio","hzuusl","hazelnut","hpszel","314jiu","coffee","d4tq1z","strawberry","g0dg6p","rekves","raspberry","9lsyml","mango"]}]},"2":{"name":"Two scoops","variant":"","url":"https://templates.unysonplus.com/pipola/product/two-scoops/","image":"https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-hero-150x150.webp","price":5.5,"groups":[{"key":"scoops","name":"Your scoops","min":2,"max":2,"free":0,"choices":{"hvzslv":{"label":"Fior di latte","price":0,"off":false},"pistachio":{"label":"Pistachio","price":0,"off":false},"otthnf":{"label":"Dark chocolate","price":0,"off":false},"hazelnut":{"label":"Hazelnut","price":0,"off":false},"gagga7":{"label":"Stracciatella","price":0,"off":false},"d2dn8q":{"label":"Salted caramel","price":0,"off":false},"coffee":{"label":"Coffee","price":0,"off":false},"ndqaih":{"label":"Honey & fig","price":0,"off":false},"strawberry":{"label":"Strawberry","price":0,"off":false},"8xvxtb":{"label":"Blood orange","price":0,"off":false},"vgjxmn":{"label":"Lemon & basil","price":0,"off":false},"raspberry":{"label":"Raspberry","price":0,"off":false},"pgd8zu":{"label":"Coconut & lime","price":0,"off":false},"mango":{"label":"Mango","price":0,"off":false}},"order":["hvzslv","pistachio","otthnf","hazelnut","gagga7","d2dn8q","coffee","ndqaih","strawberry","8xvxtb","vgjxmn","raspberry","pgd8zu","mango"]}]},"3":{"name":"Three scoops","variant":"","url":"https://templates.unysonplus.com/pipola/product/three-scoops/","image":"https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-hero-150x150.webp","price":7.2,"groups":[{"key":"scoops","name":"Your scoops","min":3,"max":3,"free":0,"choices":{"mqvxhw":{"label":"Fior di latte","price":0,"off":false},"pistachio":{"label":"Pistachio","price":0,"off":false},"zbkiwp":{"label":"Dark chocolate","price":0,"off":false},"hazelnut":{"label":"Hazelnut","price":0,"off":false},"9x4zco":{"label":"Stracciatella","price":0,"off":false},"sckyos":{"label":"Salted caramel","price":0,"off":false},"coffee":{"label":"Coffee","price":0,"off":false},"25oftm":{"label":"Honey & fig","price":0,"off":false},"strawberry":{"label":"Strawberry","price":0,"off":false},"d3e8ag":{"label":"Blood orange","price":0,"off":false},"avgm8x":{"label":"Lemon & basil","price":0,"off":false},"raspberry":{"label":"Raspberry","price":0,"off":false},"bwsdmo":{"label":"Coconut & lime","price":0,"off":false},"mango":{"label":"Mango","price":0,"off":false}},"order":["mqvxhw","pistachio","zbkiwp","hazelnut","9x4zco","sckyos","coffee","25oftm","strawberry","d3e8ag","avgm8x","raspberry","bwsdmo","mango"]}]},"4":{"name":"One pint","variant":"","url":"https://templates.unysonplus.com/pipola/product/one-pint/","image":"https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-pint-150x150.webp","price":9.5,"groups":[{"key":"flavours","name":"Your flavour","min":1,"max":1,"free":0,"choices":{"txk6ct":{"label":"Fior di latte","price":0,"off":false},"pistachio":{"label":"Pistachio","price":0,"off":false},"ush7g7":{"label":"Dark chocolate","price":0,"off":false},"hazelnut":{"label":"Hazelnut","price":0,"off":false},"6gbffh":{"label":"Stracciatella","price":0,"off":false},"tkhtoa":{"label":"Salted caramel","price":0,"off":false},"coffee":{"label":"Coffee","price":0,"off":false},"kzwkdj":{"label":"Honey & fig","price":0,"off":false},"strawberry":{"label":"Strawberry","price":0,"off":false},"b9a0ts":{"label":"Blood orange","price":0,"off":false},"ys9aoa":{"label":"Lemon & basil","price":0,"off":false},"raspberry":{"label":"Raspberry","price":0,"off":false},"h8waix":{"label":"Coconut & lime","price":0,"off":false},"mango":{"label":"Mango","price":0,"off":false}},"order":["txk6ct","pistachio","ush7g7","hazelnut","6gbffh","tkhtoa","coffee","kzwkdj","strawberry","b9a0ts","ys9aoa","raspberry","h8waix","mango"]}]},"5":{"name":"Three-pint box","variant":"","url":"https://templates.unysonplus.com/pipola/product/three-pint-box/","image":"https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-three-pints-150x150.webp","price":26,"groups":[{"key":"flavours","name":"Your flavours","min":3,"max":3,"free":0,"choices":{"npw1l7":{"label":"Fior di latte","price":0,"off":false},"pistachio":{"label":"Pistachio","price":0,"off":false},"ldeqh1":{"label":"Dark chocolate","price":0,"off":false},"hazelnut":{"label":"Hazelnut","price":0,"off":false},"lsgzg1":{"label":"Stracciatella","price":0,"off":false},"mm6suw":{"label":"Salted caramel","price":0,"off":false},"coffee":{"label":"Coffee","price":0,"off":false},"9jejzx":{"label":"Honey & fig","price":0,"off":false},"strawberry":{"label":"Strawberry","price":0,"off":false},"bw12k6":{"label":"Blood orange","price":0,"off":false},"tyeqbn":{"label":"Lemon & basil","price":0,"off":false},"raspberry":{"label":"Raspberry","price":0,"off":false},"st7ivz":{"label":"Coconut & lime","price":0,"off":false},"mango":{"label":"Mango","price":0,"off":false}},"order":["npw1l7","pistachio","ldeqh1","hazelnut","lsgzg1","mm6suw","coffee","9jejzx","strawberry","bw12k6","tyeqbn","raspberry","st7ivz","mango"]}]},"6":{"name":"Party tray","variant":"","url":"https://templates.unysonplus.com/pipola/product/party-tray/","image":"https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-party-tray-150x150.webp","price":32,"groups":[{"key":"flavours","name":"Your flavours","min":2,"max":2,"free":0,"choices":{"kmrw8z":{"label":"Fior di latte","price":0,"off":false},"pistachio":{"label":"Pistachio","price":0,"off":false},"czsibz":{"label":"Dark chocolate","price":0,"off":false},"hazelnut":{"label":"Hazelnut","price":0,"off":false},"vq5wpm":{"label":"Stracciatella","price":0,"off":false},"l4f0a6":{"label":"Salted caramel","price":0,"off":false},"coffee":{"label":"Coffee","price":0,"off":false},"m8l9yb":{"label":"Honey & fig","price":0,"off":false},"strawberry":{"label":"Strawberry","price":0,"off":false},"bzt15f":{"label":"Blood orange","price":0,"off":false},"k1byws":{"label":"Lemon & basil","price":0,"off":false},"raspberry":{"label":"Raspberry","price":0,"off":false},"nvgmcg":{"label":"Coconut & lime","price":0,"off":false},"mango":{"label":"Mango","price":0,"off":false}},"order":["kmrw8z","pistachio","czsibz","hazelnut","vq5wpm","l4f0a6","coffee","m8l9yb","strawberry","bzt15f","k1byws","raspberry","nvgmcg","mango"]}]}},"money":"£9.99","slug":"pipola","cartUrl":"https://templates.unysonplus.com/pipola/cart/","checkoutUrl":"https://templates.unysonplus.com/pipola/checkout/","checkout":"<form class=\"fw-shop-checkout\" method=\"post\" novalidate=\"\"><div class=\"fw-shop-checkout__form\"><fieldset><legend>Your details<\/legend><p class=\"fw-shop-field\"><label for=\"fw-shop-co-email\">Email <span aria-hidden=\"true\">*<\/span><\/label><input type=\"email\" id=\"fw-shop-co-email\" name=\"email\" value=\"\" required=\"\" autocomplete=\"email\"><\/p><p class=\"fw-shop-field\"><label for=\"fw-shop-co-name\">Full name <span aria-hidden=\"true\">*<\/span><\/label><input type=\"text\" id=\"fw-shop-co-name\" name=\"name\" value=\"\" required=\"\" autocomplete=\"name\"><\/p><p class=\"fw-shop-field\"><label for=\"fw-shop-co-phone\">Phone (optional)<\/label><input type=\"tel\" id=\"fw-shop-co-phone\" name=\"phone\" value=\"\" autocomplete=\"tel\"><\/p><\/fieldset><fieldset><legend>Delivery address<\/legend><p class=\"fw-shop-field\"><label for=\"fw-shop-co-country\">Country <span aria-hidden=\"true\">*<\/span><\/label><select id=\"fw-shop-co-country\" name=\"address[country]\" required=\"\" autocomplete=\"country\"><option value=\"\">Choose…<\/option><option value=\"GB\" selected=\"selected\">United Kingdom<\/option><\/select><\/p><p class=\"fw-shop-field\"><label for=\"fw-shop-co-address-line1\">Address <span aria-hidden=\"true\">*<\/span><\/label><input type=\"text\" id=\"fw-shop-co-address-line1\" name=\"address[line1]\" value=\"\" required=\"\" autocomplete=\"address-line1\"><\/p><p class=\"fw-shop-field\"><label for=\"fw-shop-co-address-line2\">Apartment, building (optional)<\/label><input type=\"text\" id=\"fw-shop-co-address-line2\" name=\"address[line2]\" value=\"\" autocomplete=\"address-line2\"><\/p><div class=\"fw-shop-field-row\"><p class=\"fw-shop-field\"><label for=\"fw-shop-co-address-city\">Town or city <span aria-hidden=\"true\">*<\/span><\/label><input type=\"text\" id=\"fw-shop-co-address-city\" name=\"address[city]\" value=\"\" required=\"\" autocomplete=\"address-level2\"><\/p><p class=\"fw-shop-field\"><label for=\"fw-shop-co-address-postcode\">Postcode<\/label><input type=\"text\" id=\"fw-shop-co-address-postcode\" name=\"address[postcode]\" autocomplete=\"postal-code\"><\/p><\/div><p class=\"fw-shop-field\"><label for=\"fw-shop-co-address-state\">State or province (optional)<\/label><input type=\"text\" id=\"fw-shop-co-address-state\" name=\"address[state]\" value=\"\" autocomplete=\"address-level1\"><\/p><\/fieldset><div data-fw-shop-choices=\"\"><fieldset><legend>Delivery<\/legend><p class=\"fw-shop-radio\"><input type=\"radio\" id=\"fw-shop-ship-0-collect\" name=\"shipping_method\" value=\"0-collect\" checked=\"checked\"><label for=\"fw-shop-ship-0-collect\"><span>Collect from 4 Quay Steps, Pellbridge<\/span><span>Free<\/span><\/label><\/p><\/fieldset><fieldset><legend>Payment<\/legend><p class=\"fw-shop-radio\"><input type=\"radio\" id=\"fw-shop-pay-offline-offline\" name=\"payment\" value=\"offline:offline\" checked=\"checked\"><label for=\"fw-shop-pay-offline-offline\"><span>Pay at the counter<br><small class=\"fw-shop-muted\">You get the payment details after this step.<\/small><\/span><\/label><\/p><\/fieldset><\/div><fieldset><legend>Anything else?<\/legend><p class=\"fw-shop-field\"><label for=\"fw-shop-co-note\">A note for us (optional)<\/label><textarea id=\"fw-shop-co-note\" name=\"note\" rows=\"3\"><\/textarea><\/p><p class=\"fw-shop-check\"><label><input type=\"checkbox\" name=\"create_account\" value=\"1\"> Make me an account, so I can see my orders later<\/label><\/p><\/fieldset><\/div><aside class=\"fw-shop-checkout__side\" aria-label=\"Your order\"><div data-fw-shop-summary=\"\"><\/div><p class=\"fw-shop-checkout__result\" role=\"alert\" aria-live=\"assertive\" tabindex=\"-1\"><\/p><p><button type=\"submit\" class=\"btn btn-primary fw-shop-checkout__pay\" data-label=\"Place order\">Place order<\/button><\/p><p class=\"fw-shop-muted\"><a href=\"https://templates.unysonplus.com/pipola/cart/\">Change what is in the cart<\/a><\/p><\/aside><\/form>"});
+</script><style id="fw-ao-image-ratio">@layer fw-ao-image-ratio{img[style*="--fw-ao-aspect-ratio"]{aspect-ratio:var(--fw-ao-aspect-ratio)}}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Menu | Pipola</title>
+<meta name='robots' content='index, follow' />
+
+<!-- UnysonPlus SEO -->
+<meta name="description" content="Today’s gelato menu at Pipola: eight creamy classics, four fruit sorbetti, two vegan scoops and affogato. One scoop £3.50, two £5.50, three £7.20." />
+<link rel="canonical" href="https://templates.unysonplus.com/pipola/menu/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Menu | Pipola" />
+<meta property="og:description" content="Today’s gelato menu at Pipola: eight creamy classics, four fruit sorbetti, two vegan scoops and affogato. One scoop £3.50, two £5.50, three £7.20." />
+<meta property="og:url" content="https://templates.unysonplus.com/pipola/menu/" />
+<meta property="og:site_name" content="Pipola" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://templates.unysonplus.com/pipola/wp-content/uploads/unysonplus/social-cards/card-46-5c72c3ec9697.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Menu | Pipola" />
+<meta name="twitter:description" content="Today’s gelato menu at Pipola: eight creamy classics, four fruit sorbetti, two vegan scoops and affogato. One scoop £3.50, two £5.50, three £7.20." />
+<meta name="twitter:image" content="https://templates.unysonplus.com/pipola/wp-content/uploads/unysonplus/social-cards/card-46-5c72c3ec9697.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://templates.unysonplus.com/pipola/#organization","name":"Pipola","url":"https://templates.unysonplus.com/pipola/","logo":{"@type":"ImageObject","@id":"https://templates.unysonplus.com/pipola/#logo","url":"https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-logo.svg","width":414,"height":119},"image":{"@id":"https://templates.unysonplus.com/pipola/#logo"}},{"@type":["WebPage","FAQPage"],"@id":"https://templates.unysonplus.com/pipola/menu/#page","url":"https://templates.unysonplus.com/pipola/menu/","name":"Menu | Pipola","inLanguage":"en-US","isPartOf":{"@id":"https://templates.unysonplus.com/pipola/#website"},"datePublished":"2026-12-28T16:01:41+00:00","dateModified":"2026-12-28T16:01:41+00:00","breadcrumb":{"@id":"https://templates.unysonplus.com/pipola/menu/#breadcrumb"},"description":"Today’s gelato menu at Pipola: eight creamy classics, four fruit sorbetti, two vegan scoops and affogato. One scoop £3.50, two £5.50, three £7.20.","image":{"@type":"ImageObject","@id":"https://templates.unysonplus.com/pipola/menu/#primaryimage","url":"https://templates.unysonplus.com/pipola/wp-content/uploads/unysonplus/social-cards/card-46-5c72c3ec9697.png"},"primaryImageOfPage":{"@id":"https://templates.unysonplus.com/pipola/menu/#primaryimage"},"mainEntity":[{"@type":"Question","name":"Is anything nut-free?","acceptedAnswer":{"@type":"Answer","text":"Pistachio and hazelnut are made in the same kitchen as everything else, so we can’t promise any flavour is free of nuts. Tell us at the counter and we’ll use a clean scoop and a fresh tray."}},{"@type":"Question","name":"Which flavours are vegan?","acceptedAnswer":{"@type":"Answer","text":"Coconut & lime and mango, plus all four fruit sorbetti: strawberry, blood orange, lemon & basil and raspberry. The cones contain egg and milk; ask for a cup."}},{"@type":"Question","name":"Can I taste before I choose?","acceptedAnswer":{"@type":"Answer","text":"Always. Every tray has its own tasting spoon. Try as many as you like."}},{"@type":"Question","name":"Why does the menu change?","acceptedAnswer":{"@type":"Answer","text":"Because the fruit does. The market decides the sorbetti each morning, and a flavour that runs out is gone until we churn it again."}},{"@type":"Question","name":"Do you deliver?","acceptedAnswer":{"@type":"Answer","text":"No: gelato doesn’t travel well. Order ahead and collect, and we pack pints in insulated tubs that keep them cold for an hour."}}]},{"@type":"BreadcrumbList","@id":"https://templates.unysonplus.com/pipola/menu/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://templates.unysonplus.com/pipola/"},{"@type":"ListItem","position":2,"name":"Menu","item":"https://templates.unysonplus.com/pipola/menu/"}]}]}</script>
+<!-- /UnysonPlus SEO -->
+<link rel="preload" as="font" type="font/woff2" href="https://templates.unysonplus.com/pipola/wp-content/uploads/unysonplus/asset-optimizer/fonts/emb-0af5d511804d38e0.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://templates.unysonplus.com/pipola/wp-content/uploads/unysonplus/asset-optimizer/fonts/emb-237671b59bed825c.woff2" crossorigin>
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-block-library-inline-css">:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-fit-text{white-space:nowrap!important}.aligncenter{clear:both}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}</style>
+
+<style id="global-styles-inline-css">:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #301b16;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #fff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--primary: #b6143c;--wp--preset--color--accent: #c7dfa1;--wp--preset--color--text: #301b16;--wp--preset--color--muted: #674f48;--wp--preset--color--background: #ffffff;--wp--preset--color--secondary: #301b16;--wp--preset--color--gray: #636c72;--wp--preset--color--light-gray: #bdbdbd;--wp--preset--color--red: #dc3545;--wp--preset--color--pink: #e91e63;--wp--preset--color--purple: #9c27b0;--wp--preset--color--deep-purple: #673ab7;--wp--preset--color--indigo: #3f51b5;--wp--preset--color--blue: #286090;--wp--preset--color--light-blue: #03a9f4;--wp--preset--color--cyan: #00bcd4;--wp--preset--color--teal: #009688;--wp--preset--color--green: #5cb85c;--wp--preset--color--light-green: #8bc34a;--wp--preset--color--lime: #cddc39;--wp--preset--color--yellow: #ffeb3b;--wp--preset--color--amber: #ffc107;--wp--preset--color--orange: #ff9800;--wp--preset--color--deep-orange: #ff5722;--wp--preset--color--brown: #795548;--wp--preset--color--blue-gray: #607d8b;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 0.875rem;--wp--preset--font-size--medium: 1rem;--wp--preset--font-size--large: clamp(1.0625rem, 1.063rem + ((1vw - 0.2rem) * 0.299), 1.25rem);--wp--preset--font-size--x-large: clamp(1.3125rem, 1.313rem + ((1vw - 0.2rem) * 0.699), 1.75rem);--wp--preset--font-size--display-1: clamp(58px, 3.625rem + ((1vw - 3.2px) * 3.8), 96px);--wp--preset--font-size--display-2: clamp(53px, 3.313rem + ((1vw - 3.2px) * 3.5), 88px);--wp--preset--font-size--display-3: clamp(43px, 2.688rem + ((1vw - 3.2px) * 2.9), 72px);--wp--preset--font-size--display-4: clamp(42px, 2.625rem + ((1vw - 3.2px) * 1.4), 56px);--wp--preset--font-size--display-5: clamp(36px, 2.25rem + ((1vw - 3.2px) * 1.2), 48px);--wp--preset--font-size--lead: clamp(19px, 1.188rem + ((1vw - 3.2px) * 0.3), 22px);--wp--preset--font-family--body: 'Pipola Text', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--wp--preset--font-family--heading: 'Pipola Display', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--spacing--1: 0.25rem;--wp--preset--spacing--2: 0.5rem;--wp--preset--spacing--3: 1rem;--wp--preset--spacing--4: 1.5rem;--wp--preset--spacing--32-px: 32px;--wp--preset--spacing--40-px: 40px;--wp--preset--spacing--5: 3rem;--wp--preset--spacing--6: 3.5rem;--wp--preset--spacing--7: 4rem;--wp--preset--spacing--8: 4.5rem;--wp--preset--spacing--9: 5rem;--wp--preset--spacing--10: 6rem;--wp--preset--spacing--11: 7rem;--wp--preset--spacing--12: 8rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}:root{ --wp--style--global--content-size: 1280px;--wp--style--global--wide-size: 1320px; }:where(body){ margin: 0; }:root{ --wp--style--block-gap: 24px; }body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}</style>
+
+<link rel='stylesheet' id='unysonplus-asset-optimizer-css-css' href='https://templates.unysonplus.com/pipola/wp-content/uploads/unysonplus/asset-optimizer/purged-a43289c14be5.css' media='all' />
+<style id="upw-gsap-critical">@media (scripting:enabled){.upw-g-pending,.upw-g-pending[data-upw-g="stagger"]>*{opacity:0}}@media (prefers-reduced-motion:reduce){.upw-g-pending,.upw-g-pending[data-upw-g="stagger"]>*{opacity:1!important;transform:none!important}}</style>
+<meta name="generator" content="WordPress 7.2" />
+<link rel="icon" href="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-site-icon-512-150x150.png" sizes="32x32" />
+<link rel="icon" href="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-site-icon-512-250x250.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-site-icon-512-250x250.png" />
+<meta name="msapplication-TileImage" content="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-site-icon-512-300x300.png" />
+  <style id="animate-css-base-inline-css">
+@media (scripting: enabled){.sc-anim-pending{opacity:0;pointer-events:none;}}.sc-anim-pending.animate__animated{opacity:1;pointer-events:auto;}.animate__animated.sc-anim-exit{animation-direction:reverse !important;}.sc-anim-gone{opacity:0 !important;pointer-events:none !important;}@media (prefers-reduced-motion: reduce){.animate__animated{animation:none !important;}.sc-anim-pending,.sc-anim-gone{opacity:1 !important;pointer-events:auto !important;}}
+/*# sourceURL=animate-css-base-inline-css */
+</style>
+
+</head>
+
+<body class="wp-singular page-template-default page page-id-46 wp-custom-logo wp-embed-responsive wp-theme-unysonplus-theme page-menu unyson page-builder site-full spacing-cozy layout-top sidebar-none sidebar-collapse-lg">
+<div id="page" class="site">
+	<a class="skip-link screen-reader-text" href="#main">Skip to content</a>
+					
+<header id="masthead" class="site-header site-header--sticky header-sticky header-collapse-lg site-header--scroll-change" role="banner" data-hf-behavior="sticky">
+
+	
+	
+	<div class="header-main">
+		<div class="fw-container">
+			<div class="header-row">
+								<div class="header-col header-col--start">
+					<div class="header-element header-element--logo"><div class="site-title navbar-brand" ><a href="https://templates.unysonplus.com/pipola/" rel="home" ><img src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-logo.svg" width="124" height="36" alt="Pipola" class="site-logo site-logo--default img-fluid" /></a></div></div>				</div>
+												<div class="header-col header-col--end">
+					<div class="header-element header-element--menu_area"><nav class="primary-navigation" aria-label="Primary"><ul id="menu-main" class="primary-menu" itemscope itemtype="http://www.schema.org/SiteNavigationElement"><li id="menu-item-74" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-46 current_page_item menu-item-74"><a href="https://templates.unysonplus.com/pipola/menu/" >Menu</a></li><li id="menu-item-75" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-75"><a href="https://templates.unysonplus.com/pipola/our-day/" >Our day</a></li><li id="menu-item-76" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-76"><a href="https://templates.unysonplus.com/pipola/visit/" >Visit</a></li></ul></nav></div><div class="header-element header-element--shop_header_cart"><div class="fw-shop-hcart fw-shop-hcart--header fw-shop-hcart--count-items" data-fw-shop-hcart><a class="fw-shop-hcart__btn" href="https://templates.unysonplus.com/pipola/cart/" aria-expanded="false" aria-controls="fw-shop-hcart-1"><span class="fw-shop-hcart__icon" aria-hidden="true"><span class="fw-shop-hcart__glyph" aria-hidden="true"><svg class="lucide" fill="none" height="24" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke="currentColor" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M16 10a4 4 0 0 1-8 0" /> <path d="M3.103 6.034h17.794" /> <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></svg></span></span><span class="fw-shop-hcart__label">Order</span><span class="fw-shop-hcart__count" data-fw-shop-count data-n="0">0</span><span class="screen-reader-text"> items</span></a><div class="fw-shop-hcart__panel" id="fw-shop-hcart-1" role="dialog" aria-label="Your order" hidden><p class="fw-shop-hcart__title">Your order</p><div class="fw-shop-mini" data-fw-shop-mini aria-live="polite"><p class="fw-shop-muted">Loading…</p></div></div></div></div>					<button type="button" class="menu-toggle menu-toggle--bars menu-toggle--style-bars" style="--toggle-color:#301b16;" aria-controls="primary-navigation-drawer" aria-expanded="false" aria-label="Toggle navigation"><span class="menu-toggle__bar"></span><span class="menu-toggle__bar"></span><span class="menu-toggle__bar"></span></button>				</div>
+			</div>
+		</div>
+	</div>
+
+	
+	
+</header>
+
+<div id="primary-navigation-drawer" class="primary-navigation-drawer primary-navigation-drawer--submenu-accordion" hidden aria-hidden="true">
+	<div class="primary-navigation-drawer__scrim" data-drawer-close></div>
+	<div class="primary-navigation-drawer__panel" role="dialog" aria-modal="true" aria-label="Site menu">
+		<button type="button" class="primary-navigation-drawer__close" style="--close-color:#301b16;" data-drawer-close aria-label="Close menu">&times;</button>		<nav class="primary-navigation" aria-label="Primary"><ul id="menu-main-1" class="primary-menu" itemscope itemtype="http://www.schema.org/SiteNavigationElement"><li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-46 current_page_item menu-item-74"><a href="https://templates.unysonplus.com/pipola/menu/" >Menu</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-75"><a href="https://templates.unysonplus.com/pipola/our-day/" >Our day</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-76"><a href="https://templates.unysonplus.com/pipola/visit/" >Visit</a></li></ul></nav>	</div>
+</div>
+				<main id="main" class="site-content site-main post-46 page type-page status-publish" role="main">	
+	
+	
+		<div class="fw-page-builder-content entry-content"><section class="fw-flexbox fx-00e56ddb pp-open fw-full-bleed section--pistachio" ><div class="fw-flexbox fx-e68b8643 pp-open__t fw-flex fw-flex-column fw-flex-nowrap fw-gap-5 fw-collapse" >
+
+<h1 class="heading-title text-start">The <em>menu</em>.</h1>
+
+            <div class="text-block tb-67ad2aea pp-lede" >
+            <p>Fourteen flavours a day, churned that morning. Pay by the scoop: one is £3.50, two are £5.50, three are £7.20.</p>
+        </div>
+    </div></section><section class="fw-flexbox fx-b178780b pp-strip fw-full-bleed section--chocolate" >
+            <div class="text-block tb-05d247bb pp-strip__t sc-marquee sc-marquee--left" data-mq-speed="slow" data-mq-gap="36" data-mq-controls="1" >
+            <p><span class="pp-dot pp-c-fior-di-latte">Fior di latte</span><span class="pp-dot pp-c-pistachio">Pistachio</span><span class="pp-dot pp-c-dark-chocolate">Dark chocolate</span><span class="pp-dot pp-c-hazelnut">Hazelnut</span><span class="pp-dot pp-c-stracciatella">Stracciatella</span><span class="pp-dot pp-c-salted-caramel">Salted caramel</span><span class="pp-dot pp-c-coffee">Coffee</span><span class="pp-dot pp-c-honey-fig">Honey &amp; fig</span><span class="pp-dot pp-c-strawberry">Strawberry</span><span class="pp-dot pp-c-blood-orange">Blood orange</span><span class="pp-dot pp-c-lemon-basil">Lemon &amp; basil</span><span class="pp-dot pp-c-raspberry">Raspberry</span><span class="pp-dot pp-c-coconut-lime">Coconut &amp; lime</span><span class="pp-dot pp-c-mango">Mango</span><span class="pp-dot pp-c-pistachio"><s>Pistachio, last scoops</s></span></p>
+        </div>
+    </section><section id="menu" class="fw-flexbox fx-379071b8 pp-sec fw-full-bleed section--cream" ><div class="fw-flexbox fx-a0cbd8dc pp-menu fw-grid fw-gap-8 fw-items-start fw-grid-collapse-1" style="grid-template-columns:.8fr 1.2fr;" ><div class="fw-flexbox fx-b13655ac pp-menu__h fw-flex fw-flex-column fw-flex-nowrap fw-gap-5 sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" >
+
+<h2 class="heading-title text-start">Four ways to <em>choose</em></h2>
+
+            <div class="text-block tb-4e40bbba pp-lede" >
+            <p>The cones are baked here each morning, and every tray has its own tasting spoon. Ask about allergens and we’ll use a clean scoop.</p>
+        </div>
+    </div><div class="fw-flexbox fx-3e3f1bb2 fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" style="--animate-delay: 0.1s;" ><div id="tabs-1" class="tabs tb-122b100b pp-tabs tabs-container tabs--design-minimal design-minimal tabs--content-frameless" data-fw-activation="automatic" data-fw-mobile="scroll" ><ul class="nav nav-minimal justify-content-start" id="tabs-1-tablist" role="tablist"><li class="nav-item" role="presentation"><button class="nav-link active" id="tabs-1-1-tab" data-fw-toggle="tab" data-fw-target="#tabs-1-1" type="button" role="tab" aria-controls="tabs-1-1" aria-selected="true" tabindex="0">Creamy classics<span class="tab-badge">8</span></button></li><li class="nav-item" role="presentation"><button class="nav-link" id="tabs-1-2-tab" data-fw-toggle="tab" data-fw-target="#tabs-1-2" type="button" role="tab" aria-controls="tabs-1-2" aria-selected="false" tabindex="-1">Fruit sorbetti<span class="tab-badge">4</span></button></li><li class="nav-item" role="presentation"><button class="nav-link" id="tabs-1-3-tab" data-fw-toggle="tab" data-fw-target="#tabs-1-3" type="button" role="tab" aria-controls="tabs-1-3" aria-selected="false" tabindex="-1">Vegan scoops<span class="tab-badge">2</span></button></li><li class="nav-item" role="presentation"><button class="nav-link" id="tabs-1-4-tab" data-fw-toggle="tab" data-fw-target="#tabs-1-4" type="button" role="tab" aria-controls="tabs-1-4" aria-selected="false" tabindex="-1">Coffee &amp; affogato<span class="tab-badge">4</span></button></li></ul><div class="tab-content " id="tabs-1-content"><div class="tab-pane fade show active" id="tabs-1-1" role="tabpanel" tabindex="0" aria-labelledby="tabs-1-1-tab"><ul class="pp-list"><li><b>Fior di latte</b><em>from £3.50</em><small>Milk, cream, a little sugar. The one to judge us by.</small></li><li><b>Pistachio <span class="pp-tag">Most loved</span></b><em>from £3.50</em><small>Roasted nuts, a pinch of salt, nothing green added.</small></li><li><b>Dark chocolate</b><em>from £3.50</em><small>70% chocolate, made with water so it tastes darker.</small></li><li><b>Hazelnut</b><em>from £3.50</em><small>Toasted until the kitchen smells of it.</small></li><li><b>Stracciatella</b><em>from £3.50</em><small>Fior di latte with chocolate poured in while it churns.</small></li><li><b>Salted caramel</b><em>from £3.50</em><small>Caramel taken almost too far, then rescued with salt.</small></li><li><b>Coffee</b><em>from £3.50</em><small>Espresso from the roaster two doors down.</small></li><li><b>Honey &amp; fig <span class="pp-tag pp-tag--new">New</span></b><em>from £3.50</em><small>Local honey, roasted figs folded through.</small></li></ul></div><div class="tab-pane fade" id="tabs-1-2" role="tabpanel" tabindex="0" aria-labelledby="tabs-1-2-tab"><ul class="pp-list"><li><b>Strawberry</b><em>from £3.50</em><small>Market strawberries, a squeeze of lemon.</small></li><li><b>Blood orange</b><em>from £3.50</em><small>January to March only.</small></li><li><b>Lemon &amp; basil</b><em>from £3.50</em><small>Sharp, then green.</small></li><li><b>Raspberry</b><em>from £3.50</em><small>Seeds left in on purpose.</small></li></ul></div><div class="tab-pane fade" id="tabs-1-3" role="tabpanel" tabindex="0" aria-labelledby="tabs-1-3-tab"><ul class="pp-list"><li><b>Coconut &amp; lime <span class="pp-tag">Vegan</span></b><em>from £3.50</em><small>Toasted coconut, a lot of lime.</small></li><li><b>Mango <span class="pp-tag">Vegan</span></b><em>from £3.50</em><small>Ripe mango and nothing else you’d notice.</small></li></ul></div><div class="tab-pane fade" id="tabs-1-4" role="tabpanel" tabindex="0" aria-labelledby="tabs-1-4-tab"><ul class="pp-list"><li><b>Affogato</b><em>£4.80</em><small>Fior di latte under a double espresso.</small></li><li><b>Pistachio affogato</b><em>£5.40</em><small>With crushed pistachios on top.</small></li><li><b>Espresso</b><em>£2.40</em><small>On its own, or with a small scoop on the side.</small></li><li><b>Gelato brioche</b><em>£5.20</em><small>Two scoops in a warm brioche bun.</small></li></ul></div></div></div></div></div></section><section id="stack" class="fw-flexbox fx-ee68192d pp-sec fw-flex fw-flex-column fw-gap-8 fw-full-bleed fw-collapse section--cream" ><div class="fw-flexbox fx-b3ecda49 pp-top fw-flex fw-gap-6 fw-justify-between fw-items-end sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" >
+
+<h2 class="heading-title text-start">Stack your <em>cone</em>.</h2>
+
+            <div class="text-block tb-0a8f3330 pp-lede" >
+            <p>Pick a size, then your flavours. They go on in the order you choose, so the first one is the one you finish with.</p>
+        </div>
+    </div><div class="fw-flexbox fx-f262b3a7 fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" style="--animate-delay: 0.1s;" ><div class="fw-shop-pf shop-pf-2c4c61c0 pp-cone" id="shop-pf-75474" style="--fw-shop-pf-cols:3" data-fw-shop-pf="" data-money="{&quot;s&quot;:&quot;\u00a3&quot;,&quot;d&quot;:2,&quot;p&quot;:&quot;.&quot;,&quot;t&quot;:&quot;,&quot;}" data-after="open" data-of="%1$d of %2$d chosen" data-some="%d chosen" data-added="Added" data-failed="That could not be added. Please try again." >
+			<div class="fw-shop-pf__sizes" role="group" aria-label="Choose a size">
+							<button type="button" data-fw-shop-pf-tab="0" aria-pressed="false">One scoop <small>£3.50</small></button>
+							<button type="button" data-fw-shop-pf-tab="1" aria-pressed="false">Two scoops <small>£5.50</small></button>
+							<button type="button" data-fw-shop-pf-tab="2" aria-pressed="true">Three scoops <small>£7.20</small></button>
+					</div>
+	
+	<div class="fw-shop-pf__bench has-box">
+		<div class="fw-shop-pf__main">
+							<div class="fw-shop-pf__panel" data-fw-shop-pf-panel="0"
+					data-variant="1"
+					data-out="0"
+					data-title="One scoop"
+					data-base="£3.50"
+					data-base-n="3.5"
+					data-box="scoops"
+					data-slots="1"
+					data-cols="1" data-rows="1"
+					hidden>
+																<fieldset class="fw-shop-pf__group" data-group="scoops" data-min="1" data-max="1" data-repeat="1" data-free="0">
+							<legend><span class="fw-shop-pf__gname">Your scoops</span> <span class="fw-shop-pf__rule">Choose 1</span></legend>
+							<div class="fw-shop-pf__cards">
+																	<article class="fw-shop-pf__card" data-choice="bobpl6" data-label="Fior di latte" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-fior-di-latte-300x241.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="241" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-fior-di-latte-300x241.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-fior-di-latte-300x241.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-fior-di-latte-311x250.webp 311w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-fior-di-latte.webp 520w" />																				<h3 class="fw-shop-pf__name">Fior di latte</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Fior di latte">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Fior di latte">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="pistachio" data-label="Pistachio" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-pistachio-300x249.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="249" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-pistachio-300x249.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-pistachio-300x249.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-pistachio-301x250.webp 301w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-pistachio.webp 520w" />																				<h3 class="fw-shop-pf__name">Pistachio</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Pistachio">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Pistachio">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="hzuusl" data-label="Dark chocolate" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-dark-chocolate-300x235.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="235" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-dark-chocolate-300x235.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-dark-chocolate-300x235.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-dark-chocolate-319x250.webp 319w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-dark-chocolate.webp 520w" />																				<h3 class="fw-shop-pf__name">Dark chocolate</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Dark chocolate">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Dark chocolate">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="hazelnut" data-label="Hazelnut" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-hazelnut-300x261.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="261" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-hazelnut-300x261.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-hazelnut-300x261.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-hazelnut-288x250.webp 288w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-hazelnut.webp 520w" />																				<h3 class="fw-shop-pf__name">Hazelnut</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Hazelnut">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Hazelnut">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="hpszel" data-label="Stracciatella" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-stracciatella-300x257.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="257" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-stracciatella-300x257.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-stracciatella-300x257.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-stracciatella-291x250.webp 291w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-stracciatella.webp 520w" />																				<h3 class="fw-shop-pf__name">Stracciatella</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Stracciatella">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Stracciatella">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="314jiu" data-label="Salted caramel" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-salted-caramel-300x252.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="252" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-salted-caramel-300x252.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-salted-caramel-300x252.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-salted-caramel-298x250.webp 298w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-salted-caramel.webp 520w" />																				<h3 class="fw-shop-pf__name">Salted caramel</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Salted caramel">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Salted caramel">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="coffee" data-label="Coffee" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coffee-300x246.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="246" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coffee-300x246.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coffee-300x246.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coffee-305x250.webp 305w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coffee.webp 520w" />																				<h3 class="fw-shop-pf__name">Coffee</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Coffee">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Coffee">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="d4tq1z" data-label="Honey &amp; fig" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-honey-fig-300x265.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="265" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-honey-fig-300x265.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-honey-fig-300x265.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-honey-fig-283x250.webp 283w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-honey-fig.webp 520w" />																				<h3 class="fw-shop-pf__name">Honey &amp; fig</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Honey &amp; fig">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Honey &amp; fig">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="strawberry" data-label="Strawberry" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-strawberry-300x246.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="246" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-strawberry-300x246.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-strawberry-300x246.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-strawberry-305x250.webp 305w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-strawberry.webp 520w" />																				<h3 class="fw-shop-pf__name">Strawberry</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Strawberry">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Strawberry">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="g0dg6p" data-label="Blood orange" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-blood-orange-300x265.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="265" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-blood-orange-300x265.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-blood-orange-300x265.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-blood-orange-283x250.webp 283w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-blood-orange.webp 520w" />																				<h3 class="fw-shop-pf__name">Blood orange</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Blood orange">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Blood orange">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="rekves" data-label="Lemon &amp; basil" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-lemon-basil-300x255.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="255" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-lemon-basil-300x255.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-lemon-basil-300x255.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-lemon-basil-294x250.webp 294w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-lemon-basil.webp 520w" />																				<h3 class="fw-shop-pf__name">Lemon &amp; basil</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Lemon &amp; basil">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Lemon &amp; basil">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="raspberry" data-label="Raspberry" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-raspberry-300x241.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="241" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-raspberry-300x241.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-raspberry-300x241.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-raspberry-311x250.webp 311w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-raspberry.webp 520w" />																				<h3 class="fw-shop-pf__name">Raspberry</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Raspberry">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Raspberry">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="9lsyml" data-label="Coconut &amp; lime" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coconut-lime-300x250.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="250" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coconut-lime-300x250.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coconut-lime-300x250.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coconut-lime.webp 520w" />																				<h3 class="fw-shop-pf__name">Coconut &amp; lime</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Coconut &amp; lime">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Coconut &amp; lime">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="mango" data-label="Mango" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-mango-300x250.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="250" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-mango-300x250.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-mango-300x250.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-mango.webp 520w" />																				<h3 class="fw-shop-pf__name">Mango</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Mango">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Mango">+</button>
+											</span>
+										</div>
+									</article>
+															</div>
+						</fieldset>
+									</div>
+							<div class="fw-shop-pf__panel" data-fw-shop-pf-panel="1"
+					data-variant="2"
+					data-out="0"
+					data-title="Two scoops"
+					data-base="£5.50"
+					data-base-n="5.5"
+					data-box="scoops"
+					data-slots="2"
+					data-cols="2" data-rows="1"
+					hidden>
+																<fieldset class="fw-shop-pf__group" data-group="scoops" data-min="2" data-max="2" data-repeat="1" data-free="0">
+							<legend><span class="fw-shop-pf__gname">Your scoops</span> <span class="fw-shop-pf__rule">Choose 2</span></legend>
+							<div class="fw-shop-pf__cards">
+																	<article class="fw-shop-pf__card" data-choice="hvzslv" data-label="Fior di latte" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-fior-di-latte-300x241.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="241" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-fior-di-latte-300x241.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-fior-di-latte-300x241.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-fior-di-latte-311x250.webp 311w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-fior-di-latte.webp 520w" />																				<h3 class="fw-shop-pf__name">Fior di latte</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Fior di latte">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Fior di latte">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="pistachio" data-label="Pistachio" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-pistachio-300x249.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="249" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-pistachio-300x249.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-pistachio-300x249.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-pistachio-301x250.webp 301w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-pistachio.webp 520w" />																				<h3 class="fw-shop-pf__name">Pistachio</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Pistachio">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Pistachio">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="otthnf" data-label="Dark chocolate" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-dark-chocolate-300x235.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="235" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-dark-chocolate-300x235.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-dark-chocolate-300x235.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-dark-chocolate-319x250.webp 319w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-dark-chocolate.webp 520w" />																				<h3 class="fw-shop-pf__name">Dark chocolate</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Dark chocolate">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Dark chocolate">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="hazelnut" data-label="Hazelnut" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-hazelnut-300x261.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="261" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-hazelnut-300x261.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-hazelnut-300x261.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-hazelnut-288x250.webp 288w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-hazelnut.webp 520w" />																				<h3 class="fw-shop-pf__name">Hazelnut</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Hazelnut">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Hazelnut">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="gagga7" data-label="Stracciatella" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-stracciatella-300x257.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="257" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-stracciatella-300x257.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-stracciatella-300x257.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-stracciatella-291x250.webp 291w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-stracciatella.webp 520w" />																				<h3 class="fw-shop-pf__name">Stracciatella</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Stracciatella">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Stracciatella">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="d2dn8q" data-label="Salted caramel" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-salted-caramel-300x252.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="252" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-salted-caramel-300x252.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-salted-caramel-300x252.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-salted-caramel-298x250.webp 298w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-salted-caramel.webp 520w" />																				<h3 class="fw-shop-pf__name">Salted caramel</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Salted caramel">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Salted caramel">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="coffee" data-label="Coffee" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coffee-300x246.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="246" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coffee-300x246.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coffee-300x246.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coffee-305x250.webp 305w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coffee.webp 520w" />																				<h3 class="fw-shop-pf__name">Coffee</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Coffee">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Coffee">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="ndqaih" data-label="Honey &amp; fig" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-honey-fig-300x265.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="265" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-honey-fig-300x265.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-honey-fig-300x265.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-honey-fig-283x250.webp 283w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-honey-fig.webp 520w" />																				<h3 class="fw-shop-pf__name">Honey &amp; fig</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Honey &amp; fig">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Honey &amp; fig">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="strawberry" data-label="Strawberry" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-strawberry-300x246.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="246" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-strawberry-300x246.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-strawberry-300x246.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-strawberry-305x250.webp 305w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-strawberry.webp 520w" />																				<h3 class="fw-shop-pf__name">Strawberry</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Strawberry">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Strawberry">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="8xvxtb" data-label="Blood orange" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-blood-orange-300x265.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="265" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-blood-orange-300x265.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-blood-orange-300x265.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-blood-orange-283x250.webp 283w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-blood-orange.webp 520w" />																				<h3 class="fw-shop-pf__name">Blood orange</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Blood orange">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Blood orange">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="vgjxmn" data-label="Lemon &amp; basil" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-lemon-basil-300x255.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="255" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-lemon-basil-300x255.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-lemon-basil-300x255.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-lemon-basil-294x250.webp 294w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-lemon-basil.webp 520w" />																				<h3 class="fw-shop-pf__name">Lemon &amp; basil</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Lemon &amp; basil">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Lemon &amp; basil">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="raspberry" data-label="Raspberry" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-raspberry-300x241.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="241" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-raspberry-300x241.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-raspberry-300x241.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-raspberry-311x250.webp 311w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-raspberry.webp 520w" />																				<h3 class="fw-shop-pf__name">Raspberry</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Raspberry">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Raspberry">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="pgd8zu" data-label="Coconut &amp; lime" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coconut-lime-300x250.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="250" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coconut-lime-300x250.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coconut-lime-300x250.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coconut-lime.webp 520w" />																				<h3 class="fw-shop-pf__name">Coconut &amp; lime</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Coconut &amp; lime">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Coconut &amp; lime">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="mango" data-label="Mango" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-mango-300x250.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="250" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-mango-300x250.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-mango-300x250.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-mango.webp 520w" />																				<h3 class="fw-shop-pf__name">Mango</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Mango">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Mango">+</button>
+											</span>
+										</div>
+									</article>
+															</div>
+						</fieldset>
+									</div>
+							<div class="fw-shop-pf__panel" data-fw-shop-pf-panel="2"
+					data-variant="3"
+					data-out="0"
+					data-title="Three scoops"
+					data-base="£7.20"
+					data-base-n="7.2"
+					data-box="scoops"
+					data-slots="3"
+					data-cols="3" data-rows="1"
+					>
+																<fieldset class="fw-shop-pf__group" data-group="scoops" data-min="3" data-max="3" data-repeat="1" data-free="0">
+							<legend><span class="fw-shop-pf__gname">Your scoops</span> <span class="fw-shop-pf__rule">Choose 3</span></legend>
+							<div class="fw-shop-pf__cards">
+																	<article class="fw-shop-pf__card" data-choice="mqvxhw" data-label="Fior di latte" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-fior-di-latte-300x241.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="241" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-fior-di-latte-300x241.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-fior-di-latte-300x241.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-fior-di-latte-311x250.webp 311w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-fior-di-latte.webp 520w" />																				<h3 class="fw-shop-pf__name">Fior di latte</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Fior di latte">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Fior di latte">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="pistachio" data-label="Pistachio" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-pistachio-300x249.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="249" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-pistachio-300x249.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-pistachio-300x249.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-pistachio-301x250.webp 301w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-pistachio.webp 520w" />																				<h3 class="fw-shop-pf__name">Pistachio</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Pistachio">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Pistachio">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="zbkiwp" data-label="Dark chocolate" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-dark-chocolate-300x235.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="235" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-dark-chocolate-300x235.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-dark-chocolate-300x235.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-dark-chocolate-319x250.webp 319w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-dark-chocolate.webp 520w" />																				<h3 class="fw-shop-pf__name">Dark chocolate</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Dark chocolate">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Dark chocolate">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="hazelnut" data-label="Hazelnut" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-hazelnut-300x261.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="261" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-hazelnut-300x261.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-hazelnut-300x261.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-hazelnut-288x250.webp 288w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-hazelnut.webp 520w" />																				<h3 class="fw-shop-pf__name">Hazelnut</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Hazelnut">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Hazelnut">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="9x4zco" data-label="Stracciatella" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-stracciatella-300x257.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="257" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-stracciatella-300x257.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-stracciatella-300x257.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-stracciatella-291x250.webp 291w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-stracciatella.webp 520w" />																				<h3 class="fw-shop-pf__name">Stracciatella</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Stracciatella">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Stracciatella">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="sckyos" data-label="Salted caramel" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-salted-caramel-300x252.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="252" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-salted-caramel-300x252.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-salted-caramel-300x252.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-salted-caramel-298x250.webp 298w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-salted-caramel.webp 520w" />																				<h3 class="fw-shop-pf__name">Salted caramel</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Salted caramel">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Salted caramel">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="coffee" data-label="Coffee" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coffee-300x246.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="246" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coffee-300x246.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coffee-300x246.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coffee-305x250.webp 305w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coffee.webp 520w" />																				<h3 class="fw-shop-pf__name">Coffee</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Coffee">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Coffee">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="25oftm" data-label="Honey &amp; fig" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-honey-fig-300x265.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="265" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-honey-fig-300x265.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-honey-fig-300x265.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-honey-fig-283x250.webp 283w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-honey-fig.webp 520w" />																				<h3 class="fw-shop-pf__name">Honey &amp; fig</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Honey &amp; fig">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Honey &amp; fig">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="strawberry" data-label="Strawberry" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-strawberry-300x246.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="246" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-strawberry-300x246.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-strawberry-300x246.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-strawberry-305x250.webp 305w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-strawberry.webp 520w" />																				<h3 class="fw-shop-pf__name">Strawberry</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Strawberry">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Strawberry">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="d3e8ag" data-label="Blood orange" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-blood-orange-300x265.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="265" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-blood-orange-300x265.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-blood-orange-300x265.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-blood-orange-283x250.webp 283w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-blood-orange.webp 520w" />																				<h3 class="fw-shop-pf__name">Blood orange</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Blood orange">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Blood orange">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="avgm8x" data-label="Lemon &amp; basil" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-lemon-basil-300x255.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="255" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-lemon-basil-300x255.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-lemon-basil-300x255.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-lemon-basil-294x250.webp 294w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-lemon-basil.webp 520w" />																				<h3 class="fw-shop-pf__name">Lemon &amp; basil</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Lemon &amp; basil">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Lemon &amp; basil">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="raspberry" data-label="Raspberry" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-raspberry-300x241.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="241" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-raspberry-300x241.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-raspberry-300x241.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-raspberry-311x250.webp 311w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-raspberry.webp 520w" />																				<h3 class="fw-shop-pf__name">Raspberry</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Raspberry">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Raspberry">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="bwsdmo" data-label="Coconut &amp; lime" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coconut-lime-300x250.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="250" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coconut-lime-300x250.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coconut-lime-300x250.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-coconut-lime.webp 520w" />																				<h3 class="fw-shop-pf__name">Coconut &amp; lime</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Coconut &amp; lime">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Coconut &amp; lime">+</button>
+											</span>
+										</div>
+									</article>
+																	<article class="fw-shop-pf__card" data-choice="mango" data-label="Mango" data-price="0" data-img="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-mango-300x250.webp">
+																				<span class="fw-shop-pf__n" aria-hidden="true">0</span>
+																					<img decoding="async" width="300" height="250" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-mango-300x250.webp" class="fw-shop-pf__img" alt="" loading="lazy" sizes="auto, (max-width: 900px) 42vw, 274px" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-mango-300x250.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-mango.webp 520w" />																				<h3 class="fw-shop-pf__name">Mango</h3>
+																				<div class="fw-shop-pf__row">
+											<span class="fw-shop-pf__stock"></span>
+											<span class="fw-shop-pf__step">
+												<button type="button" data-step="-1" disabled aria-label="One fewer Mango">&minus;</button>
+												<button type="button" data-step="1" aria-label="One more Mango">+</button>
+											</span>
+										</div>
+									</article>
+															</div>
+						</fieldset>
+									</div>
+					</div>
+
+		<div class="fw-shop-pf__side">
+							<div class="fw-shop-pf__scene" aria-hidden="true">
+					<div class="fw-shop-pf__shadow"></div>
+					<div class="fw-shop-pf__box">
+						<div class="fw-shop-pf__floor"></div>
+						<div class="fw-shop-pf__wall fw-shop-pf__wall--b"></div><div class="fw-shop-pf__wall fw-shop-pf__wall--l"></div><div class="fw-shop-pf__wall fw-shop-pf__wall--r"></div>
+						<div class="fw-shop-pf__slots"></div>
+						<div class="fw-shop-pf__wall fw-shop-pf__wall--f"></div>
+						<div class="fw-shop-pf__lid"><span class="fw-shop-pf__stamp">Pipola</span></div>
+					</div>
+				</div>
+						<p class="fw-shop-pf__tally" aria-live="polite" data-fw-shop-pf-tally></p>
+							<div class="fw-shop-pf__receipt">
+					<p class="fw-shop-pf__rhead">Your cone</p>
+					<ul class="fw-shop-pf__lines" data-fw-shop-pf-lines></ul>
+					<p class="fw-shop-pf__note" data-fw-shop-pf-note></p>
+					<p class="fw-shop-pf__total"><span>Total</span> <span data-fw-shop-pf-total></span></p>
+				</div>
+						<div class="fw-shop-pf__buy">
+				<button type="button" class="btn btn-primary" data-fw-shop-pf-add disabled data-label="Add cone to order" data-out="Out of stock">Add cone to order</button>
+									<button type="button" class="btn btn-secondary-outline" data-fw-shop-pf-reset>Start again</button>
+							</div>
+			<p class="fw-shop-pf__result" role="status" aria-live="polite" data-fw-shop-pf-result></p>
+		</div>
+	</div>
+</div>
+</div></section><section id="pints" class="fw-flexbox fx-6f4517d4 pp-sec fw-flex fw-flex-column fw-gap-8 fw-full-bleed fw-collapse section--cherry" ><div class="fw-flexbox fx-da46c922 pp-top fw-flex fw-gap-6 fw-justify-between fw-items-end sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" >
+
+<h2 class="heading-title text-start">Take a pint <em>home</em>.</h2>
+
+            <div class="text-block tb-c9e8c229 pp-lede" >
+            <p>Packed into an insulated tub at the counter, or order before noon and collect it on your way home.</p>
+        </div>
+    </div><div class="fw-flexbox fx-6b4b04c7 fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" style="--animate-delay: 0.1s;" ><div class="fw-shop-products-sc shop-bce9d9ab pp-pints" >
+	<div class="fw-shop-grid" style="--fw-shop-cols:3"><article class="fw-shop-card"><a class="fw-shop-card__media" href="https://templates.unysonplus.com/pipola/product/one-pint/" tabindex="-1" aria-hidden="true"><img decoding="async" width="768" height="768" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-pint-768x768.webp" class="attachment-medium_large size-medium_large" alt="A pint tub of pistachio gelato with its lid off" loading="lazy" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-pint-768x768.webp 768w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-pint-300x300.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-pint-150x150.webp 150w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-pint-250x250.webp 250w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-pint.webp 800w" sizes="auto, (max-width: 768px) 100vw, 768px" /></a><div class="fw-shop-card__body"><h3 class="fw-shop-card__title"><a href="https://templates.unysonplus.com/pipola/product/one-pint/">One pint</a></h3><p class="fw-shop-card__excerpt">Any one flavour, about four big scoops.</p><p class="fw-shop-card__price"><span class="fw-shop-price">£9.50</span></p><p class="fw-shop-card__actions"><a class="btn btn-secondary-outline fw-shop-card__add" href="https://templates.unysonplus.com/pipola/product/one-pint/" aria-label="Choose options: One pint">Choose options</a></p></div></article><article class="fw-shop-card"><a class="fw-shop-card__media" href="https://templates.unysonplus.com/pipola/product/three-pint-box/" tabindex="-1" aria-hidden="true"><img decoding="async" width="768" height="768" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-three-pints-768x768.webp" class="attachment-medium_large size-medium_large" alt="Three pint tubs in an insulated box" loading="lazy" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-three-pints-768x768.webp 768w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-three-pints-300x300.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-three-pints-150x150.webp 150w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-three-pints-250x250.webp 250w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-three-pints.webp 800w" sizes="auto, (max-width: 768px) 100vw, 768px" /></a><div class="fw-shop-card__body"><h3 class="fw-shop-card__title"><a href="https://templates.unysonplus.com/pipola/product/three-pint-box/">Three-pint box</a></h3><p class="fw-shop-card__excerpt">Three flavours in a box that keeps them cold for an hour.</p><p class="fw-shop-card__price"><span class="fw-shop-price">£26.00</span></p><p class="fw-shop-card__actions"><a class="btn btn-secondary-outline fw-shop-card__add" href="https://templates.unysonplus.com/pipola/product/three-pint-box/" aria-label="Choose options: Three-pint box">Choose options</a></p></div></article><article class="fw-shop-card"><a class="fw-shop-card__media" href="https://templates.unysonplus.com/pipola/product/party-tray/" tabindex="-1" aria-hidden="true"><img decoding="async" width="768" height="768" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-party-tray-768x768.webp" class="attachment-medium_large size-medium_large" alt="A long party tray of two gelato flavours" loading="lazy" srcset="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-party-tray-768x768.webp 768w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-party-tray-300x300.webp 300w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-party-tray-150x150.webp 150w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-party-tray-250x250.webp 250w, https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-party-tray.webp 800w" sizes="auto, (max-width: 768px) 100vw, 768px" /></a><div class="fw-shop-card__body"><h3 class="fw-shop-card__title"><a href="https://templates.unysonplus.com/pipola/product/party-tray/">Party tray</a></h3><p class="fw-shop-card__excerpt">Two litres of two flavours. Order a day ahead.</p><p class="fw-shop-card__price"><span class="fw-shop-price">£32.00</span></p><p class="fw-shop-card__actions"><a class="btn btn-secondary-outline fw-shop-card__add" href="https://templates.unysonplus.com/pipola/product/party-tray/" aria-label="Choose options: Party tray">Choose options</a></p></div></article></div></div>
+</div></section><section class="fw-flexbox fx-8d4b392d pp-sec fw-full-bleed section--cream" ><div class="fw-flexbox fx-a26d9172 fw-grid fw-gap-8 fw-items-start fw-grid-collapse-1" style="grid-template-columns:.8fr 1.2fr;" ><div class="fw-flexbox fx-798d8b26 fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" >
+
+<h2 class="heading-title text-start">Allergens and <em>questions</em></h2>
+</div><div class="fw-flexbox fx-66942c36 fw-flex fw-flex-column fw-flex-nowrap fw-gap-0 sc-anim-pending fw-collapse" data-sc-anim="animate__animated animate__fast animate__fadeInUp" data-sc-anim-stagger="90" style="--animate-delay: 0.1s;" >
+        <div class="accordion ac-d402e541 pp-faq accordion-icon-plus-minus accordion-icon-left accordion-title-align-left accordion-style-bordered accordion-radius-md accordion-elev-none accordion-hover" data-icon-style="plus-minus" data-icon-position="left" data-initially-open="first" data-collapsible="false" data-multiple-open="false" data-hash-linking="false" id="accordion-2" >
+                                                        <div class="accordion-item">
+                                                <h3 class="accordion-title ui-state-active">
+                            <button type="button" class="accordion-trigger"
+                                id="accordion-2-header-0"
+                                aria-controls="accordion-2-panel-0"
+                                aria-expanded="true">
+                                <span class="accordion-icon" aria-hidden="true">
+                                                                        </span>
+                                                                <span class="accordion-title-text">Is anything nut-free?</span>
+                            </button>
+                        </h3>
+                        <div class="accordion-content"
+                             id="accordion-2-panel-0"
+                             role="region"
+                             aria-labelledby="accordion-2-header-0"
+                             aria-hidden="false"
+                             style="display:block;">
+                                <p>Pistachio and hazelnut are made in the same kitchen as everything else, so we can’t promise any flavour is free of nuts. Tell us at the counter and we’ll use a clean scoop and a fresh tray.</p>                        </div>
+                        </div><!-- /.accordion-item -->
+                                        <div class="accordion-item">
+                                                <h3 class="accordion-title">
+                            <button type="button" class="accordion-trigger"
+                                id="accordion-2-header-1"
+                                aria-controls="accordion-2-panel-1"
+                                aria-expanded="false">
+                                <span class="accordion-icon" aria-hidden="true">
+                                                                        </span>
+                                                                <span class="accordion-title-text">Which flavours are vegan?</span>
+                            </button>
+                        </h3>
+                        <div class="accordion-content"
+                             id="accordion-2-panel-1"
+                             role="region"
+                             aria-labelledby="accordion-2-header-1"
+                             aria-hidden="true"
+                             style="display:none;">
+                                <p>Coconut & lime and mango, plus all four fruit sorbetti: strawberry, blood orange, lemon & basil and raspberry. The cones contain egg and milk; ask for a cup.</p>                        </div>
+                        </div><!-- /.accordion-item -->
+                                        <div class="accordion-item">
+                                                <h3 class="accordion-title">
+                            <button type="button" class="accordion-trigger"
+                                id="accordion-2-header-2"
+                                aria-controls="accordion-2-panel-2"
+                                aria-expanded="false">
+                                <span class="accordion-icon" aria-hidden="true">
+                                                                        </span>
+                                                                <span class="accordion-title-text">Can I taste before I choose?</span>
+                            </button>
+                        </h3>
+                        <div class="accordion-content"
+                             id="accordion-2-panel-2"
+                             role="region"
+                             aria-labelledby="accordion-2-header-2"
+                             aria-hidden="true"
+                             style="display:none;">
+                                <p>Always. Every tray has its own tasting spoon. Try as many as you like.</p>                        </div>
+                        </div><!-- /.accordion-item -->
+                                        <div class="accordion-item">
+                                                <h3 class="accordion-title">
+                            <button type="button" class="accordion-trigger"
+                                id="accordion-2-header-3"
+                                aria-controls="accordion-2-panel-3"
+                                aria-expanded="false">
+                                <span class="accordion-icon" aria-hidden="true">
+                                                                        </span>
+                                                                <span class="accordion-title-text">Why does the menu change?</span>
+                            </button>
+                        </h3>
+                        <div class="accordion-content"
+                             id="accordion-2-panel-3"
+                             role="region"
+                             aria-labelledby="accordion-2-header-3"
+                             aria-hidden="true"
+                             style="display:none;">
+                                <p>Because the fruit does. The market decides the sorbetti each morning, and a flavour that runs out is gone until we churn it again.</p>                        </div>
+                        </div><!-- /.accordion-item -->
+                                        <div class="accordion-item">
+                                                <h3 class="accordion-title">
+                            <button type="button" class="accordion-trigger"
+                                id="accordion-2-header-4"
+                                aria-controls="accordion-2-panel-4"
+                                aria-expanded="false">
+                                <span class="accordion-icon" aria-hidden="true">
+                                                                        </span>
+                                                                <span class="accordion-title-text">Do you deliver?</span>
+                            </button>
+                        </h3>
+                        <div class="accordion-content"
+                             id="accordion-2-panel-4"
+                             role="region"
+                             aria-labelledby="accordion-2-header-4"
+                             aria-hidden="true"
+                             style="display:none;">
+                                <p>No: gelato doesn’t travel well. Order ahead and collect, and we pack pints in insulated tubs that keep them cold for an hour.</p>                        </div>
+                        </div><!-- /.accordion-item -->
+                        </div>
+        </div></div></section></div>
+	
+	</main>												<footer id="colophon" class="footer footer--bt footer--tone-dark footer--heading-color" role="contentinfo">
+		<div class="footer__body"><div class="footer-section footer-section--main-footer">
+                <div class="fw-container footer-section__inner">
+                        <div class="footer-row footer-row--grid" style="--fcols:2fr 1fr 1fr 1fr">
+                                <div class="footer-col"><div class="footer-column"><div class="builder-text-element"><p><img alt="Pipola" class="pp-flogo" height="48" loading="lazy" src="https://templates.unysonplus.com/pipola/wp-content/uploads/2026/12/pipola-logo-light.svg" width="166"></p>
+<p>Gelato churned this morning, on the harbour corner. Fourteen flavours a day, and when a tray runs out it’s gone until tomorrow.</p>
+</div></div></div><div class="footer-col"><div class="footer-column"><div class="footer-element footer-element--menu_area"><nav id="footer-menu" class="footer-menu me-auto"><ul id="menu-footer" class="" itemscope itemtype="http://www.schema.org/SiteNavigationElement"><li id="menu-item-77" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-46 current_page_item menu-item-77"><a href="https://templates.unysonplus.com/pipola/menu/" ><span>Menu</span></a></li><li id="menu-item-78" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-78"><a href="https://templates.unysonplus.com/pipola/our-day/" ><span>Our day</span></a></li><li id="menu-item-79" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-79"><a href="https://templates.unysonplus.com/pipola/visit/" ><span>Visit</span></a></li><li id="menu-item-80" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-80"><a href="https://templates.unysonplus.com/pipola/cart/" ><span>Your order</span></a></li></ul></nav></div></div></div><div class="footer-col"><div class="footer-column"><div class="builder-text-element"><p>4 Quay Steps<br />Pellbridge<br />Every day from 12:00</p>
+</div></div></div><div class="footer-col"><div class="footer-column"><div class="builder-text-element"><p><a href="tel:+441632960418">01632 960 418</a><br /><a href="mailto:hello@example.com">hello@example.com</a></p>
+</div></div></div>                        </div>
+                </div>
+        </div></div><div class="footer-section footer-section--copyright">
+                <div class="fw-container footer-section__inner">
+                        <div class="footer-row footer-row--grid" style="--fcols:12fr">
+                                <div class="footer-col text-center"><div class="footer-column"><div class="builder-text-element"><p>&copy; 2026 Pipola. All rights reserved.<!-- upw credit --> <a data-upw-credit href="/" style="color:inherit;display:inline-block;text-decoration:underline;text-underline-offset:.2em">Created with Unyson+</a><!-- /upw credit --></p>
+</div></div></div>                        </div>
+                </div>
+        </div>			</footer><!-- #colophon -->
+								</div> <!-- #page -->
+		<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/pipola/*"},{"not":{"href_matches":["/pipola/wp-*.php","/pipola/wp-admin/*","/pipola/wp-content/uploads/sites/33/*","/pipola/wp-content/*","/pipola/wp-content/plugins/*","/pipola/wp-content/themes/unysonplus-theme/*","/pipola/*\\?(.+)","/pipola/cart/","/pipola/cart/*","/pipola/checkout/","/pipola/checkout/*","/pipola/my-account/","/pipola/my-account/*","/pipola/account/","/pipola/account/*"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="fw-shop-js-extra">
+var fwShop = {"enquiry":"https://templates.unysonplus.com/pipola/wp-json/fw-shop/v1/enquiry","sending":"Sending\u2026","failed":"Your message could not be sent. Please try again.","choose":"Please choose %s.","api":"https://templates.unysonplus.com/pipola/wp-json/fw-shop/v1/","ajax":"https://templates.unysonplus.com/pipola/wp-admin/admin-ajax.php","user":"0","placing":"Placing your order\u2026","requoted":"The delivery and total have been updated for your address. Please check them and place your order again.","failedCart":"That could not be added. Please try again.","added":"Added","failedOrder":"Your order could not be placed. Please check your connection and try again."};
+var fwShop = {"enquiry":"https://templates.unysonplus.com/pipola/wp-json/fw-shop/v1/enquiry","sending":"Sending\u2026","failed":"Your message could not be sent. Please try again.","choose":"Please choose %s.","api":"https://templates.unysonplus.com/pipola/wp-json/fw-shop/v1/","ajax":"https://templates.unysonplus.com/pipola/wp-admin/admin-ajax.php","user":"0","placing":"Placing your order\u2026","requoted":"The delivery and total have been updated for your address. Please check them and place your order again.","failedCart":"That could not be added. Please try again.","added":"Added","failedOrder":"Your order could not be placed. Please check your connection and try again."};
+var fwShop = {"enquiry":"https://templates.unysonplus.com/pipola/wp-json/fw-shop/v1/enquiry","sending":"Sending\u2026","failed":"Your message could not be sent. Please try again.","choose":"Please choose %s.","api":"https://templates.unysonplus.com/pipola/wp-json/fw-shop/v1/","ajax":"https://templates.unysonplus.com/pipola/wp-admin/admin-ajax.php","user":"0","placing":"Placing your order\u2026","requoted":"The delivery and total have been updated for your address. Please check them and place your order again.","failedCart":"That could not be added. Please try again.","added":"Added","failedOrder":"Your order could not be placed. Please check your connection and try again."};
+var fwShop = {"enquiry":"https://templates.unysonplus.com/pipola/wp-json/fw-shop/v1/enquiry","sending":"Sending\u2026","failed":"Your message could not be sent. Please try again.","choose":"Please choose %s.","api":"https://templates.unysonplus.com/pipola/wp-json/fw-shop/v1/","ajax":"https://templates.unysonplus.com/pipola/wp-admin/admin-ajax.php","user":"0","placing":"Placing your order\u2026","requoted":"The delivery and total have been updated for your address. Please check them and place your order again.","failedCart":"That could not be added. Please try again.","added":"Added","failedOrder":"Your order could not be placed. Please check your connection and try again."};
+var fwShop = {"enquiry":"https://templates.unysonplus.com/pipola/wp-json/fw-shop/v1/enquiry","sending":"Sending\u2026","failed":"Your message could not be sent. Please try again.","choose":"Please choose %s.","api":"https://templates.unysonplus.com/pipola/wp-json/fw-shop/v1/","ajax":"https://templates.unysonplus.com/pipola/wp-admin/admin-ajax.php","user":"0","placing":"Placing your order\u2026","requoted":"The delivery and total have been updated for your address. Please check them and place your order again.","failedCart":"That could not be added. Please try again.","added":"Added","failedOrder":"Your order could not be placed. Please check your connection and try again."};
+var fwShop = {"enquiry":"https://templates.unysonplus.com/pipola/wp-json/fw-shop/v1/enquiry","sending":"Sending\u2026","failed":"Your message could not be sent. Please try again.","choose":"Please choose %s.","api":"https://templates.unysonplus.com/pipola/wp-json/fw-shop/v1/","ajax":"https://templates.unysonplus.com/pipola/wp-admin/admin-ajax.php","user":"0","placing":"Placing your order\u2026","requoted":"The delivery and total have been updated for your address. Please check them and place your order again.","failedCart":"That could not be added. Please try again.","added":"Added","failedOrder":"Your order could not be placed. Please check your connection and try again."};
+var fwShop = {"enquiry":"https://templates.unysonplus.com/pipola/wp-json/fw-shop/v1/enquiry","sending":"Sending\u2026","failed":"Your message could not be sent. Please try again.","choose":"Please choose %s.","api":"https://templates.unysonplus.com/pipola/wp-json/fw-shop/v1/","ajax":"https://templates.unysonplus.com/pipola/wp-admin/admin-ajax.php","user":"0","placing":"Placing your order\u2026","requoted":"The delivery and total have been updated for your address. Please check them and place your order again.","failedCart":"That could not be added. Please try again.","added":"Added","failedOrder":"Your order could not be placed. Please check your connection and try again."};
+//# sourceURL=fw-shop-js-extra
+</script>
+<script id="fw-shop-js" src="https://templates.unysonplus.com/wp-content/plugins/unysonplus/framework/extensions/shop/static/js/shop.min.js?ver=1.0.14"></script>
+<script id="unysonplus-asset-optimizer-js-js" src="https://templates.unysonplus.com/pipola/wp-content/uploads/unysonplus/asset-optimizer/combined-98739cf8fae1.js"></script>
+<script id="sc-animations-js" src="https://templates.unysonplus.com/wp-content/plugins/unysonplus/framework/extensions/shortcodes/static/js/sc-animations.min.js?ver=1.0.0"></script>
+<script id="upw-anim-raf-js" src="https://templates.unysonplus.com/wp-content/plugins/unysonplus/framework/extensions/animation-engine/static/js/upw-raf.js?ver=1.6.43.1798454989"></script>
+<script id="upw-marquee-js-before">
+window.upwMarqueeCfg={"reducedMotion":true,"disableMobile":false};
+//# sourceURL=upw-marquee-js-before
+</script>
+<script id="upw-marquee-js" src="https://templates.unysonplus.com/wp-content/plugins/unysonplus/framework/extensions/animation-engine/modules/marquee/static/js/marquee.js?ver=1.6.43.1798454976"></script>
+	<script id="upw-preview-shim">/* Static preview: there is no server behind this copy, so forms cannot send (with static_shop, the Add to cart form is let through: shop-preview.js answers it). */
+document.addEventListener('submit',function(e){if(e.target.matches('[data-fw-shop-buy]'))return;e.preventDefault();e.stopImmediatePropagation();var f=e.target,n=f.querySelector('.upw-preview-note');
+if(!n){n=document.createElement('p');n.className='upw-preview-note';n.setAttribute('role','status');n.style.cssText='margin:1rem 0 0;padding:.75rem 1rem;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;font:600 15px/1.4 system-ui,sans-serif';f.appendChild(n);}
+n.textContent='This is a preview, so the form does not send. Import the template into WordPress to make it work.';},true);</script>
+</body>
+</html>
