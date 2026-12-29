@@ -939,6 +939,50 @@
         "https://templates.unysonplus.com/_gallery/odalyne/phone-2.jpg"
       ]
     },
+    "ostrel": {
+      "slug": "ostrel",
+      "title": "Ostrel",
+      "category": "Art gallery",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A website for a small, free-to-visit art gallery. The first screen is the headline under a bloom of blue ink that spreads, follows the pointer and clears in a few seconds. Scroll on and a cloud of blue pigment flies onto a colonnade and turns to stone while the camera moves in, under three short captions. Below come the current show with paintings drifting past an outline title, the gallery in numbers on coloured cards, this year's four artists with their portraits changing in a dot dissolve as each one comes up, and a call to propose a show. An Exhibitions page has the current show, what is coming up and past shows; a Visit page has opening hours, getting here and questions and answers; a Contact page has a form and how proposing a show works. Ink black, paper grey and an electric ultramarine, with waves and slants between the bands and a fine grain on the dark ones. Every section comes in with its own animation. Importing it needs the Template Library extension 1.1.19 or later and the Animation Engine 1.6.45 or later; the Ink Smoke and Dust to Form elements come from the Shortcodes Library during the import.",
+      "signature": "A colonnade that builds itself out of blue pigment as you scroll",
+      "pages": [
+        "Home",
+        "Exhibitions",
+        "Visit",
+        "Contact"
+      ],
+      "requires": {
+        "unysonplus": "3.1.3",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "contact-forms",
+          "page-builder",
+          "shortcodes"
+        ]
+      },
+      "photos": "AI-generated pictures made for this template (invented artists and artworks), free to use; details in photo-sources.json",
+      "preview": "https://templates.unysonplus.com/ostrel/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ostrel-v1.0.0/ostrel.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/ostrel/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/ostrel/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/ostrel/home.jpg",
+        "https://templates.unysonplus.com/_gallery/ostrel/dust.jpg",
+        "https://templates.unysonplus.com/_gallery/ostrel/form.jpg",
+        "https://templates.unysonplus.com/_gallery/ostrel/show.jpg",
+        "https://templates.unysonplus.com/_gallery/ostrel/numbers.jpg",
+        "https://templates.unysonplus.com/_gallery/ostrel/artists.jpg",
+        "https://templates.unysonplus.com/_gallery/ostrel/visit-band.jpg",
+        "https://templates.unysonplus.com/_gallery/ostrel/exhibitions.jpg",
+        "https://templates.unysonplus.com/_gallery/ostrel/visit.jpg",
+        "https://templates.unysonplus.com/_gallery/ostrel/contact.jpg",
+        "https://templates.unysonplus.com/_gallery/ostrel/phone.jpg",
+        "https://templates.unysonplus.com/_gallery/ostrel/phone-2.jpg"
+      ]
+    },
     "otto-brannick": {
       "slug": "otto-brannick",
       "title": "Otto Brannick",
