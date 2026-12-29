@@ -1046,7 +1046,7 @@
       "title": "Ramplight",
       "category": "SaaS",
       "tier": "free",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "A website for a software company that sells a developer tool: feature flags, staged rollouts and an automatic rollback. The first screen is a crowd of dots, one for each user, that lights up from one percent to everyone and starts again. Further down, the life of a release stays pinned while the page scrolls through four steps: the code goes behind a flag, a first group is picked, the release widens, and when errors climb past the line it steps back on its own, shown in red. Six feature cards with small live readouts, a code sample with three languages, numbers that count up, two customer stories, a security section, a pricing table with a monthly and yearly switch, questions and answers, and a closing crowd that lights up as it comes into view. Product, Pricing, Customers and Contact pages, and a contact form to book a call with an engineer. Warm paper, near-black and one persimmon signal colour. Importing it needs the Template Library extension 1.1.19 or later and the Animation Engine 1.6.24 or later.",
       "signature": "A crowd of dots that lights up as a release widens, and steps back when it fails",
       "pages": [
@@ -1068,7 +1068,7 @@
       },
       "photos": "Free photos from Pixabay (commercial use allowed, no credit needed); details in photo-sources.json",
       "preview": "https://templates.unysonplus.com/ramplight/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ramplight-v1.0.1/ramplight.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/ramplight-v1.0.2/ramplight.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/ramplight/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/ramplight/thumb.mp4",
       "previews": [
