@@ -351,6 +351,53 @@
         "https://templates.unysonplus.com/_gallery/ember-rye/phone.jpg"
       ]
     },
+    "fairpane": {
+      "slug": "fairpane",
+      "title": "Fairpane",
+      "category": "Home services",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A website for a small home cleaning company: regular cleans, deep cleans, moving-out cleans, ovens and windows. The first screen is a sash window covered in dust, rain tracks and \"clean me\" written with a finger. Visitors wipe it with the mouse or a finger, a meter counts how clean it is, and past halfway a squeegee pulls the rest down and the glass glints. \"Clean it for me\" does it in one click, and if nobody touches it the cloth wipes one stroke by itself. Three room cards have their own dirt to wipe: kitchen grease, bathroom steam and bedroom dust. There are five jobs with fixed prices, how it works in three steps, a page for each job, window cleaning prices by house type, the same two cleaners every visit, how keys are kept, the area covered, and a price form that picks the job from the button pressed. Every section comes in with its own animation. Warm white, deep green, glove yellow and mint. Importing it needs the Template Library extension 1.1.19 or later and the Animation Engine 1.6.24 or later; the import fetches the Wipe to Reveal element by itself.",
+      "signature": "A dirty window on the first screen that visitors wipe clean, with a meter and a squeegee",
+      "pages": [
+        "Home",
+        "What we clean",
+        "Windows",
+        "Who comes",
+        "Get a price"
+      ],
+      "requires": {
+        "unysonplus": "3.1.3",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "contact-forms",
+          "page-builder",
+          "shortcodes"
+        ]
+      },
+      "photos": "Free photos from Pixabay (commercial use allowed, no credit needed); the dirt is drawn for this template; details in photo-sources.json",
+      "preview": "https://templates.unysonplus.com/fairpane/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/fairpane-v1.0.0/fairpane.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/fairpane/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/fairpane/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/fairpane/home.jpg",
+        "https://templates.unysonplus.com/_gallery/fairpane/wiping.jpg",
+        "https://templates.unysonplus.com/_gallery/fairpane/clean.jpg",
+        "https://templates.unysonplus.com/_gallery/fairpane/what.jpg",
+        "https://templates.unysonplus.com/_gallery/fairpane/rooms.jpg",
+        "https://templates.unysonplus.com/_gallery/fairpane/how.jpg",
+        "https://templates.unysonplus.com/_gallery/fairpane/us.jpg",
+        "https://templates.unysonplus.com/_gallery/fairpane/page-clean.jpg",
+        "https://templates.unysonplus.com/_gallery/fairpane/page-windows.jpg",
+        "https://templates.unysonplus.com/_gallery/fairpane/page-who.jpg",
+        "https://templates.unysonplus.com/_gallery/fairpane/page-price.jpg",
+        "https://templates.unysonplus.com/_gallery/fairpane/phone.jpg",
+        "https://templates.unysonplus.com/_gallery/fairpane/phone-2.jpg",
+        "https://templates.unysonplus.com/_gallery/fairpane/phone-3.jpg"
+      ]
+    },
     "farrow-quay": {
       "slug": "farrow-quay",
       "title": "Farrow Quay",
@@ -1351,6 +1398,50 @@
         "https://templates.unysonplus.com/_gallery/tuppenny-sun/plan.jpg",
         "https://templates.unysonplus.com/_gallery/tuppenny-sun/phone.jpg",
         "https://templates.unysonplus.com/_gallery/tuppenny-sun/phone-2.jpg"
+      ]
+    },
+    "vellory": {
+      "slug": "vellory",
+      "title": "Vellory",
+      "category": "Shop",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A site for a small brand that sells one product: a refillable pocket perfume spray. On the home page the name stands in a still sea, carved from pink salt; as you scroll the camera moves in until the spray fills the screen. Hold the button and it sprays, the presses count down from ninety and the glass slowly empties; one more click puts a full glass back. The spray then comes apart into its six pieces. Three scents shown in the places they come from, three refills with prices, spare parts, and an order form that arrives with the scent already chosen. Every section comes in with its own animation. Wine red, coral and pale blush. Importing it needs the Template Library extension 1.1.19 or later and the Animation Engine 1.6.34 or later; the import fetches the Hold to spray element by itself.",
+      "signature": "A perfume spray you hold to press, and the glass empties",
+      "pages": [
+        "Home",
+        "The three",
+        "Refills",
+        "Take it apart",
+        "Choose yours"
+      ],
+      "requires": {
+        "unysonplus": "3.1.3",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "contact-forms",
+          "page-builder",
+          "shortcodes"
+        ]
+      },
+      "photos": "Pictures made for this template from our own 3D models and free CC0 skies, rocks and plants from Poly Haven",
+      "preview": "https://templates.unysonplus.com/vellory/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/vellory-v1.0.0/vellory.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/vellory/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/vellory/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/vellory/home.jpg",
+        "https://templates.unysonplus.com/_gallery/vellory/press.jpg",
+        "https://templates.unysonplus.com/_gallery/vellory/places.jpg",
+        "https://templates.unysonplus.com/_gallery/vellory/apart.jpg",
+        "https://templates.unysonplus.com/_gallery/vellory/the-three.jpg",
+        "https://templates.unysonplus.com/_gallery/vellory/refills.jpg",
+        "https://templates.unysonplus.com/_gallery/vellory/take-it-apart.jpg",
+        "https://templates.unysonplus.com/_gallery/vellory/order.jpg",
+        "https://templates.unysonplus.com/_gallery/vellory/phone.jpg",
+        "https://templates.unysonplus.com/_gallery/vellory/phone-2.jpg",
+        "https://templates.unysonplus.com/_gallery/vellory/phone-3.jpg"
       ]
     }
   }
