@@ -486,6 +486,50 @@
         "https://templates.unysonplus.com/_gallery/halvane/phone-2.jpg"
       ]
     },
+    "hearthpenny": {
+      "slug": "hearthpenny",
+      "title": "Hearthpenny",
+      "category": "Charity",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A website for a small charity that runs a community kitchen, a warm room and a free pantry in an old chapel. On the home page a glass jar fills as you scroll: ten notes drop in one by one, each a real cost (a bowl of soup, a bag from the pantry, a winter coat), and the running total counts up until the button to give appears. The donation form offers the same amounts or any other, a Gift Aid tick box and payment by bank transfer, and can take cards with the charity's own Stripe or PayPal account. There is a volunteer sign-up form with the four shifts, where a pound goes as a bar that fills in, the opening times, questions and answers, and a page for each part of the work with counters for last winter's numbers. Forest green and honey with torn paper edges, a texture on the tall bands and a photo band, a strip of tonight's news running across, headings that come in word by word, and a slow drift on the main photo. Importing it needs the Template Library extension 1.1.19 or later, the Animation Engine 1.6.44 or later and the Forms extension 2.1.3 or later.",
+      "signature": "A jar that fills with what each gift pays for as you scroll",
+      "pages": [
+        "Home",
+        "What we do",
+        "Volunteer",
+        "Give",
+        "Visit"
+      ],
+      "requires": {
+        "unysonplus": "3.1.2",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "forms",
+          "page-builder",
+          "shortcodes"
+        ]
+      },
+      "photos": "Pictures made for this template with Google Flow (made-up people, no brands); free to use",
+      "preview": "https://templates.unysonplus.com/hearthpenny/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/hearthpenny-v1.0.0/hearthpenny.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/hearthpenny/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/hearthpenny/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/hearthpenny/home.jpg",
+        "https://templates.unysonplus.com/_gallery/hearthpenny/jar.jpg",
+        "https://templates.unysonplus.com/_gallery/hearthpenny/jar-full.jpg",
+        "https://templates.unysonplus.com/_gallery/hearthpenny/kitchen.jpg",
+        "https://templates.unysonplus.com/_gallery/hearthpenny/give.jpg",
+        "https://templates.unysonplus.com/_gallery/hearthpenny/help.jpg",
+        "https://templates.unysonplus.com/_gallery/hearthpenny/what-we-do.jpg",
+        "https://templates.unysonplus.com/_gallery/hearthpenny/volunteer.jpg",
+        "https://templates.unysonplus.com/_gallery/hearthpenny/visit.jpg",
+        "https://templates.unysonplus.com/_gallery/hearthpenny/phone.jpg",
+        "https://templates.unysonplus.com/_gallery/hearthpenny/phone-2.jpg"
+      ]
+    },
     "heave": {
       "slug": "heave",
       "title": "Heave & Co.",
