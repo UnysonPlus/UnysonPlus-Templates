@@ -1075,6 +1075,52 @@
         "https://templates.unysonplus.com/_gallery/pennick-vale/phone-2.jpg"
       ]
     },
+    "pepita": {
+      "slug": "pepita",
+      "title": "Pepita",
+      "category": "Food and drink",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A website for a burrito bowl counter that takes orders. The home page opens on a paper bowl with the shop's name on its lid: visitors pick a base, up to two proteins, five toppings and two salsas, and each one lands in the bowl as they choose it, with the price on the Add to cart button going up as they go. When they add it, the lid goes back on and the bowl drops into the cart in the header. The bowl is a real product of the free Unyson+ Shop, so the cart lists every choice with its price, and delivery zones, collection and payment on collection are set up. The site also has four ready-made bowls, sides and drinks, how it works, fresh prep, opening hours, a visit page and questions people ask at the counter. Wavy, curved and slanted edges run between the cream, green and chilli red bands. Importing it needs the Template Library extension 1.1.18 or later and the Shop extension 1.0.17 or later.",
+      "signature": "Visitors fill a burrito bowl layer by layer and drop it into the cart",
+      "pages": [
+        "Home",
+        "Menu",
+        "Visit",
+        "Cart",
+        "Checkout"
+      ],
+      "requires": {
+        "unysonplus": "3.1.3",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "page-builder",
+          "payments",
+          "shop",
+          "shortcodes"
+        ]
+      },
+      "photos": "Food pictures made for this template on our own computer with an open image model whose licence allows commercial use",
+      "preview": "https://templates.unysonplus.com/pepita/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/pepita-v1.0.0/pepita.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/pepita/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/pepita/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/pepita/home.jpg",
+        "https://templates.unysonplus.com/_gallery/pepita/builder.jpg",
+        "https://templates.unysonplus.com/_gallery/pepita/how.jpg",
+        "https://templates.unysonplus.com/_gallery/pepita/bowls.jpg",
+        "https://templates.unysonplus.com/_gallery/pepita/fresh.jpg",
+        "https://templates.unysonplus.com/_gallery/pepita/visit-band.jpg",
+        "https://templates.unysonplus.com/_gallery/pepita/menu.jpg",
+        "https://templates.unysonplus.com/_gallery/pepita/visit.jpg",
+        "https://templates.unysonplus.com/_gallery/pepita/product.jpg",
+        "https://templates.unysonplus.com/_gallery/pepita/cart.jpg",
+        "https://templates.unysonplus.com/_gallery/pepita/phone.jpg",
+        "https://templates.unysonplus.com/_gallery/pepita/phone-2.jpg",
+        "https://templates.unysonplus.com/_gallery/pepita/phone-3.jpg"
+      ]
+    },
     "pipola": {
       "slug": "pipola",
       "title": "Pipola",

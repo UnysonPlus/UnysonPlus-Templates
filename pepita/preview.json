@@ -1,0 +1,26 @@
+{
+  "slug": "pepita",
+  "unysonplus": "3.1.3",
+  "exported": "2026-12-29T16:20:17.299Z",
+  "pages": [
+    "pepita/",
+    "pepita/cart/",
+    "pepita/checkout/",
+    "pepita/menu/",
+    "pepita/visit/",
+    "pepita/product/el-clasico/",
+    "pepita/product/smoke-lime/",
+    "pepita/product/green-garden/",
+    "pepita/product/double-up/",
+    "pepita/product/chips-salt/",
+    "pepita/product/churros/",
+    "pepita/product/agua-de-jamaica/",
+    "pepita/product/horchata/",
+    "pepita/product/lime-mint/",
+    "pepita/shop/",
+    "pepita/product-category/bowls/",
+    "pepita/product-category/sides-drinks/",
+    "pepita/product-category/build-your-own/",
+    "pepita/product/build-your-own-bowl/"
+  ]
+}
