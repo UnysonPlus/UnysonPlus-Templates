@@ -1306,6 +1306,56 @@
         "https://templates.unysonplus.com/_gallery/ramplight/phone-2.jpg"
       ]
     },
+    "rindella": {
+      "slug": "rindella",
+      "title": "Rindella",
+      "category": "Food and drink",
+      "tier": "free",
+      "version": "1.0.0",
+      "description": "A website for a wood-fired pizza shop that delivers within three miles and sells bake-at-home boxes. On the first screen a dough ball pops in and seven pizzas burst out of it onto a curved board over the glow of a brick oven. Visitors turn the board with the arrows, a drag, the keyboard or a click on a side pizza; the one in the middle shows its name, toppings, three sizes and price, and \"Add to cart\" sends it to the basket in the header without leaving the page. Every pizza is a product in the free Unyson+ Shop with 10, 12 and 14 inch sizes, and there is a bake-at-home box of four. Delivery zones by postcode with their own fees and free delivery over a set amount, collection from the shop, and payment to the rider are set up. The site also has a menu page, how the dough is made, the oven, delivery times, questions and answers, opening hours and the address. Every section comes in with its own animation. Charred brown, cream, tomato red and crust gold. Importing it needs the Template Library extension 1.1.19 or later, the Shop extension 1.0.16 or later and the Animation Engine 1.6.24 or later; the import fetches the Product Arc element by itself.",
+      "signature": "Seven pizzas burst out of a dough ball onto a board that visitors turn to pick one",
+      "pages": [
+        "Home",
+        "Menu",
+        "Delivery",
+        "Our dough",
+        "Cart",
+        "Checkout"
+      ],
+      "requires": {
+        "unysonplus": "3.1.3",
+        "theme": "unysonplus-theme",
+        "extensions": [
+          "animation-engine",
+          "contact-forms",
+          "page-builder",
+          "payments",
+          "shop",
+          "shortcodes"
+        ]
+      },
+      "photos": "Free photos from Pixabay (commercial use allowed, no credit needed); details in photo-sources.json",
+      "preview": "https://templates.unysonplus.com/rindella/",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/rindella-v1.0.0/rindella.zip",
+      "thumb": "https://templates.unysonplus.com/_gallery/rindella/thumb.jpg",
+      "video": "https://templates.unysonplus.com/_gallery/rindella/thumb.mp4",
+      "previews": [
+        "https://templates.unysonplus.com/_gallery/rindella/home.jpg",
+        "https://templates.unysonplus.com/_gallery/rindella/board.jpg",
+        "https://templates.unysonplus.com/_gallery/rindella/added.jpg",
+        "https://templates.unysonplus.com/_gallery/rindella/menu-band.jpg",
+        "https://templates.unysonplus.com/_gallery/rindella/box.jpg",
+        "https://templates.unysonplus.com/_gallery/rindella/dough.jpg",
+        "https://templates.unysonplus.com/_gallery/rindella/areas.jpg",
+        "https://templates.unysonplus.com/_gallery/rindella/menu.jpg",
+        "https://templates.unysonplus.com/_gallery/rindella/delivery.jpg",
+        "https://templates.unysonplus.com/_gallery/rindella/our-dough.jpg",
+        "https://templates.unysonplus.com/_gallery/rindella/cart.jpg",
+        "https://templates.unysonplus.com/_gallery/rindella/phone.jpg",
+        "https://templates.unysonplus.com/_gallery/rindella/phone-2.jpg",
+        "https://templates.unysonplus.com/_gallery/rindella/phone-3.jpg"
+      ]
+    },
     "same-again": {
       "slug": "same-again",
       "title": "Same Again",

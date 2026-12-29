@@ -1,0 +1,24 @@
+{
+  "slug": "rindella",
+  "unysonplus": "3.1.3",
+  "exported": "2026-12-29T17:07:31.264Z",
+  "pages": [
+    "rindella/",
+    "rindella/cart/",
+    "rindella/checkout/",
+    "rindella/menu/",
+    "rindella/product/bake-at-home-box/",
+    "rindella/delivery/",
+    "rindella/our-dough/",
+    "rindella/product/four-cheese/",
+    "rindella/product/salami-picante/",
+    "rindella/product/garden-green/",
+    "rindella/product/margherita/",
+    "rindella/product/roast-pepper/",
+    "rindella/product/funghi-spinach/",
+    "rindella/product/pepperoni-basil/",
+    "rindella/shop/",
+    "rindella/product-category/bake-at-home/",
+    "rindella/product-category/pizzas/"
+  ]
+}
