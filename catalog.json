@@ -48,7 +48,7 @@
       "title": "Aurovane",
       "category": "Automotive",
       "tier": "free",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "A website for an electric car maker and its showrooms. A loader counts up, two glass doors etched with the brand slide apart, and the first screen is the showroom itself: a car on a black turntable, with four named picks along the bottom that change the car (the white one turns on the turntable). It moves on by itself until a visitor picks one. Further down, an oak slat wall counts down to a world premiere beside a car under an oxblood silk cover; click and the cover lifts. Four model cards with range, pace and price, four ownership promises, three ways to pay in a pricing table, three showrooms, and a test-drive form with the car, the showroom and the day. Models, Ownership, Showrooms and Test drive pages. Warm paper, near-black, oak and one oxblood accent. Importing it needs the Template Library extension 1.1.19 or later and the Animation Engine 1.6.24 or later; the import fetches the Showroom Stage and Cover Reveal elements by itself.",
       "signature": "Glass doors open onto a turntable where four cars take turns, and a premiere car waits under a silk cover",
       "pages": [
@@ -70,7 +70,7 @@
       },
       "photos": "AI-generated pictures made for this template (invented concept cars, no real make or model), free to use; details in photo-sources.json",
       "preview": "https://templates.unysonplus.com/aurovane/",
-      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/aurovane-v1.0.0/aurovane.zip",
+      "zip": "https://github.com/UnysonPlus/UnysonPlus-Templates/releases/download/aurovane-v1.0.1/aurovane.zip",
       "thumb": "https://templates.unysonplus.com/_gallery/aurovane/thumb.jpg",
       "video": "https://templates.unysonplus.com/_gallery/aurovane/thumb.mp4",
       "previews": [
